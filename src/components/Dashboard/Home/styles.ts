@@ -74,3 +74,43 @@ export const StyledLink = styled(Link)`
     opacity: 0.88;
   }
 `;
+
+export const ActivityText = styled.div`
+  flex: 1;
+  min-width: 0;
+  & h4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+`;
+
+export const ActivityDate = styled.span`
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--color-grey-700);
+`;
+
+export const EarlierActivity = styled.details`
+  & summary {
+    position: relative;
+    cursor: pointer;
+    padding: var(--tag-row-padding);
+  }
+`;
+
+export const UnreadBell = styled.span`
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  display: flex;
+  transform: translateY(-50%);
+  color: var(--dashboard-notification-background-color);
+`;
+
+export const EarlierActivityRows = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: var(--dashboard-home-container-gap);
+`;

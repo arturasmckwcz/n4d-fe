@@ -1,15 +1,10 @@
 "use client";
 
-import { DashboardRoutes } from "@/config/constants";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-
-const NAV_ITEMS = [
-  { route: DashboardRoutes.AdminDomains, labelKey: "dashboard.admin.nav.domains" },
-  { route: DashboardRoutes.AdminStatistics, labelKey: "dashboard.admin.nav.stats" },
-];
+import { getAdminNavItems, isPathActive } from "./nav-items";
 
 export function AdminNav() {
   const { t, i18n } = useTranslation();
@@ -17,12 +12,11 @@ export function AdminNav() {
 
   return (
     <Nav aria-label={t("dashboard.admin.title")}>
-      {NAV_ITEMS.map(({ route, labelKey }) => {
-        const href = `/${i18n.language}${route}`;
-        const isActive = pathname === href || pathname.startsWith(`${href}/`);
+      {getAdminNavItems(i18n.language).map(({ href, labelKey }) => {
+        const isActive = isPathActive(pathname, href);
 
         return (
-          <NavLink key={route} href={href} aria-current={isActive ? "page" : undefined} $isActive={isActive}>
+          <NavLink key={href} href={href} aria-current={isActive ? "page" : undefined} $isActive={isActive}>
             {t(labelKey)}
           </NavLink>
         );
@@ -30,8 +24,6 @@ export function AdminNav() {
     </Nav>
   );
 }
-
-export default AdminNav;
 
 const Nav = styled.nav`
   display: flex;

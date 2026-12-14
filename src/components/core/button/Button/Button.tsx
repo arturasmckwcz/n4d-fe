@@ -33,7 +33,8 @@ const StyledButton = styled.button<StyledButtonProps>`
   display: flex;
   align-items: center;
   justify-content: center;
-  height: ${(props) => props.height || "var(--button-height)"};
+  height: ${(props) => props.height || "auto"};
+  min-height: ${(props) => (props.height ? "0" : "var(--button-height)")};
   width: ${(props) => props.width || "var(--button-width)"};
   border-radius: var(--button-border-radius);
   background-color: ${(props) => props.backgroundcolor || defaultBGColor};
@@ -70,6 +71,9 @@ const StyledButton = styled.button<StyledButtonProps>`
 `;
 
 export interface ButtonProps {
+  children?: React.ReactNode;
+  className?: string;
+  ["aria-controls"]?: string;
   text?: string;
   textFontSize?: string;
   onClick?: (() => void) | ((e: React.MouseEvent<HTMLButtonElement>) => void);
@@ -89,9 +93,14 @@ export interface ButtonProps {
   type?: "button" | "submit" | "reset";
   ["aria-describedby"]?: string;
   ["aria-label"]?: string;
+  ["aria-pressed"]?: boolean;
+  ["aria-expanded"]?: boolean;
 }
 
 export function Button({
+  children,
+  className,
+  ["aria-controls"]: ariaControls,
   text,
   textFontSize,
   onClick,
@@ -111,9 +120,13 @@ export function Button({
   type = "button",
   ["aria-describedby"]: ariaDescribedBy,
   ["aria-label"]: ariaLabel,
+  ["aria-pressed"]: ariaPressed,
+  ["aria-expanded"]: ariaExpanded,
 }: ButtonProps) {
   return (
     <StyledButton
+      className={className}
+      aria-controls={ariaControls}
       type={type}
       disabled={disabled}
       onClick={onClick}
@@ -127,6 +140,8 @@ export function Button({
       $textHoverColor={textHoverColor}
       aria-describedby={ariaDescribedBy}
       aria-label={ariaLabel}
+      aria-pressed={ariaPressed}
+      aria-expanded={ariaExpanded}
     >
       {iconName && (
         <IconDiv color={iconColor} size={iconSize}>
@@ -139,6 +154,7 @@ export function Button({
           {text}
         </ButtonSpan>
       )}
+      {children}
     </StyledButton>
   );
 }

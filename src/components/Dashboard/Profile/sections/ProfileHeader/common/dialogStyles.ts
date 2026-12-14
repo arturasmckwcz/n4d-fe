@@ -36,7 +36,8 @@ export const RadioOption = styled.label`
   gap: var(--spacing-8);
   cursor: pointer;
 
-  input[type="radio"] {
+  input[type="radio"],
+  input[type="checkbox"] {
     appearance: none;
     width: var(--icon-size-24);
     height: var(--icon-size-24);
@@ -65,6 +66,10 @@ export const RadioOption = styled.label`
       }
     }
   }
+
+  input[type="checkbox"] {
+    border-radius: var(--border-radius-xs);
+  }
 `;
 
 export const OptionLabel = styled.span`
@@ -87,4 +92,13 @@ export const OptionDescription = styled.p`
 
 export const DateFieldContainer = styled.div`
   margin-top: var(--spacing-8);
+`;
+
+export const DialogSearchInput = styled.input`
+  width: 100%;
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid var(--color-grey-200);
+  border-radius: var(--spacing-8);
+  font: inherit;
+  color: var(--color-midnight);
 `;

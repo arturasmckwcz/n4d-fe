@@ -1,32 +1,23 @@
 "use client";
-
-import { Button } from "@/components/core/button";
 import { PageLayout } from "@/components/Layout";
+import { ROUTES } from "@/constants/routes";
+import { Button } from "@/components/core/button";
+import { Card, CardGrid } from "@/components/styled/card-grid";
 import { Body, Description, Detail, Details, EventCard, Hero, PageContent } from "@/components/styled/eventPageLayout";
 import { Heading1, Heading2, Paragraph } from "@/components/styled/text";
 import { useEvent, useEvents } from "@/hooks/useEvents";
 import { eventDateRange } from "@/utils/calendar";
-import { getHttpUrl, getUpcomingEvents } from "@/utils/events";
+import { getHttpUrl, getPastEvents, getUpcomingEvents } from "@/utils/events";
 import { ArrowLeftIcon, ArrowRightIcon, CalendarBlankIcon, MapPinIcon } from "@phosphor-icons/react";
-import { ApiEventN4DGetList, EventN4DType } from "need4deed-sdk";
-import type { TFunction } from "i18next";
+import { ApiEventN4DGetList } from "need4deed-sdk";
 import Link from "next/link";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { EventRegistrationForm } from "./EventRegistrationForm";
+import { PastEventsArchive } from "./PastEventsArchive";
+import { CardMeta, EventType, MetaRow, ResponsiveHeading2 } from "./styles";
 import styled from "styled-components";
-
-const EventType = styled.span`
-  display: inline-flex;
-  align-self: flex-start;
-  margin-bottom: var(--spacing-20);
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--color-midnight);
-  color: var(--color-white);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  text-transform: capitalize;
-`;
+import { getEventTypeLabel } from "./helpers";
 
 const Subtitle = styled(Paragraph)`
   margin-top: var(--spacing-12);
@@ -73,49 +64,6 @@ const MoreEvents = styled.section`
   gap: var(--spacing-20);
 `;
 
-const UpcomingGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: var(--spacing-20);
-`;
-
-const UpcomingCard = styled.article`
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: var(--spacing-16);
-  padding: clamp(20px, 4vw, 28px);
-  border: 1px solid var(--color-orchid-light, var(--color-orchid));
-  border-radius: 20px;
-  background: var(--color-white);
-  box-shadow: 0 10px 28px rgb(40 25 47 / 8%);
-
-  @media (max-width: 480px) {
-    padding: 20px;
-    border-radius: 16px;
-  }
-`;
-
-const UpcomingMeta = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-8);
-  color: var(--color-grey-500);
-`;
-
-const MetaRow = styled.span`
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  min-width: 0;
-  gap: var(--spacing-8);
-  align-items: start;
-
-  > span {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-`;
-
 const DetailsLink = styled(Link)`
   display: inline-flex;
   align-items: center;
@@ -139,10 +87,6 @@ const ResponsiveHeading1 = styled(Heading1)`
   }
 `;
 
-const ResponsiveHeading2 = styled(Heading2)`
-  overflow-wrap: anywhere;
-`;
-
 const BackLink = styled(DetailsLink)`
   margin-bottom: var(--spacing-24);
 `;
@@ -151,15 +95,11 @@ interface EventPageProps {
   eventId?: number;
 }
 
-function getEventTypeLabel(type: EventN4DType, t: TFunction) {
-  return type === EventN4DType.PARTY
-    ? t("dashboard.calendar.createForm.typeParty")
-    : t("dashboard.calendar.createForm.typeWorkshop");
-}
-
 function EventDetails({ event }: { event: ApiEventN4DGetList }) {
   const { t, i18n } = useTranslation();
-  const registrationUrl = getHttpUrl(event.linkRSVP);
+  const externalRegistrationUrl = getHttpUrl(event.linkRSVP);
+  const isOver = new Date(event.dateEnd ?? event.date) < new Date();
+  const canSignUpHere = !event.linkRSVP && event.active && !isOver;
   const eventTypeLabel = getEventTypeLabel(event.type, t);
 
   return (
@@ -184,6 +124,7 @@ function EventDetails({ event }: { event: ApiEventN4DGetList }) {
               </AdditionalInfo>
             </>
           ) : null}
+          {canSignUpHere && <EventRegistrationForm event={event} />}
         </section>
 
         <Details aria-label={t("eventPage.details")}>
@@ -205,14 +146,14 @@ function EventDetails({ event }: { event: ApiEventN4DGetList }) {
               )}
             </span>
           </Detail>
-          {registrationUrl ? (
+          {externalRegistrationUrl ? (
             <Button
               text={t("eventPage.register")}
               width="100%"
-              onClick={() => window.open(registrationUrl, "_blank", "noopener,noreferrer")}
+              onClick={() => window.open(externalRegistrationUrl, "_blank", "noopener,noreferrer")}
             />
           ) : (
-            <Paragraph>{t("eventPage.registrationUnavailable")}</Paragraph>
+            !canSignUpHere && <Paragraph>{t("eventPage.registrationUnavailable")}</Paragraph>
           )}
         </Details>
       </Body>
@@ -223,12 +164,14 @@ function EventDetails({ event }: { event: ApiEventN4DGetList }) {
 export function EventPage({ eventId }: EventPageProps) {
   const { t, i18n } = useTranslation();
   const hasEventId = eventId !== undefined;
-  const { data: events, isError, isLoading } = useEvents();
-  const { data: linkedEvent } = useEvent(eventId);
+  const { data: events, isError, isLoading: isListLoading } = useEvents();
+  const { data: linkedEvent, isLoading: isLinkedLoading } = useEvent(eventId);
+  const isLoading = isListLoading || isLinkedLoading;
   const upcomingEvents = useMemo(() => getUpcomingEvents(events), [events]);
+  const pastEvents = getPastEvents(events);
   const selectedEvent = hasEventId ? linkedEvent : upcomingEvents[0];
   const additionalEvents = hasEventId ? [] : upcomingEvents.slice(1);
-
+  const showArchive = !hasEventId && pastEvents.length > 0;
   return (
     <PageLayout>
       <PageContent>
@@ -240,10 +183,10 @@ export function EventPage({ eventId }: EventPageProps) {
           <EmptyState role="alert">
             <Heading2>{t("eventPage.loadError")}</Heading2>
           </EmptyState>
-        ) : selectedEvent ? (
+        ) : selectedEvent || showArchive ? (
           <EventStack>
             {hasEventId ? (
-              <BackLink href={`/${i18n.language}/event-page`}>
+              <BackLink href={ROUTES.events(i18n.language)}>
                 <ArrowLeftIcon size={18} aria-hidden />
                 {t("eventPage.backToEvents")}
               </BackLink>
@@ -255,38 +198,49 @@ export function EventPage({ eventId }: EventPageProps) {
               </PageHeader>
             )}
 
-            <EventDetails event={selectedEvent} />
+            {selectedEvent ? (
+              <>
+                <EventDetails event={selectedEvent} />
 
-            {additionalEvents.length > 0 && (
-              <MoreEvents>
-                <ResponsiveHeading2 margin={0}>{t("eventPage.moreEvents")}</ResponsiveHeading2>
-                <UpcomingGrid>
-                  {additionalEvents.map((event) => (
-                    <UpcomingCard key={event.id}>
-                      <EventType>{getEventTypeLabel(event.type, t)}</EventType>
-                      <ResponsiveHeading2 margin={0}>{event.title}</ResponsiveHeading2>
-                      <Paragraph margin={0}>{event.shortDescription}</Paragraph>
-                      <UpcomingMeta>
-                        <MetaRow>
-                          <CalendarBlankIcon size={20} aria-hidden />
-                          <span>
-                            {eventDateRange(event, i18n.language, "Europe/Berlin")} {t("eventPage.berlinTime")}
-                          </span>
-                        </MetaRow>
-                        <MetaRow>
-                          <MapPinIcon size={20} aria-hidden />
-                          <span>{event.address}</span>
-                        </MetaRow>
-                      </UpcomingMeta>
-                      <DetailsLink href={`/${i18n.language}/event-page/${event.id}`}>
-                        {t("eventPage.viewDetails")}
-                        <ArrowRightIcon size={18} aria-hidden />
-                      </DetailsLink>
-                    </UpcomingCard>
-                  ))}
-                </UpcomingGrid>
-              </MoreEvents>
+                {additionalEvents.length > 0 && (
+                  <MoreEvents>
+                    <ResponsiveHeading2 margin={0}>{t("eventPage.moreEvents")}</ResponsiveHeading2>
+                    <CardGrid>
+                      {additionalEvents.map((event) => (
+                        <Card key={event.id}>
+                          <EventType>{getEventTypeLabel(event.type, t)}</EventType>
+                          <ResponsiveHeading2 margin={0}>{event.title}</ResponsiveHeading2>
+                          <Paragraph margin={0}>{event.shortDescription}</Paragraph>
+                          <CardMeta>
+                            <MetaRow>
+                              <CalendarBlankIcon size={20} aria-hidden />
+                              <span>
+                                {eventDateRange(event, i18n.language, "Europe/Berlin")} {t("eventPage.berlinTime")}
+                              </span>
+                            </MetaRow>
+                            <MetaRow>
+                              <MapPinIcon size={20} aria-hidden />
+                              <span>{event.address}</span>
+                            </MetaRow>
+                          </CardMeta>
+                          <DetailsLink href={ROUTES.event(i18n.language, event.id)}>
+                            {t("eventPage.viewDetails")}
+                            <ArrowRightIcon size={18} aria-hidden />
+                          </DetailsLink>
+                        </Card>
+                      ))}
+                    </CardGrid>
+                  </MoreEvents>
+                )}
+              </>
+            ) : (
+              <EmptyState aria-live="polite">
+                <Heading2>{t("eventPage.empty")}</Heading2>
+                <Paragraph margin="var(--spacing-12) 0 0">{t("eventPage.emptyDescription")}</Paragraph>
+              </EmptyState>
             )}
+
+            {showArchive && <PastEventsArchive events={pastEvents} />}
           </EventStack>
         ) : (
           <EmptyState aria-live="polite">

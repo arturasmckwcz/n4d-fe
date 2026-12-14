@@ -152,10 +152,17 @@ export const BulletList = styled.ul`
   letter-spacing: 0.1px;
   margin: 0;
   padding-left: 20px;
+  list-style-type: disc;
 
   li + li {
     margin-top: 4px;
   }
+`;
+
+export const CenteredText = styled.p`
+  letter-spacing: 0.1px;
+  margin: 0;
+  text-align: center;
 `;
 
 export const NoteText = styled.p`

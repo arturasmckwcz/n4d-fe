@@ -1,6 +1,5 @@
 import { Paragraph } from "@/components/styled/text";
 import { EyeIcon, EyeSlashIcon, WarningCircleIcon } from "@phosphor-icons/react";
-import { ValidationError } from "@tanstack/react-form";
 import { ChangeEvent, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
@@ -66,21 +65,27 @@ const ToggleButton = styled.button`
 
 interface Props {
   id?: string;
+  name?: string;
   type?: string;
+  autoComplete?: string;
   placeHolder?: string;
   onInputChange: (input: string) => void;
+  onBlur?: () => void;
   width?: string;
   backgroundColor?: string;
   value?: string;
-  errors?: ValidationError[];
+  errors?: string[];
 }
 
 export function FormInput({
   id,
+  name,
+  autoComplete,
   placeHolder = "Input",
   value = "",
   type = "input",
   onInputChange,
+  onBlur,
   width,
   backgroundColor,
   errors,
@@ -103,11 +108,14 @@ export function FormInput({
       <InputRow>
         <StyledInput
           id={inputId}
+          name={name}
+          autoComplete={autoComplete}
           aria-invalid={errorsExist || undefined}
           aria-describedby={errorsExist ? errors.map((_, index) => `${inputId}-error-${index}`).join(" ") : undefined}
           placeholder={placeHolder}
           value={value}
           onChange={handleInputChange}
+          onBlur={onBlur}
           type={inputType}
           width={width}
           $backgroundColor={backgroundColor}

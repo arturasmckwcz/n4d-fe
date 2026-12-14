@@ -16,6 +16,7 @@ export const defaultOpportunityCardsFilter: OpportunityCardsFilter = {
   status: {
     [OpportunityStatusType.NEW]: false,
     [OpportunityStatusType.SEARCHING]: false,
+    [OpportunityStatusType.ACTIVE]: false,
     [OpportunityStatusType.INACTIVE]: false,
     [OpportunityStatusType.PAST]: false,
   },
@@ -47,13 +48,21 @@ export const defaultOpportunityCardsFilter: OpportunityCardsFilter = {
       [OccasionalType.WEEKENDS]: false,
     },
   },
+  hasCommuteSource: false,
+  maxCommuteMinutes: 0,
 };
+
+export const DEFAULT_NGO_OPPORTUNITY_STATUSES = [OpportunityStatusType.SEARCHING];
+
+export const DEFAULT_STAFF_OPPORTUNITY_STATUSES = [OpportunityStatusType.NEW, OpportunityStatusType.SEARCHING];
 
 export const DEFAULT_OPPORTUNITY_STATUSES = Object.values(OpportunityStatusType).filter(
   (status) => status !== OpportunityStatusType.INACTIVE,
 );
 
 export const VOLUNTEER_OPPORTUNITY_STATUSES = [OpportunityStatusType.SEARCHING];
+
+export const MATCHING_OPPORTUNITY_STATUSES = [OpportunityStatusType.ACTIVE, OpportunityStatusType.SEARCHING];
 
 export const STATUS_PARAM = "status";
 

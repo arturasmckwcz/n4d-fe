@@ -1,21 +1,23 @@
 import styled from "styled-components";
 import { LogoN4D } from "../logos";
-import ContactSocials from "./ContactSocials";
-import FooterLinks from "./FooterLinks";
+import { ContactSocials } from "./ContactSocials";
+import { FooterLinks } from "./FooterLinks";
 import { useScreenType } from "@/context/DeviceContext";
 import { ScreenTypes } from "@/config/constants";
-import { FooterLink, Subpage } from "@/types";
+import { FooterLink } from "@/types/FooterLink";
+import { ROUTES } from "@/constants/routes";
+import { useTranslation } from "react-i18next";
 
 const FooterContainer = styled.div`
   display: flex;
   flex-direction: var(--homepage-footer-partners-section-footer-container-flex-direction);
   justify-content: var(--homepage-footer-partners-section-footer-container-justify-content);
-  height: var(--homepage-footer-partners-section-footer-container-height);
+  min-height: var(--homepage-footer-partners-section-footer-container-height);
   gap: var(--homepage-footer-partners-section-footer-container-gap);
 
   @media (max-width: 359px) {
     flex-direction: column;
-    height: auto;
+    min-height: auto;
     gap: 32px;
   }
 `;
@@ -38,22 +40,27 @@ const FooterLinksContainer = styled.div<FooterLinksContainerProps>`
   display: flex;
   justify-content: space-between;
   flex-direction: ${(props) => props["flex-direction"] || "row"};
+  row-gap: var(--homepage-footer-partners-section-footer-links-container-gap);
   width: var(--homepage-footer-partners-section-footer-links-container-width);
 `;
 
-const links1: FooterLink[] = [
-  ["homepage.footer.about", Subpage.ABOUT],
-  ["homepage.footer.forOrganisations", Subpage.FOR_ORGANISATIONS],
-  ["homepage.footer.faq", Subpage.FAQ],
+const getLinks = (lang: string): [FooterLink[], FooterLink[]] => [
+  [
+    ["homepage.footer.about", ROUTES.about(lang)],
+    ["homepage.footer.forOrganisations", ROUTES.forOrganizations(lang)],
+    ["homepage.footer.appreciation", ROUTES.appreciation(lang)],
+    ["homepage.footer.donate", ROUTES.donate(lang)],
+    ["homepage.footer.faq", ROUTES.faq(lang)],
+    ["homepage.footer.openSource", ROUTES.openSource(lang)],
+  ],
+  [
+    ["homepage.footer.legalNotice", ROUTES.legal(lang)],
+    ["homepage.footer.privacy", ROUTES.privacy(lang)],
+    ["homepage.footer.vpa", ROUTES.agreement(lang)],
+  ],
 ];
 
-const links2: FooterLink[] = [
-  ["homepage.footer.legalNotice", Subpage.LEGAL_NOTICE],
-  ["homepage.footer.privacy", Subpage.DATA_PRIVACY],
-  ["homepage.footer.vpa", Subpage.AGREEMENT],
-];
-
-const desktopFooter = (
+const desktopFooter = (links1: FooterLink[], links2: FooterLink[]) => (
   <FooterContainer>
     <LogoN4D />
     <FooterLinksContainer>
@@ -64,7 +71,7 @@ const desktopFooter = (
   </FooterContainer>
 );
 
-const tabletFooter = (
+const tabletFooter = (links1: FooterLink[], links2: FooterLink[]) => (
   <FooterContainer>
     <LogoN4D />
     <FooterLinksContainer flex-direction="column">
@@ -77,7 +84,7 @@ const tabletFooter = (
   </FooterContainer>
 );
 
-const mobileFooter = (
+const mobileFooter = (links1: FooterLink[], links2: FooterLink[]) => (
   <FooterContainer>
     <FooterLinksN4DLogoContainer>
       <FooterLinks links={links1} />
@@ -96,7 +103,8 @@ const footers = {
 
 export function Footer() {
   const screenType = useScreenType();
+  const { i18n } = useTranslation();
 
-  return footers[screenType];
+  return footers[screenType](...getLinks(i18n.language));
 }
 export default Footer;

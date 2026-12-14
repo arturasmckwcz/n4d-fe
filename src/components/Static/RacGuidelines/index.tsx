@@ -1,6 +1,6 @@
 "use client";
-import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/Layout";
+import { useTranslation } from "react-i18next";
 import {
   Container,
   Heading,

@@ -1,3 +1,4 @@
+import { ROUTES } from "@/constants/routes";
 import { SectionCardProps } from "@/components/Dashboard/Profile/common/SectionCard";
 import { AgentOpportunities } from "@/components/Dashboard/Profile/sections/AgentOpportunities";
 import { Comments } from "@/components/Dashboard/Profile/sections/Comments";
@@ -6,7 +7,7 @@ import {
   CommunicationTrackerRef,
 } from "@/components/Dashboard/Profile/sections/CommunicationTracker";
 import { ContactDetails } from "@/components/Dashboard/Profile/sections/ContactDetails";
-import { OrganisationDetails } from "@/components/Dashboard/Profile/sections/OrganisationDetails";
+import { OrganisationDetails } from "@/components/Dashboard/Profile/sections/AgentOrganisationDetails";
 import { ProfileHeader } from "@/components/Dashboard/Profile/sections/ProfileHeader";
 import { ConfirmationDialog } from "@/components/core/common/ConfirmationDialog";
 import { DangerZoneButtonRow } from "@/components/Dashboard/Profile/sections/shared/DangerZoneButtonRow";
@@ -22,7 +23,7 @@ import { useAuth } from "./useAuth";
 export const useAgentProfileSections = (agent: ApiAgentProfileGet | undefined) => {
   const { t, i18n } = useTranslation();
   const router = useRouter();
-  const { isAuthorized: isAdminOrCoordinator, isOwnProfile } = useAuth(agent?.id);
+  const { isAuthorized: isAdminOrCoordinator, isOwnProfile } = useAuth({ agentId: agent?.id });
   const hasEditingRights = isAdminOrCoordinator || isOwnProfile;
 
   const organisationDetailsRef = useRef<EditableSectionRef>(null);
@@ -34,7 +35,7 @@ export const useAgentProfileSections = (agent: ApiAgentProfileGet | undefined) =
   const handleOrgEditingChange = useCallback((editing: boolean) => setIsOrgEditing(editing), []);
 
   const { mutate: deleteMutate, isPending: isDeleting } = useDeleteAgent(agent?.id ?? 0, () => {
-    router.replace(`/${i18n.language}/dashboard/agents`);
+    router.replace(ROUTES.organizations(i18n.language));
   });
 
   if (!agent) return null;
@@ -67,7 +68,7 @@ export const useAgentProfileSections = (agent: ApiAgentProfileGet | undefined) =
       title: t("dashboard.volunteerProfile.opportunities"),
       ...(isOwnProfile && {
         headerButtonName: t("dashboard.agentProfile.opportunitiesSec.postOpportunity"),
-        onHeaderButtonClick: () => router.push(`/${i18n.language}/dashboard/opportunities/new?agentId=${agent.id}`),
+        onHeaderButtonClick: () => router.push(`${ROUTES.newOpportunity(i18n.language)}?agentId=${agent.id}`),
       }),
       subComponent: <AgentOpportunities agentId={agent.id} />,
     },

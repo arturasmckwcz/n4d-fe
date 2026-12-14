@@ -1,24 +1,29 @@
 import styled from "styled-components";
 
 import { Paragraph } from "@/components/styled/text";
-import { DashboardRoutes } from "@/config/constants";
+import { getAdminRoutes, isPathActive } from "@/components/Dashboard/Admin/nav-items";
+import { ROUTES } from "@/constants/routes";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import {
   BookOpenTextIcon,
   CalendarDotsIcon,
+  ChartBarIcon,
   DotsThreeCircleIcon,
   HouseIcon,
   NotepadIcon,
+  QuestionIcon,
   ShieldCheckIcon,
   ShootingStarIcon,
   UserCheckIcon,
+  UsersThreeIcon,
 } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ElementType, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { NotificationBadge } from "./NotificationBadge";
+import { NotificationBadge, useUnreadMentionsCount } from "./NotificationBadge";
 import { UserRole } from "need4deed-sdk";
+import { managedGroups } from "@/utils/group-membership";
 
 const BarContainer = styled.div`
   display: flex;
@@ -74,7 +79,7 @@ const MoreMenu = styled.div`
     right: 12px;
     bottom: calc(var(--dashboard-navigation-bar-mobile-height) + 8px);
     left: 12px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     padding: 12px;
     border: 1px solid var(--color-orchid-subtle);
@@ -107,12 +112,12 @@ const Option = styled(Link)<{ $hideOnMobile?: boolean; $mobileOrder?: number }>`
   }
 `;
 
-const MoreButton = styled.button`
+const MoreButton = styled.button<{ $mobileOrder: number }>`
   display: none;
 
   @media (max-width: 767px) {
     display: flex;
-    order: 4;
+    order: ${({ $mobileOrder }) => $mobileOrder};
     flex: 1 1 0;
     min-width: 0;
     flex-direction: column;
@@ -162,7 +167,7 @@ interface StyledParagraphProps {
 const StyledParagraph = ({ label, isSelected }: StyledParagraphProps) => {
   return (
     <NavLabel
-      color={isSelected ? "var(--color-orchid)" : "var(--color-midnight)"}
+      color={isSelected ? "var(--color-black)" : "var(--color-midnight)"}
       fontSize="var(--dashboard-navigation-bar-option-text-size)"
       fontWeight="var(--dashboard-navigation-bar-option-text-weight)"
       letterSpacing="var(--dashboard-navigation-bar-option-text-letter-spacing)"
@@ -176,28 +181,35 @@ const StyledParagraph = ({ label, isSelected }: StyledParagraphProps) => {
 
 const NavLabel = styled(Paragraph)`
   text-align: center;
-  overflow-wrap: break-word;
-  word-break: break-word;
+  overflow-wrap: anywhere;
   width: 100%;
 `;
 
 interface BarOptions {
   label: string;
+  ariaLabel?: string;
   Icon?: ElementType;
-  route: DashboardRoutes;
+  route: string;
+  activeRoutes?: string[];
   text?: string;
 }
 
-export default function NavigationBar() {
+export function NavigationBar() {
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
+
   const { t, i18n } = useTranslation();
   const currentPathname = usePathname();
   const user = useCurrentUser();
+  const lang = i18n.language;
+  const adminRoutes = getAdminRoutes(lang);
+  const unreadMentionsCount = useUnreadMentionsCount();
+  const navigationRef = useRef<HTMLDivElement>(null);
+
   const isAgent = user?.role === UserRole.AGENT;
   const isVolunteer = user?.role === UserRole.VOLUNTEER;
   const canSeeStaffNav = !isAgent && !isVolunteer;
   const isStaff = user?.role === UserRole.COORDINATOR || user?.role === UserRole.ADMIN;
-  const navigationRef = useRef<HTMLDivElement>(null);
-  const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const isAdmin = user?.role === UserRole.ADMIN;
 
   const userInitials = user?.fullName
     ? user.fullName
@@ -210,20 +222,27 @@ export default function NavigationBar() {
     : user?.firstName?.[0]?.toUpperCase() || "";
 
   const options: BarOptions[] = [
-    { label: t("dashboard.home.sidebar.home"), Icon: HouseIcon, route: DashboardRoutes.Home },
+    {
+      label: t("dashboard.home.sidebar.home"),
+      ariaLabel: unreadMentionsCount
+        ? `${t("dashboard.home.sidebar.home")}, ${t("dashboard.home.sidebar.unreadMentions", { count: unreadMentionsCount })}`
+        : undefined,
+      Icon: HouseIcon,
+      route: ROUTES.dashboard(lang),
+    },
     ...(isVolunteer
       ? []
       : [
           {
             label: t("dashboard.home.sidebar.volunteers"),
             Icon: UserCheckIcon,
-            route: DashboardRoutes.Volunteers,
+            route: ROUTES.volunteers(lang),
           },
         ]),
     {
       label: t("dashboard.home.sidebar.opportunities"),
       Icon: ShootingStarIcon,
-      route: DashboardRoutes.Opportunities,
+      route: ROUTES.opportunities(lang),
     },
     ...(isVolunteer
       ? []
@@ -231,7 +250,7 @@ export default function NavigationBar() {
           {
             label: t("dashboard.home.sidebar.agents"),
             Icon: BookOpenTextIcon,
-            route: DashboardRoutes.Agents,
+            route: ROUTES.organizations(lang),
           },
         ]),
     ...(isVolunteer
@@ -240,7 +259,7 @@ export default function NavigationBar() {
           {
             label: t("dashboard.home.sidebar.posts"),
             Icon: NotepadIcon,
-            route: DashboardRoutes.Posts,
+            route: ROUTES.discussions(lang),
           },
         ]),
     ...(canSeeStaffNav
@@ -248,38 +267,69 @@ export default function NavigationBar() {
           {
             label: t("dashboard.home.sidebar.calendar"),
             Icon: CalendarDotsIcon,
-            route: DashboardRoutes.Calendar,
+            route: ROUTES.calendar(lang),
           },
         ]
       : []),
-    ...(isStaff
+    ...(isAgent && managedGroups(user).length > 0
+      ? [
+          {
+            label: t("dashboard.home.sidebar.group"),
+            Icon: UsersThreeIcon,
+            route: ROUTES.groupConsole(lang),
+          },
+        ]
+      : []),
+    ...(isAgent
+      ? [
+          {
+            label: t("dashboard.home.sidebar.statistics"),
+            Icon: ChartBarIcon,
+            route: ROUTES.statistics(lang),
+          },
+        ]
+      : []),
+    ...(isAdmin
       ? [
           {
             label: t("dashboard.home.sidebar.admin"),
             Icon: ShieldCheckIcon,
-            route: DashboardRoutes.Admin,
+            route: adminRoutes[0],
+            activeRoutes: adminRoutes,
           },
         ]
       : []),
     {
       label: t("dashboard.home.sidebar.profile"),
       text: userInitials,
-      route: DashboardRoutes.Profile,
+      route: ROUTES.settings(lang),
     },
+    ...(isVolunteer
+      ? []
+      : [
+          {
+            label: t("dashboard.home.sidebar.help"),
+            Icon: QuestionIcon,
+            route: ROUTES.help(lang),
+          },
+        ]),
   ];
 
-  const coordinatorPrimaryRoutes = [
-    DashboardRoutes.Home,
-    DashboardRoutes.Volunteers,
-    DashboardRoutes.Opportunities,
-    DashboardRoutes.Posts,
-  ];
-  const hasMoreMenu = canSeeStaffNav;
-  const moreOptions = hasMoreMenu ? options.filter(({ route }) => !coordinatorPrimaryRoutes.includes(route)) : [];
-  const moreIsSelected = moreOptions.some(({ route }) => {
-    const localizedRoute = `/${i18n.language}${route}`;
-    return currentPathname === localizedRoute || currentPathname.startsWith(`${localizedRoute}/`);
-  });
+  const primaryRoutes = isStaff
+    ? [ROUTES.dashboard(lang), ROUTES.volunteers(lang), ROUTES.opportunities(lang)]
+    : [ROUTES.dashboard(lang), ROUTES.settings(lang)];
+
+  // Admin pages live under other sections' URLs (e.g. /organizations/domains), so they only highlight "Admin".
+  const isSelectedOption = ({ route, activeRoutes }: BarOptions) =>
+    activeRoutes
+      ? activeRoutes.some((adminRoute) => isPathActive(currentPathname, adminRoute))
+      : route === ROUTES.dashboard(lang)
+        ? currentPathname === route
+        : isPathActive(currentPathname, route) &&
+          !adminRoutes.some((adminRoute) => isPathActive(currentPathname, adminRoute));
+
+  const moreOptions = options.filter(({ route }) => !primaryRoutes.includes(route));
+  const moreIsSelected = moreOptions.some(isSelectedOption);
   const closeMoreMenu = useCallback(() => setIsMoreOpen(false), []);
 
   useEffect(() => {
@@ -298,19 +348,18 @@ export default function NavigationBar() {
       document.removeEventListener("keydown", closeOnEscape);
     };
   }, [closeMoreMenu, isMoreOpen]);
-
   return (
     <NavigationWrapper ref={navigationRef}>
       {isMoreOpen && (
         <MoreMenu>
-          {moreOptions.map(({ label, Icon, text, route }) => {
-            const localizedRoute = `/${i18n.language}${route}`;
-            const isSelected = currentPathname === localizedRoute || currentPathname.startsWith(`${localizedRoute}/`);
+          {moreOptions.map((option) => {
+            const { label, ariaLabel, Icon, text, route } = option;
+            const isSelected = isSelectedOption(option);
             return (
               <MoreMenuOption
-                href={localizedRoute}
+                href={route}
                 aria-current={isSelected ? "page" : undefined}
-                aria-label={label}
+                aria-label={ariaLabel ?? label}
                 key={label}
                 onClick={closeMoreMenu}
               >
@@ -325,20 +374,18 @@ export default function NavigationBar() {
         </MoreMenu>
       )}
       <BarContainer>
-        {options.map(({ label, Icon, text, route }, index) => {
-          const localizedRoute = `/${i18n.language}${route}`;
-          const isSelected =
-            currentPathname === localizedRoute ||
-            (route !== DashboardRoutes.Home && currentPathname.startsWith(`${localizedRoute}/`));
-          const mobileOrder = hasMoreMenu ? coordinatorPrimaryRoutes.indexOf(route) : index;
+        {options.map((option) => {
+          const { label, ariaLabel, Icon, text, route } = option;
+          const isSelected = isSelectedOption(option);
+          const mobileOrder = primaryRoutes.indexOf(route);
 
           return (
             <Option
-              $hideOnMobile={hasMoreMenu && mobileOrder === -1}
+              $hideOnMobile={mobileOrder === -1}
               $mobileOrder={mobileOrder}
-              href={localizedRoute}
+              href={route}
               aria-current={isSelected ? "page" : undefined}
-              aria-label={label}
+              aria-label={ariaLabel ?? label}
               key={label}
             >
               <IconDiv $isSelected={isSelected}>
@@ -350,22 +397,21 @@ export default function NavigationBar() {
             </Option>
           );
         })}
-        {hasMoreMenu && (
-          <MoreButton
-            type="button"
-            aria-expanded={isMoreOpen}
-            aria-label={t("dashboard.home.sidebar.more")}
-            onClick={() => setIsMoreOpen((isOpen) => !isOpen)}
-          >
-            <IconDiv $isSelected={moreIsSelected || isMoreOpen}>
-              <DotsThreeCircleIcon
-                size={24}
-                color={moreIsSelected || isMoreOpen ? "var(--color-orchid)" : "var(--color-midnight)"}
-              />
-            </IconDiv>
-            <StyledParagraph isSelected={moreIsSelected} label={t("dashboard.home.sidebar.more")} />
-          </MoreButton>
-        )}
+        <MoreButton
+          $mobileOrder={primaryRoutes.length}
+          type="button"
+          aria-expanded={isMoreOpen}
+          aria-label={t("dashboard.home.sidebar.more")}
+          onClick={() => setIsMoreOpen((isOpen) => !isOpen)}
+        >
+          <IconDiv $isSelected={moreIsSelected || isMoreOpen}>
+            <DotsThreeCircleIcon
+              size={24}
+              color={moreIsSelected || isMoreOpen ? "var(--color-orchid)" : "var(--color-midnight)"}
+            />
+          </IconDiv>
+          <StyledParagraph isSelected={moreIsSelected} label={t("dashboard.home.sidebar.more")} />
+        </MoreButton>
       </BarContainer>
     </NavigationWrapper>
   );

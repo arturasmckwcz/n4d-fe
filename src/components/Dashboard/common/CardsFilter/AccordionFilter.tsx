@@ -1,17 +1,21 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styled from "styled-components";
 import { ButtonSpan, Paragraph } from "@/components/styled/text";
 import CircleArrow from "@/components/svg/CircleArrow";
 import { Checkbox, CheckButton } from "@/components/core/button";
 import { FilterItem } from "./types";
+import { useDropdownFocus } from "@/hooks/useDropdownFocus";
 
 interface Props {
   header: string;
   items?: FilterItem[];
   groupedItems?: GroupedFilterItem[];
+  className?: string;
   groupedItemsDisplayType?: "checkbox" | "button";
   isDropdownFilter?: boolean;
+  beforeItems?: ReactNode;
+  triggerLabel?: string;
 }
 interface GroupedFilterItem {
   label: string;
@@ -42,10 +46,13 @@ const cssVar = (name: string, fallback: string) =>
 
 export default function AccordionFilter({
   header,
+  className,
   items,
   groupedItems,
   groupedItemsDisplayType = "checkbox",
   isDropdownFilter = false,
+  beforeItems,
+  triggerLabel,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [dropdownPosition, setDropdownPosition] = useState<DropdownPosition | null>(null);
@@ -54,6 +61,23 @@ export default function AccordionFilter({
   const openContainerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLButtonElement>(null);
   const optionsContainerRef = useRef<HTMLDivElement>(null);
+  const dropdownReady = isOpen && isDropdownFilter && dropdownPosition !== null;
+
+  const closeDropdown = useCallback(() => {
+    if (optionsContainerRef.current?.contains(document.activeElement)) {
+      headerRef.current?.focus({ preventScroll: true });
+    }
+    setIsOpen(false);
+    setDropdownPosition(null);
+  }, []);
+
+  const handleDropdownKeyDown = useDropdownFocus({
+    ready: dropdownReady,
+    containerRef: optionsContainerRef,
+    triggerRef: headerRef,
+    close: closeDropdown,
+    includeButtons: Boolean(beforeItems),
+  });
 
   const checkboxHeight = cssVar("--opportunities-filters-content-accordion-options-checkbox-height", "18px");
 
@@ -83,19 +107,18 @@ export default function AccordionFilter({
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
       if (!openContainerRef.current?.contains(target) && !optionsContainerRef.current?.contains(target)) {
-        setIsOpen(false);
+        closeDropdown();
       }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isOpen]);
+  }, [isOpen, closeDropdown]);
 
   useEffect(() => {
     if (!isOpen || !isDropdownFilter) return;
 
     updateDropdownPosition();
-    const closeDropdown = () => setIsOpen(false);
     const scrollContainer = findHorizontalScrollParent(headerRef.current);
 
     scrollContainer?.addEventListener("scroll", closeDropdown);
@@ -106,7 +129,7 @@ export default function AccordionFilter({
       window.removeEventListener("scroll", closeDropdown);
       window.removeEventListener("resize", closeDropdown);
     };
-  }, [isDropdownFilter, isOpen, updateDropdownPosition]);
+  }, [isDropdownFilter, isOpen, updateDropdownPosition, closeDropdown]);
 
   const itemOptions =
     isOpen && items ? (
@@ -114,7 +137,9 @@ export default function AccordionFilter({
         ref={optionsContainerRef}
         $isDropdownFilter={isDropdownFilter}
         $dropdownPosition={dropdownPosition}
+        onKeyDown={handleDropdownKeyDown}
       >
+        {beforeItems}
         {items.map((item) => (
           <Checkbox
             key={item.label}
@@ -129,13 +154,14 @@ export default function AccordionFilter({
     ) : null;
 
   return (
-    <FilterContainer ref={openContainerRef}>
+    <FilterContainer className={className} ref={openContainerRef}>
       <FilterHeaderContainer
         ref={headerRef}
         type="button"
         aria-expanded={isOpen}
+        aria-label={triggerLabel}
         disabled={isDropdownFilter && !items?.length}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => (isOpen ? closeDropdown() : setIsOpen(true))}
         $isDropdownFilter={isDropdownFilter}
       >
         <ButtonSpan color="var(--color-midnight)" fontSize="20px" fontWeight={600}>
@@ -190,10 +216,7 @@ const FilterHeaderContainer = styled.button<{ $isDropdownFilter?: boolean }>(({ 
   cursor: "pointer",
   padding: "0",
   textAlign: "left",
-  borderTop: $isDropdownFilter
-    ? "none"
-    : "var(--opportunities-filters-content-accordion-header-border-top) solid var(--color-orchid)",
-  paddingTop: "var(--opportunities-filters-content-accordion-header-padding-top)",
+  paddingTop: $isDropdownFilter ? "var(--opportunities-filters-content-accordion-header-padding-top)" : 0,
   ...($isDropdownFilter && {
     "&:disabled": {
       cursor: "not-allowed",

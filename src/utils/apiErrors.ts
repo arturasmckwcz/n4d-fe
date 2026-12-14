@@ -1,11 +1,15 @@
 import axios from "axios";
 import { TFunction } from "i18next";
+import { ApiVolunteerApplicationEmailError, ApplicationEmailFailureReason } from "need4deed-sdk";
+import { LOGIN_ERROR_KEYS } from "@/config/constants";
+import { EMAILS } from "@/constants/emails";
 
 type ApiErrorBody = { error?: string; message?: string };
 
 const ERROR_CLASS_KEYS: Record<string, string> = {
   AlreadyUsedTokenError: "message.apiErrors.alreadyUsedToken",
   PersonAlreadyRegisteredError: "message.apiErrors.personAlreadyRegistered",
+  AccountDeactivatedError: "message.apiErrors.accountDeactivated",
   InvalidOrganizationEmailError: "agentRegistration.errors.invalidOrganizationEmail",
   EmailAlreadySentError: "message.apiErrors.emailAlreadySent",
 };
@@ -60,10 +64,33 @@ export function isSilentError(error: unknown): boolean {
   return isLeavingPage && axios.isAxiosError(error) && !error.response;
 }
 
+function getEmailNotSentBody(error: unknown): ApiErrorBody | undefined {
+  if (!axios.isAxiosError(error) || error.response?.status !== 502) return undefined;
+  const data: unknown = error.response.data;
+  if (typeof data !== "object" || data === null) return undefined;
+  const body = data as ApiErrorBody;
+  return body.error === "EmailNotSentError" ? body : undefined;
+}
+
 export function isEmailNoteNotSent(error: unknown): boolean {
-  if (!axios.isAxiosError(error) || error.response?.status !== 502) return false;
-  const data = error.response.data as ApiErrorBody | undefined;
-  return data?.error === "EmailNotSentError";
+  return getEmailNotSentBody(error) !== undefined;
+}
+
+const applicationEmailFailureKeys: Record<ApplicationEmailFailureReason, string> = {
+  "attachment-unavailable": "message.applicationEmailNotSentAttachment",
+  "email-invalid": "message.applicationEmailNotSentInvalid",
+  "render-failed": "message.applicationEmailNotSentRender",
+  "send-failed": "message.applicationEmailNotSentSend",
+};
+
+const isApplicationEmailFailureReason = (reason: unknown): reason is ApplicationEmailFailureReason =>
+  typeof reason === "string" && Object.prototype.hasOwnProperty.call(applicationEmailFailureKeys, reason);
+
+export function getApplicationEmailFailureKey(error: unknown): string {
+  const reason = (getEmailNotSentBody(error) as Partial<ApiVolunteerApplicationEmailError> | undefined)?.reason;
+  return isApplicationEmailFailureReason(reason)
+    ? applicationEmailFailureKeys[reason]
+    : "message.applicationEmailNotSent";
 }
 
 export function withEmailNote<T extends { emailNote?: string }>(payload: T): T {
@@ -72,6 +99,7 @@ export function withEmailNote<T extends { emailNote?: string }>(payload: T): T {
 }
 
 const EMAIL_NOTE_PLACEHOLDER = /^emailNote can't contain \{\{/;
+const COMMUTE_OUTSIDE_AREA = /outside the commute area/;
 const COMMUNICATION_DELETE_DENIED = /^You do not have permission to delete communication with id:(\d+)\.$/;
 
 export function getLocalizedErrorMessage(error: unknown, t: TFunction): string {
@@ -83,7 +111,7 @@ export function getLocalizedErrorMessage(error: unknown, t: TFunction): string {
   const message = body?.message ?? (typeof data === "string" ? data : undefined);
 
   const key = body?.error ? ERROR_CLASS_KEYS[body.error] : undefined;
-  if (key) return t(key);
+  if (key) return t(key, { email: EMAILS.contact });
   if (status === 429) return t("message.apiErrors.tooManyRequests");
   if (!status || status >= 500) return t("message.errorGeneric");
 
@@ -93,10 +121,26 @@ export function getLocalizedErrorMessage(error: unknown, t: TFunction): string {
   if (message?.startsWith("Validation failed")) return t("message.validationFailed");
   if (message && EMAIL_NOTE_PLACEHOLDER.test(message)) return t("message.apiErrors.emailNotePlaceholder");
 
+  if (message && COMMUTE_OUTSIDE_AREA.test(message)) return t("message.apiErrors.commuteOutsideArea");
+
   const communicationDenied = message?.match(COMMUNICATION_DELETE_DENIED);
   if (communicationDenied) {
     return t("dashboard.communicationSection.deletePermissionError", { id: communicationDenied[1] });
   }
 
   return message || t("message.errorGeneric");
+}
+
+export function getAccountDeactivatedKey(errorClass: string | undefined): string | undefined {
+  return errorClass === "AccountDeactivatedError" ? ERROR_CLASS_KEYS[errorClass] : undefined;
+}
+
+export function getLoginErrorKey(error: unknown): string | undefined {
+  if (!axios.isAxiosError(error)) return undefined;
+  const data: unknown = error.response?.data;
+  const errorClass = typeof data === "object" && data !== null ? (data as ApiErrorBody).error : undefined;
+  const deactivatedKey = getAccountDeactivatedKey(errorClass);
+  if (deactivatedKey) return deactivatedKey;
+  const status = error.response?.status;
+  return status ? LOGIN_ERROR_KEYS[status] : undefined;
 }

@@ -1,31 +1,32 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { DashboardListLoading } from "@/components/Dashboard/common/DashboardListLoading";
-import {
-  apiPathOpportunity,
-  AUTH_HINT_COOKIE_NAME,
-  cacheTTL,
-  CARD_LIMIT,
-  MAP_LIMIT,
-  TABLE_LIMIT,
-} from "@/config/constants";
+import { apiPathOpportunity, AUTH_HINT_COOKIE_NAME, cacheTTL, CARD_LIMIT, TABLE_LIMIT } from "@/config/constants";
 import { useGetQuery, usePageParam } from "@/hooks";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { getCookie } from "@/utils/helpers";
-import { ApiVolunteerOpportunityGetList, ApiOptionLists, QueryParamsKeys, SortOrder, UserRole } from "need4deed-sdk";
+import {
+  ApiVolunteerOpportunityGetList,
+  ApiOptionLists,
+  OpportunityStatusType,
+  QueryParamsKeys,
+  SortOrder,
+  UserRole,
+} from "need4deed-sdk";
 import { OpportunityCardsFilter } from "./Filters/types";
-import { AppointmentSort, isAppointmentSort, serializeOpportunityFilters } from "./helpers";
+import { buildOpportunityListFilter } from "./buildOpportunityListFilter";
+import { AppointmentSort, isAppointmentSort } from "./helpers";
 import { OpportunityCardList } from "./OpportunityCardList";
 import { ViewMode } from "../common/types";
 import { OpportunityTableList } from "./OpportunityTableList";
-import { DEFAULT_OPPORTUNITY_STATUSES, STATUS_PARAM, VOLUNTEER_OPPORTUNITY_STATUSES } from "./Filters/constants";
 import { createOpportunityFilterSections } from "./Filters/helpers";
 import { getSectionItems } from "../common/CardsFilter/selectionFilters";
 import { useTranslation } from "react-i18next";
-import { LoadingOpportunityTableList } from "./LoadingOpportunityTableList";
 import { LoadingMapView } from "../common/MapView/LoadingMapView";
-import { createOpportunityMarkers, createSingleVolunteerMarker } from "../common/MapView/helpers";
+import { createSingleVolunteerMarker } from "../common/MapView/helpers";
 import { SingleFilter } from "../common/MapView/types";
 import { OpportunityMapView } from "./OpportunityMapView";
+import { hasUnsupportedDistrictMapFilter } from "../common/MapView/helpers";
+import { ListError } from "../common/ListError";
 
 type OpportunityWithAccompanying = ApiVolunteerOpportunityGetList & {
   accompanyingDetails?: { appointmentDate?: string };
@@ -57,9 +58,15 @@ type Props = {
   volunteerId?: string;
   viewMode: ViewMode;
   volunteerFilter: SingleFilter | undefined;
+  defaultStatuses: OpportunityStatusType[];
+  agentId?: number;
 };
 
-export function OpportunityListController({
+export function OpportunityListController(props: Props) {
+  return <OpportunityListControllerContent key={props.viewMode} {...props} />;
+}
+
+function OpportunityListControllerContent({
   setNumOfOpps,
   sortOrder,
   filter,
@@ -68,6 +75,8 @@ export function OpportunityListController({
   volunteerId,
   viewMode,
   volunteerFilter,
+  defaultStatuses,
+  agentId,
 }: Props) {
   const { currentPage, setCurrentPage } = usePageParam();
   const { t, i18n } = useTranslation();
@@ -77,27 +86,22 @@ export function OpportunityListController({
   const isRoleKnown = Boolean(user) || getCookie(AUTH_HINT_COOKIE_NAME) !== "true";
   const isListView = viewMode === ViewMode.LIST;
   const isMapView = viewMode === ViewMode.MAP;
-  const limit = isListView ? TABLE_LIMIT : isMapView ? MAP_LIMIT : CARD_LIMIT;
+  const hasUnsupportedMapFilters =
+    isMapView && (Boolean(filter.search) || hasUnsupportedDistrictMapFilter(filter.district));
+  const limit = isListView ? TABLE_LIMIT : isMapView ? 1 : CARD_LIMIT;
 
-  const serializedFilter = serializeOpportunityFilters(filter, undefined, false, {
-    serializeToIDs: true,
+  const serializedFilter = buildOpportunityListFilter({
+    filter,
     apiFilterOptions,
+    volunteerId,
+    agentId,
+    isVolunteer,
+    defaultStatuses,
   });
-
-  if (volunteerId) {
-    serializedFilter.set("volunteer", volunteerId);
-  }
-
-  if (isVolunteer) {
-    serializedFilter.delete(STATUS_PARAM);
-    VOLUNTEER_OPPORTUNITY_STATUSES.forEach((status) => serializedFilter.append(STATUS_PARAM, status));
-  } else if (!serializedFilter.has(STATUS_PARAM)) {
-    DEFAULT_OPPORTUNITY_STATUSES.forEach((defaultStatus) => serializedFilter.append(STATUS_PARAM, defaultStatus));
-  }
 
   const backendSortOrder = isAppointmentSort(sortOrder) ? SortOrder.NewToOld : (sortOrder as SortOrder);
 
-  const { data, count, isLoading } = useGetQuery<ApiVolunteerOpportunityGetList[]>({
+  const { data, count, isLoading, isError, error } = useGetQuery<ApiVolunteerOpportunityGetList[]>({
     queryKey: ["opportunities"],
     apiPath: `${apiPathOpportunity}/`,
     params: {
@@ -107,7 +111,9 @@ export function OpportunityListController({
       filter: serializedFilter,
     },
     staleTime: cacheTTL,
-    enabled: isRoleKnown,
+    enabled: isRoleKnown && (!isMapView || hasUnsupportedMapFilters),
+    keepPreviousData: isMapView,
+    toastOnError: false,
   });
 
   const rawOpportunities: ApiVolunteerOpportunityGetList[] = data || [];
@@ -120,31 +126,21 @@ export function OpportunityListController({
     ? sortByAppointmentDate(rawOpportunities, sortOrder)
     : rawOpportunities;
 
-  const markers = useMemo(
-    () => createOpportunityMarkers(opportunities, t, i18n.language, volunteerId),
-    [opportunities, i18n.language],
-  );
-
   const volunteerMarker = createSingleVolunteerMarker(volunteerFilter, t, i18n.language);
 
-  const markerCount = useMemo(() => {
-    return markers?.flatMap((marker) => marker.children ?? []).length ?? 0;
-  }, [markers]);
-
-  const activeCount = isMapView ? markerCount : (count ?? 0);
-
   useEffect(() => {
-    setNumOfOpps(activeCount);
-  }, [activeCount, setNumOfOpps]);
+    if (!isMapView || hasUnsupportedMapFilters) setNumOfOpps(count);
+  }, [count, hasUnsupportedMapFilters, isMapView, setNumOfOpps]);
 
   const isPending = isLoading || !isRoleKnown;
-  if (isPending && isListView) return <LoadingOpportunityTableList dropdownFilters={dropdownFilters} />;
   if (isPending && isMapView) return <LoadingMapView />;
-  if (isPending) return <DashboardListLoading />;
+  if (isPending && !isListView) return <DashboardListLoading />;
+  if (isError) return <ListError error={error} />;
 
   if (isListView) {
     return (
       <OpportunityTableList
+        isLoading={isPending}
         opportunities={opportunities}
         count={count}
         itemsPerPage={limit}
@@ -159,14 +155,7 @@ export function OpportunityListController({
 
   if (isMapView) {
     return (
-      <OpportunityMapView
-        markers={markers}
-        volunteerMarker={volunteerMarker}
-        count={count}
-        itemsPerPage={limit}
-        currentPage={currentPage}
-        setCurrentPage={setCurrentPage}
-      />
+      <OpportunityMapView filter={serializedFilter} onCountChange={setNumOfOpps} volunteerMarker={volunteerMarker} />
     );
   }
 

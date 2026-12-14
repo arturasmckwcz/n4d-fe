@@ -51,25 +51,39 @@ export const MatchRow = styled.button`
 
 export const MatchActions = styled.div`
   display: flex;
-  gap: 8px;
-  margin-top: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-8);
+
+  > button {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 `;
 
-interface SmallButtonProps {
-  $primary?: boolean;
-}
+export const DomainAgentRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding: 12px 16px;
+  margin-top: var(--spacing-8);
+  border: 1px solid var(--color-grey-200);
+  border-radius: 8px;
+  background: var(--color-white);
+`;
 
-export const SmallButton = styled.button<SmallButtonProps>`
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-size: 0.875rem;
+export const DomainAgentTitle = styled.p`
   font-weight: 600;
-  cursor: pointer;
-  border: 1px solid ${({ $primary }) => ($primary ? "var(--color-aubergine)" : "var(--color-grey-300)")};
-  background: ${({ $primary }) => ($primary ? "var(--color-aubergine)" : "var(--color-white)")};
-  color: ${({ $primary }) => ($primary ? "var(--color-white)" : "var(--color-midnight)")};
+  color: var(--color-midnight);
+  overflow-wrap: anywhere;
+`;
 
-  &:hover {
-    opacity: 0.85;
-  }
+export const DomainAgentAddress = styled.p`
+  font-size: 0.875rem;
+  color: var(--color-grey-500);
 `;

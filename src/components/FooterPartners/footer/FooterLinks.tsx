@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { ATag } from "../../styled/tags";
 import { Paragraph } from "../../styled/text";
-import { FooterLink } from "@/types";
+import { FooterLink } from "@/types/FooterLink";
 
 interface FooterLinkProps {
   links: FooterLink[];
@@ -13,14 +13,14 @@ const FrameContainer = styled.div`
   gap: var(--homepage-footer-partners-section-footer-frame-container-gap);
 `;
 
-export default function FooterLinks({ links }: FooterLinkProps) {
+export function FooterLinks({ links }: FooterLinkProps) {
   const { t } = useTranslation();
 
   return (
     <FrameContainer>
       {links.map(([link, href]) => {
         return (
-          <ATag key={link} href={`/${href}`}>
+          <ATag key={link} href={href}>
             <Paragraph
               key={link}
               color="var(--color-magnolia)"

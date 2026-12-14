@@ -1,34 +1,104 @@
 {
-  "homepage": {
-    "heroSection": {
-      "menuItems": {
-        "about": "ÜBER UNS",
-        "volunteeringOpportunities": "Ehrenamtsbedarfe",
-        "events": "VERANSTALTUNGEN",
-        "openMenu": "Menü öffnen"
-      },
-      "content": {
-        "heroText": "Ehrenamtliche Unterstützung für Geflüchtete",
-        "heroSupportingText": "Wir vermitteln Ehrenamtliche an Gemeinschaftsunterkünften in Berlin",
-        "buttonJoinVolunteer": "Finde jetzt dein Ehrenamt",
-        "buttonJoinRefugeeCenter": "Für Einrichtungen"
-      }
+  "notFound": {
+    "message": "Seite Nicht Gefunden",
+    "goHome": "Zur Startseite"
+  },
+  "opportunityTranslations": {
+    "target": "Übersetzung: {{language}}",
+    "review": "Übersetzung prüfen",
+    "close": "Prüfung schließen",
+    "targetLanguage": "Übersetzungssprache",
+    "edit": "Übersetzung bearbeiten",
+    "save": "Übersetzung speichern",
+    "confirm": "Übersetzung bestätigen",
+    "cancel": "Abbrechen",
+    "retry": "Erneut versuchen",
+    "changeOriginal": "Originalsprache ändern",
+    "originalLanguage": "Originalsprache",
+    "dialogTitle": "Originalsprache ändern?",
+    "dialogBody": "Wählen Sie die Sprache, in der der Originaltext verfasst wurde. Dies ändert die Ausgangssprache des Angebots, nicht die Oberflächensprache.",
+    "replaceWarning": "Alle Übersetzungen, auch von Menschen bearbeitete, werden neu erstellt. Prüfen Sie sie anschließend erneut.",
+    "required": "Bitte geben Sie eine Übersetzung ein.",
+    "tooLong": "Verwenden Sie höchstens {{max}} Zeichen (aktuell {{count}}).",
+    "shortenOnly": "Bereits über {{max}} Zeichen; kürzen Sie auf höchstens {{allowed}} (aktuell {{count}}).",
+    "changedBeforeConfirm": "Seit dem Öffnen der Prüfung wurde eine Übersetzung geändert. Prüfen Sie den aktuellen Text vor dem Bestätigen.",
+    "changedDuringEdit": "Das Original oder die Übersetzung wurde während Ihrer Bearbeitung geändert. Brechen Sie ab und prüfen Sie den aktuellen Text vor dem Speichern.",
+    "staleError": "Die Übersetzungen konnten nicht aktualisiert werden. Der angezeigte Text ist möglicherweise veraltet. Ihre ungespeicherten Änderungen bleiben erhalten; versuchen Sie es vor dem Speichern oder Bestätigen erneut.",
+    "saved": "Übersetzung gespeichert",
+    "confirmed": "Fertige maschinelle Übersetzungen bestätigt",
+    "languageChanged": "Originalsprache aktualisiert; Übersetzungen werden neu erstellt",
+    "reviewStatus": {
+      "missing": "Übersetzung nicht verfügbar",
+      "pending": "Übersetzung wird erstellt",
+      "failed": "Übersetzung prüfen"
+    },
+    "title": "Übersetzungen",
+    "loading": "Übersetzungen werden geladen…",
+    "error": "Die Übersetzungen konnten nicht geladen werden. Wählen Sie „Erneut versuchen“.",
+    "empty": "Für dieses Angebot ist kein übersetzbarer Text vorhanden.",
+    "original": "Original",
+    "mixedLanguages": "Mehrere Sprachen",
+    "unknownLanguage": "Sprache nicht erfasst",
+    "sameAsOriginal": "Dies ist die Originalsprache; siehe Originaltext.",
+    "originalStillShown": "Es liegt keine fertige Übersetzung vor. Im Angebot wird stattdessen der Originaltext angezeigt.",
+    "missing": "Keine Übersetzung vorhanden. Im Angebot wird stattdessen der Originaltext angezeigt.",
+    "unknownError": "Die Übersetzung konnte nicht abgeschlossen werden.",
+    "fields": {
+      "title": "Titel",
+      "info": "Beschreibung"
+    },
+    "languages": {
+      "en": "Englisch",
+      "de": "Deutsch"
+    },
+    "reasons": {
+      "empty": "Die Übersetzung war leer.",
+      "length_ratio": "Die Länge der Übersetzung hat die Prüfung nicht bestanden.",
+      "token_missing": "Erforderliche Angaben wurden in der Übersetzung nicht beibehalten.",
+      "email_missing": "Eine E-Mail-Adresse aus dem Original fehlt in der Übersetzung.",
+      "url_missing": "Ein Link aus dem Original fehlt in der Übersetzung.",
+      "phone_missing": "Eine Telefonnummer aus dem Original fehlt in der Übersetzung.",
+      "date_missing": "Ein Datum aus dem Original fehlt oder wurde in der Übersetzung verändert.",
+      "time_missing": "Eine Uhrzeit aus dem Original fehlt oder wurde in der Übersetzung verändert.",
+      "number_missing": "Eine Zahl aus dem Original fehlt oder wurde in der Übersetzung verändert.",
+      "untranslated": "Der Text scheint nicht übersetzt zu sein.",
+      "source_is_target": "Der Originaltext ist möglicherweise bereits in der Zielsprache.",
+      "wrong_language": "Die Übersetzung ist nicht in der erwarteten Sprache.",
+      "bad_response": "Der Übersetzungsdienst hat eine ungültige Antwort geliefert.",
+      "provider_unavailable": "Der Übersetzungsdienst war nicht verfügbar."
+    },
+    "confirmFailed": "Einige Übersetzungen konnten nicht bestätigt werden. Erfolgreiche Bestätigungen bleiben erhalten. Prüfen Sie den Fehler, bevor Sie es erneut versuchen.",
+    "writeFailed": "Einige Änderungen konnten nicht gespeichert werden. Erfolgreiche Änderungen bleiben erhalten, nicht gespeicherter Text bleibt im Editor. Prüfen Sie den Fehler, bevor Sie es erneut versuchen.",
+    "regenerate": "Übersetzung neu erstellen",
+    "regenerateTitle": "Diese Übersetzung neu erstellen?",
+    "regenerateBody": "Neue automatische Übersetzungen ersetzen {{fields}} auf {{language}}, einschließlich manueller Änderungen. Der Originaltext bleibt unverändert.",
+    "regenerateFieldFailed": "{{field}} konnte nicht neu erstellt werden. {{reason}}",
+    "retryLimitReached": "Die maximale Anzahl automatischer Übersetzungsversuche wurde erreicht. Sie können die Übersetzung weiterhin manuell bearbeiten.",
+    "regenerateRequested": "Neuerstellung der Übersetzung angefordert",
+    "changedBeforeRegeneration": "Das Original oder die Übersetzung wurde geändert. Schließen Sie diesen Dialog und prüfen Sie den aktuellen Text, bevor Sie es erneut versuchen."
+  },
+  "website": {
+    "header": {
+      "about": "Über Uns",
+      "volunteer": "Einsätze",
+      "events": "Veranstaltungen",
+      "login": "Anmelden",
+      "dashboard": "Dashboard",
+      "logout": "Abmelden",
+      "openMenu": "Menü öffnen",
+      "closeMenu": "Menü schließen",
+      "language": "Sprache",
+      "mainNavigation": "Hauptnavigation"
     },
     "footer": {
-      "about": "ÜBER",
+      "operator": "Träger",
+      "about": "Über Uns",
+      "forOrganizations": "Für Organisationen",
       "faq": "FAQ",
-      "legalNotice": "Rechtlicher Hinweis",
+      "legal": "Rechtliches",
       "privacy": "Datenschutz",
-      "vpa": "Ehrenamtliche Vereinbarung",
-      "contact": "Kontakt",
-      "legal": {
-        "guidelines": "Need4Deed Richtlinien",
-        "legalNotice": "Rechtlicher Hinweis",
-        "dataPrivacy": "Datenschutz",
-        "agreement": "Ehrenamtliche Vereinbarung",
-        "cookies": "Cookies"
-      },
-      "forOrganisations": "FÜR ORGANISATIONEN"
+      "agreement": "Ehrenamtliche Vereinbarung",
+      "contact": "Kontakt"
     },
     "iframeTitles": {
       "howToVolunteer": "Wie Du Geflüchtete in Deiner Nachbarschaft unterstützen können"
@@ -61,7 +131,7 @@
         "accompanyARefugee": "Begleitung",
         "accompanyARefugeeInfo": "Sprichst Du fließend Deutsch und eine weitere Sprache? Begleite Geflüchtete zu Ämtern, Ärzt*innen oder anderen Terminen, um bei den bürokratischen Anliegen und der Übersetzung zu helfen."
       },
-      "footerButton": "Siehe Ehrenamtsbedarfe"
+      "footerButton": "Siehe Einsätze"
     },
     "processSteps": {
       "headline": "Wie Du Geflüchtete in Deiner Nachbarschaft unterstützen kannst",
@@ -134,17 +204,28 @@
     "viewDetails": "Veranstaltungsdetails ansehen",
     "backToEvents": "Zurück zu allen kommenden Veranstaltungen",
     "register": "Jetzt anmelden",
-    "registrationUnavailable": "Die Anmeldung ist noch nicht verfügbar.",
+    "registrationUnavailable": "Die Anmeldung ist nicht verfügbar.",
     "loading": "Veranstaltung wird geladen…",
     "loadError": "Die Veranstaltung konnte nicht geladen werden. Bitte versuche es erneut.",
     "empty": "Keine kommende Veranstaltung",
-    "emptyDescription": "Schau bald wieder vorbei, um unsere nächste Veranstaltung zu sehen."
+    "emptyDescription": "Schau bald wieder vorbei, um unsere nächste Veranstaltung zu sehen.",
+    "archive": {
+      "heading": "Vergangene Veranstaltungen und Workshops",
+      "intro": "Hier findest Du einen Rückblick auf unsere bisherigen Veranstaltungen und Workshops.",
+      "filterLabel": "Vergangene Veranstaltungen nach Typ filtern",
+      "filterAll": "Alle",
+      "filterEvents": "Veranstaltungen",
+      "filterWorkshops": "Workshops",
+      "hostedBy": "Veranstaltet von {{name}}",
+      "emptyFilter": "In dieser Kategorie gibt es noch keine vergangenen Veranstaltungen oder Workshops."
+    }
   },
   "form": {
     "error": {
       "required": "Dieses Feld ist erforderlich",
-      "postcode": "Bitte nur die PLZ eintragen (keine Buchstaben, nur Zahlen)",
       "postcodeGermany": "Bitte eine gültige deutsche PLZ eintragen (5 Ziffern)",
+      "postcodeUnknown": "Diese PLZ konnten wir nicht finden. Bitte überprüfe sie.",
+      "postcodeBerlin": "Bitte eine gültige Berliner PLZ eintragen",
       "email": "Muss eine gültige E-Mail-Adresse sein",
       "badEmail": "Keine gültige Betreiber E-Mail",
       "location": "Bitte wähle mindestens einen Standort aus",
@@ -153,11 +234,18 @@
       "labelErrors": "Fehler",
       "activity": "Bitte wähle mindestens eine Aktivität aus",
       "language": "Bitte wähle mindestens eine Sprache aus",
+      "languageLevel": "Bitte wähle für jede Sprache ein Niveau aus",
       "number": "Bitte gib eine Nummer ein"
     },
+    "postcodeChecking": "PLZ wird geprüft…",
     "button": {
       "more": "mehr...",
+      "less": "weniger...",
       "submit": "Senden"
+    },
+    "consent": {
+      "dataPrivacy": "Datenschutz",
+      "guidelines": "Need4Deed Richtlinien"
     },
     "schedule": {
       "0": "Andere",
@@ -293,7 +381,7 @@
       }
     },
     "addOpportunity": {
-      "header": "Ehrenamtsbedarf",
+      "header": "Einsatz",
       "thankYou": {
         "header": "Vielen Dank für das Ausfüllen des Antragsformulars zur ehrenamtlichen Unterstützung der Unterkunft!",
         "para": "Wir sollten uns in den nächsten Arbeitstagen bei Dir melden. Sollte dies nicht der Fall sein, wende Dich bitte an contact@need4deed.org"
@@ -344,7 +432,7 @@
           }
         },
         "opportunityType": {
-          "header": "Art des Bedarfs",
+          "header": "Art des Einsatzes",
           "volunteering": "Allgemeine ehrenamtliche Tätigkeit",
           "accompanying": "Begleitung zu einem Termin",
           "regular": "Regelmäßig oder Veranstaltungen",
@@ -401,7 +489,7 @@
           },
           "schedule": {
             "header": "Zeitplan",
-            "helpText": "Bitte wähle die benötigten Zeitfenster für die ehrenamtliche Tätigkeit oder das genaue Datum für eine einmalige Veranstaltung aus.",
+            "helpText": "Bitte wähle die benötigten Zeitfenster für den Einsatz oder das genaue Datum für eine einmalige Veranstaltung aus.",
             "or": "oder",
             "oneTimeLabel": "Einmaliges Veranstaltungsdatum",
             "error": "Veranstaltungsdatum oder Zeitplan erforderlich",
@@ -409,11 +497,11 @@
           },
           "skills": {
             "header": "Fähigkeiten",
-            "helpText": "Bitte wähle die für die ehrenamtliche Tätigkeit benötigten Fähigkeiten aus."
+            "helpText": "Bitte wähle die für den Einsatz benötigten Fähigkeiten aus."
           },
           "languagesRefugee": {
             "header": "Kommunikation ist möglich auf",
-            "helpText": "Bitte wähle die während der ehrenamtlichen Tätigkeit benötigten Sprachen aus."
+            "helpText": "Bitte wähle die während des Einsatzes benötigten Sprachen aus."
           },
           "numberVolunteers": {
             "label": "Wie viele Ehrenamtliche werden benötigt",
@@ -427,14 +515,20 @@
     }
   },
   "dashboard": {
+    "projectPicker": {
+      "label": "Projekt",
+      "all": "Alle Projekte"
+    },
     "emailNote": {
       "label": "Text zur E-Mail hinzufügen (optional)",
       "placeholder": "Dieser Text wird der E-Mail hinzugefügt."
     },
     "common": {
+      "csvExport": "CSV exportieren",
       "loading": "Wird geladen...",
       "selectOption": "Option auswählen...",
       "selectOptions": "Optionen auswählen...",
+      "commuteRange": "{{min}}-{{max}} Min.",
       "datePrefix": {
         "appliedOn": "Beworben am",
         "matchedOn": "Zugeordnet am",
@@ -539,12 +633,28 @@
           "regular-accompanying": "Regelmäßig + Begleitend"
         }
       },
+      "retry": "Erneut versuchen",
+      "myVolunteers": "Meine Ehrenamtlichen",
+      "need4deedVolunteers": "Need4Deed-Ehrenamtliche",
+      "askNeed4deedToContact": "Bitte Need4Deed, den Kontakt für Dich herzustellen.",
       "volunteers": "Ehrenamtliche",
       "languages": "Sprachen",
       "activities": "Aktivitäten",
       "skillsExperience": "Fähigkeiten & Erfahrungen",
       "preferredAvailability": "Bevorzugte Verfügbarkeit",
       "preferredDistricts": "Bevorzugte Bezirke",
+      "languageMatch": {
+        "label": "Ausgewählte Sprachen",
+        "any": "Mindestens eine davon",
+        "all": "Alle davon",
+        "and": "und",
+        "or": "oder"
+      },
+      "germanProficiency": {
+        "label": "Deutschkenntnisse",
+        "fluent": "Fließend oder Muttersprache",
+        "belowFluent": "Weniger als fließend"
+      },
       "langProficiency": {
         "beginner": "Anfänger",
         "intermediate": "Mittelstufe",
@@ -558,65 +668,138 @@
         "vol-matched": "Zugeordnet",
         "vol-needs-rematch": "Erneute Zuordnung erforderlich",
         "vol-past": "Vergangen"
+      },
+      "importVolunteers": "Ehrenamtliche importieren",
+      "importTarget": "Einrichtung für den Import",
+      "closeImport": "Schließen",
+      "exportConfirm": {
+        "title": "Ehrenamtliche exportieren",
+        "scope": {
+          "agent": "Exportiert die Ehrenamtlichen von {{title}}.",
+          "traeger": "Exportiert die Ehrenamtlichen aller Einrichtungen Deines Trägers.",
+          "perAgent": "Exportiert die Ehrenamtlichen Deiner {{count}} Einrichtungen, eine Datei pro Einrichtung."
+        },
+        "criteria": "Nur Ehrenamtliche, die hierzu passen:",
+        "noCriteria": "Es sind keine Filter und keine Suche gesetzt, daher werden alle exportiert.",
+        "criterion": {
+          "opportunity": "Einsatz: {{value}}",
+          "search": "Suche: „{{value}}“",
+          "filter": "{{value}}"
+        },
+        "confirm": "Exportieren",
+        "cancel": "Abbrechen"
       }
     },
     "home": {
+      "ngoVolunteers": "NGO-Freiwillige",
       "content": {
         "header": "Dashboard Startseite",
         "newTags": "Neueste Tags",
         "taggedComment": "{{user}} hat dich in {{entityType}}: {{entityTitle}} markiert",
         "noTaggedComments": "Du bist derzeit in keinen Kommentaren markiert",
         "requestSuggestNotification": "{{user}} → {{entityTitle}}: {{text}}",
-        "newOpportunities": "Neueste Ehrenamtsbedarfe",
+        "newOpportunities": "Neueste Einsätze",
         "newVolunteers": "Neueste Ehrenamtliche",
         "loading": "Wird geladen...",
         "error": "Beim Laden der Seite ist ein Fehler aufgetreten. Bitte aktualisieren Sie die Seite.",
         "mostRelevantOpp": "Relevanteste Angebote",
         "mostRelevantOppDesc": "(basierend auf Bezirk und Verfügbarkeit)",
-        "mostRelevantNoResults": "Es werden keine Ergebnisse angezeigt. Versuchen Sie, Ihre Verfügbarkeit oder Ihren Bezirk in Ihrem Profil anzupassen, um mehr Ergebnisse zu sehen."
+        "mostRelevantNoResults": "Es werden keine Ergebnisse angezeigt. Versuchen Sie, Ihre Verfügbarkeit oder Ihren Bezirk in Ihrem Profil anzupassen, um mehr Ergebnisse zu sehen.",
+        "myActivity": "Meine letzten Aktivitäten",
+        "noActivity": "Noch keine Kommentare oder Änderungen von dir",
+        "unreadTags": "Ungelesene Markierungen",
+        "noTaggedCommentsThisWeek": "Diese Woche hat Dich niemand markiert",
+        "noActivityThisWeek": "Diese Woche noch nichts von dir",
+        "earlierActivity": "Früher ({{count}})"
       },
       "sidebar": {
-        "home": "Startseite",
+        "dashboard": "Dashboard",
         "volunteers": "Ehrenamtliche",
-        "opportunities": "Ehrenamtsbedarfe",
-        "agents": "Einrichtungen/Projekte",
+        "opportunities": "Einsätze",
+        "organizations": "Organisationen",
         "racs": "RACs",
-        "posts": "Beiträge",
+        "discussions": "Diskussionen",
         "calendar": "Kalender",
-        "profile": "Profil",
+        "metrics": "Kennzahlen",
+        "settings": "Einstellungen",
+        "accounts": "Konten",
+        "groups": "Gruppen",
+        "emails": "E-Mails",
+        "logout": "Abmelden",
         "more": "Mehr",
-        "admin": "Admin"
+        "admin": "Admin",
+        "unreadMentions_one": "1 ungelesene Erwähnung",
+        "unreadMentions_other": "{{count}} ungelesene Erwähnungen",
+        "legal": "Rechtliches",
+        "privacy": "Datenschutz",
+        "agreement": "Ehrenamtliche Vereinbarung",
+        "help": "Hilfe",
+        "agents": "Einrichtungen / Projekte",
+        "home": "Startseite",
+        "posts": "Beiträge",
+        "profile": "Profil",
+        "statistics": "Statistiken",
+        "group": "Gruppe"
       },
-      "createOpportunity": "Neue Möglichkeit erstellen"
+      "createOpportunity": "Neuen Einsatz erstellen"
     },
     "map": {
       "address": "Anschrift",
       "volunteers": "Ehrenamtliche",
-      "opportunities": "Ehrenamtsbedarfe",
+      "opportunities": "Einsätze",
       "agents": "Einrichtungen",
+      "markerHelper": {
+        "opportunities": "*Ein Marker kann einen oder mehrere Einsätze enthalten",
+        "agents": "*Ein Marker kann eine oder mehrere Einrichtungen enthalten",
+        "volunteers": "*Ein Marker kann eine oder mehrere Ehrenamtliche enthalten"
+      },
+      "addressNotice": {
+        "opportunities": "*Einsätze ohne geprüfte Adresse werden nicht auf der Karte angezeigt.",
+        "agents": "*Einrichtungen ohne geprüfte Adresse werden nicht auf der Karte angezeigt.",
+        "volunteers": "*Ehrenamtliche ohne geprüfte Adresse werden nicht auf der Karte angezeigt."
+      },
+      "districtList": "Bezirke",
+      "densityLegend": "Dunklere Flächen zeigen mehr Ergebnisse",
+      "additionalCounts": "Ergebnisse außerhalb der Bezirke",
+      "unassignedBerlin": "Nicht zugeordnet in Berlin",
+      "outsideBerlin": "Außerhalb Berlins",
+      "remote": "Ortsunabhängig",
+      "backToOverview": "Zurück zur Berlin-Übersicht",
+      "selectedDistrictCount": "{{count}} Ergebnisse in diesem Bezirk",
+      "loading": "Bezirksergebnisse werden geladen…",
+      "loadError": "Kartendaten konnten nicht geladen werden. Bitte erneut versuchen.",
+      "unsupportedFilters": "Die Bezirkskarte kann Such- oder verknüpfte Profilfilter noch nicht anwenden. Entfernen Sie diese Filter, um passende Bezirksergebnisse zu sehen.",
+      "emptyDistrict": "Keine Ergebnisse für diesen Bezirk und die aktiven Filter.",
+      "emptyOverview": "Für die aktiven Filter gibt es keine Ergebnisse in Berlin.",
+      "truncated": "Es werden nur die ersten {{max}} passenden Ergebnisse angezeigt.",
+      "viewAllResults": "Alle Ergebnisse in der Kartenansicht anzeigen",
+      "volunteersInterested": "Ehrenamtliche mit Interesse an {{district}}",
+      "volunteersInterestedExplainer": "Die Zahlen für Ehrenamtliche basieren auf bevorzugten Bezirken und können sich überschneiden. Markierungen zeigen ungefähre Standorte und können sich überlagern.",
       "legend": {
         "title": "Legende",
-        "opportunity": "Ehrenamtsbedarfe",
+        "opportunity": "Einsätze",
         "rac": "Unterkunft für Geflüchtete",
+        "otherRac": "Weitere Berliner Unterkünfte für Geflüchtete",
         "volunteer": "Ehrenamtliche",
-        "numberOfEntities": "Anzahl der Ehrenamtliche oder Ehrenamtsbedarfe"
+        "cluster": "Gebündelte Markierungen",
+        "numberOfEntities": "Anzahl der Ehrenamtlichen oder Einsätze"
       },
       "scrollZoom": "Scroll-Zoom umschalten",
       "otherRacs": "Weitere Berliner Unterkünfte für Geflüchtete umschalten",
       "errorRac": "Fehler beim Abrufen der Berliner Unterkünfte für Geflüchtete"
     },
-    "posts": {
-      "searchPosts": "Beiträge, Antworten, Personen und Ehrenamtsbedarfe suchen",
+    "discussions": {
+      "searchDiscussions": "Diskussionen, Antworten, Personen und Einsätze suchen",
       "clearSearch": "Suche löschen",
-      "noSearchResults": "Keine passenden Beiträge gefunden.",
+      "noSearchResults": "Keine passenden Diskussionen gefunden.",
       "peopleTitle": "Personen",
-      "peopleDescription": "Beiträge nach Community-Mitglied filtern",
-      "postedBy": "Verfasst von",
+      "peopleDescription": "Diskussionen nach Community-Mitglied filtern",
+      "startedBy": "Gestartet von",
       "anyone": "Alle",
-      "everyoneDescription": "Beiträge von allen anzeigen",
+      "everyoneDescription": "Diskussionen von allen anzeigen",
       "findPerson": "Person suchen",
       "noPeople": "Keine passenden Personen gefunden.",
-      "allPosts": "Alle Beiträge",
+      "allDiscussions": "Alle Diskussionen",
       "roles": {
         "agent": "Einrichtung/Projekt",
         "coordinator": "Koordination",
@@ -624,12 +807,12 @@
       },
       "inputPlaceholder": "Nachricht eingeben...",
       "send": "Senden",
-      "addBookmark": "Beitrag für später speichern",
-      "removeBookmark": "Beitrag aus gespeicherten Elementen entfernen",
-      "bookmarkAdded": "Beitrag für später gespeichert",
-      "bookmarkRemoved": "Beitrag aus gespeicherten Elementen entfernt",
+      "addBookmark": "Diskussion für später speichern",
+      "removeBookmark": "Diskussion aus gespeicherten Elementen entfernen",
+      "bookmarkAdded": "Diskussion für später gespeichert",
+      "bookmarkRemoved": "Diskussion aus gespeicherten Elementen entfernt",
       "sendReply": "Antwort senden",
-      "created": "Beitrag erfolgreich erstellt",
+      "created": "Diskussion erfolgreich erstellt",
       "reply": "Antworten",
       "replyingTo": "Antwort an {{name}}",
       "cancelReply": "Antwort abbrechen",
@@ -642,11 +825,11 @@
       "replyCreated": "Antwort erfolgreich gesendet",
       "replyUpdated": "Antwort erfolgreich aktualisiert",
       "replyDeleted": "Antwort erfolgreich gelöscht",
-      "linkOpportunity": "Ehrenamtsbedarf verknüpfen",
+      "linkOpportunity": "Einsatz verknüpfen",
       "tagNgo": "Organisation markieren",
       "searchNgos": "Organisationen suchen (in der Nähe zuerst)",
       "noNgos": "Keine Organisationen gefunden",
-      "searchOpportunities": "Ehrenamtsbedarfe suchen",
+      "searchOpportunities": "Einsätze suchen",
       "done": "Fertig",
       "addEmoji": "Emoji hinzufügen",
       "searchEmoji": "Emojis suchen",
@@ -662,20 +845,20 @@
       "reactionCount_one": "Reaktion {{emoji}}, insgesamt 1",
       "reactionCount_other": "Reaktion {{emoji}}, insgesamt {{count}}",
       "everyone": "Alle",
-      "removeOpportunity": "Ehrenamtsbedarf entfernen",
-      "noOpportunities": "Keine Ehrenamtsbedarfe gefunden",
+      "removeOpportunity": "Einsatz entfernen",
+      "noOpportunities": "Keine Einsätze gefunden",
       "empty": "Noch keine Beiträge. Sei der Erste, der eine Nachricht postet.",
       "options": "Beitragsoptionen",
       "edit": "Beitrag bearbeiten",
       "delete": "Beitrag löschen",
       "save": "Speichern",
       "cancel": "Abbrechen",
-      "updated": "Beitrag erfolgreich aktualisiert",
-      "deleted": "Beitrag erfolgreich gelöscht",
+      "updated": "Diskussion erfolgreich aktualisiert",
+      "deleted": "Diskussion erfolgreich gelöscht",
       "unknownUser": "Benutzer",
       "deleteDialog": {
-        "title": "Beitrag löschen?",
-        "message": "Dieser Beitrag wird unwiderruflich gelöscht."
+        "title": "Diskussion löschen?",
+        "message": "Diese Diskussion wird unwiderruflich gelöscht."
       },
       "deleteReplyDialog": {
         "title": "Antwort löschen?",
@@ -708,10 +891,17 @@
       "login": "Anmelden",
       "createNgoAccount": "NGO-Konto erstellen",
       "createVolunteerAccount": "Freiwilligenkonto erstellen",
+      "newToNeed4Deed": "Neu bei Need4Deed?",
       "email": "Email",
       "password": "Passwort",
       "rememberMe": "Angemeldet bleiben",
       "forgotPassword": "Passwort vergessen",
+      "errors": {
+        "missingFields": "Bitte E-Mail und Passwort eingeben.",
+        "wrongCredentials": "E-Mail oder Passwort ist falsch.",
+        "inactive": "Ihr Konto ist nicht aktiv. Wenn Sie sich gerade registriert haben, bestätigen Sie bitte zuerst Ihre E-Mail.",
+        "unknownEmail": "Zu dieser E-Mail gibt es kein Konto."
+      },
       "emailMissing": "E-Mail fehlt.",
       "emailMissingAtChar": "Die E-Mail-Adresse muss ein '@'-Zeichen enthalten.",
       "newPassword": "Neues Passwort",
@@ -731,27 +921,41 @@
     },
     "filters": {
       "button": "FILTER",
-      "closeFilters": "FILTER SCHLIEẞEN",
-      "clearAll": "Filter löschen"
+      "title": "Filter",
+      "closeFilters": "Filter schließen",
+      "remove": "Filter entfernen: {{label}}",
+      "clearAll": "Alle Filter löschen",
+      "commute": "Max. Pendelzeit: {{minutes}} Minuten",
+      "commuteMinutesHeader": "Maximale Pendelzeit",
+      "commuteMinutesOption": "{{minutes}} Minuten"
     },
     "volunteerProfile": {
       "backToDashboard": "Zurück zum Dashboard",
       "volunteersProfile": "Profil der*des Ehrenamtlichen",
       "contactDetailsTitle": "Kontaktdaten",
       "volunteerProfile": "Freiwilligenprofil",
-      "opportunities": "Ehrenamtliche Tätigkeiten",
+      "opportunities": "Einsätze",
+      "leadFrom": "Wie hast du von uns erfahren?",
+      "leadFromEmpty": "Keine Antwort",
       "coordinatorComments": "Kommentare der Koordination",
       "documents": "Dokumente",
       "activityLog": "Aktivitätsprotokoll",
       "editButtonName": "Bearbeiten",
-      "findOppButtonName": "Ehrenamtliche Tätigkeiten finden",
+      "findOppButtonName": "Einsätze finden",
       "suggestButtonName": "Vorschlagen",
       "requestSuggest": {
         "button": "Vorschlag anfragen",
         "commentText": "Angefragt für {{opportunity}}",
         "contactMissing": "Anfrage konnte nicht gesendet werden: need4deed-Kontakt nicht gefunden",
         "success": "Anfrage gesendet",
-        "noOpportunities": "Du hast noch keine ehrenamtlichen Tätigkeiten"
+        "noOpportunities": "Du hast noch keine Einsätze",
+        "ownerSuccess": "Anfrage an die Einrichtung der freiwilligen Person gesendet",
+        "errors": {
+          "alreadyRequested": "Diese freiwillige Person wurde für den Einsatz bereits angefragt oder verknüpft.",
+          "noOwnerMembers": "Die Einrichtung der freiwilligen Person hat keine aktiven Mitglieder. Bitte frag stattdessen need4deed.",
+          "notOpen": "Der Einsatz ist nicht mehr offen.",
+          "ngoInactive": "Eure Einrichtung ist inaktiv."
+        }
       },
       "suggestDialog": {
         "title": "Diesem*r Ehrenamtlichen vorschlagen?",
@@ -759,7 +963,18 @@
         "messageEnd": "vorgeschlagen haben. Es erscheint in seinem*ihrem Profil unter \"Angefragt\".",
         "confirm": "Vorschlagen",
         "cancel": "Abbrechen",
-        "success": "Vorschlag erfolgreich gesendet"
+        "success": "Vorschlag erfolgreich gesendet",
+        "ngoSuggestTitle": "{{volunteer}} für {{opportunity}} vorschlagen?",
+        "ngoSuggestDescription": "Die freiwillige Person sieht den Vorschlag als offen.",
+        "ngoLinkTitle": "{{volunteer}} mit {{opportunity}} verknüpfen",
+        "ngoLinkDescription": "Die Person gehört zu Deiner Einrichtung. Schlag sie vor oder trag sie direkt als vermittelt oder aktiv ein.",
+        "linkConfirm": "Verknüpfen",
+        "linkSuccess": "Ehrenamtliche*r erfolgreich verknüpft",
+        "linkAs": {
+          "opp-pending": "Vorschlagen (offen)",
+          "opp-matched": "Als vermittelt eintragen",
+          "opp-active": "Als aktiv eintragen"
+        }
       },
       "activities": "Aktivitäten",
       "volunteerHeader": {
@@ -799,9 +1014,9 @@
           "unresponsive": "Nicht erreichbar",
           "unresponsive_description": "Hat nach mehreren Versuchen nie geantwortet"
         },
-        "volunteerType_title": "Art der Tätigkeit",
+        "volunteerType_title": "Art des Einsatzes",
         "change_volunteerType": "Ändern",
-        "volunteerTypeModal_title": "Art der Tätigkeit ändern",
+        "volunteerTypeModal_title": "Art des Einsatzes ändern",
         "volunteerType_options": {
           "accompanying": "Begleitend",
           "regular": "Regelmäßig",
@@ -838,7 +1053,18 @@
         "certificateGC_options": {
           "uploaded": "Hochgeladen",
           "missing": "Fehlend"
-        }
+        },
+        "owner_title": "Einrichtung",
+        "owner_none": "need4deed (Plattform)",
+        "change_owner": "Einrichtung ändern",
+        "ownerModal": {
+          "title": "Einrichtung der freiwilligen Person",
+          "search": "Einrichtungen suchen",
+          "none": "Keine Einrichtung: Plattform-Freiwillige*r",
+          "save": "Speichern",
+          "cancel": "Abbrechen"
+        },
+        "owner_platform": "need4deed"
       },
       "opportunitiesSec": {
         "tabs": {
@@ -857,7 +1083,11 @@
         "markAsPastSuccess": "Als vergangen markiert",
         "emptyState": "Noch keine Einträge in dieser Kategorie",
         "unmatchDialogTitle": "Zuordnung aufheben",
-        "unmatchDialogDescription": "Möchten Sie die Zuordnung für diese Person wirklich aufheben?"
+        "unmatchDialogDescription": "Möchten Sie die Zuordnung für diese Person wirklich aufheben?",
+        "withdraw": "Vorschlag zurückziehen",
+        "withdrawDialogTitle": "Diesen Vorschlag zurückziehen?",
+        "withdrawDialogDescription": "Der offene Vorschlag wird bei der freiwilligen Person und beim Einsatz entfernt.",
+        "withdrawSuccess": "Vorschlag zurückgezogen"
       },
       "contactDetails": {
         "title": "Kontaktdaten",
@@ -921,17 +1151,19 @@
         "confirmTitle": "Dieses Profil löschen?",
         "confirmMessage": "Dadurch wird das Profil von \"{{name}}\" dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
         "deleteSuccess": "Freiwillige:r erfolgreich gelöscht"
-      }
+      },
+      "ownerMovedAway": "Die Person gehört jetzt zu einer anderen Einrichtung. Ihr Profil ist für need4deed nicht mehr sichtbar."
     },
     "agents": {
       "agents": "Einrichtungs-/Projektverzeichnis",
+      "trustedDomains": "Vertrauenswürdige Domains",
       "table": {
         "title": "Name",
         "type": "Typ",
         "volunteerSearch": "Freiwilligensuche",
         "district": "Bezirk",
         "activeVolunteers": "Aktive Freiwillige",
-        "numberOfOpportunities": "Anzahl der Möglichkeiten",
+        "numberOfOpportunities": "Anzahl der Einsätze",
         "email": "E-Mail"
       },
       "tabs": {
@@ -1027,14 +1259,16 @@
         "approve": "Genehmigen",
         "reject": "Ablehnen",
         "approved": "Beitrittsanfrage genehmigt",
-        "rejected": "Beitrittsanfrage abgelehnt"
+        "rejected": "Beitrittsanfrage abgelehnt",
+        "staffOnly": "Anfragen für die Leitung genehmigt need4deed.",
+        "ownRequest": "Deine eigene Anfrage: Jemand anderes genehmigt sie."
       },
       "transferMode": {
         "header": "Wähle eine Einrichtung, an die \"{{name}}\" übertragen werden soll",
-        "confirmTitle": "Diese Möglichkeit übertragen?",
+        "confirmTitle": "Diesen Einsatz übertragen?",
         "confirmMessage": "Dadurch wird \"{{opportunityName}}\" zu {{agentName}} verschoben. Die Kontaktdaten der antragstellenden Person bleiben gleich; zugewiesene Freiwillige werden mit übertragen.",
         "confirmButton": "Übertragen",
-        "success": "Möglichkeit erfolgreich übertragen"
+        "success": "Einsatz erfolgreich übertragen"
       },
       "createAgent": {
         "button": "Neue NGO hinzufügen",
@@ -1046,7 +1280,6 @@
         "submit": "Erstellen",
         "success": "NGO erfolgreich erstellt",
         "conflict": {
-          "title": "Eine NGO mit diesem Namen existiert bereits.",
           "address": "An dieser Adresse gibt es bereits eine NGO.",
           "open": "Bestehende NGO öffnen",
           "createAnyway": "Andere NGO? Trotzdem erstellen"
@@ -1058,7 +1291,7 @@
       "unclaimed": "Nicht übernommen"
     },
     "opportunities": {
-      "opportunities": "Ehrenamtsbedarfe",
+      "opportunities": "Einsätze",
       "tabs": {
         "tab1": "Liste",
         "tab2": "Karten",
@@ -1163,15 +1396,16 @@
       "dateOfAppointment": "Datum des Termins",
       "description": "Beschreibung",
       "other": {
-        "title": "Andere Tätigkeiten",
-        "description": "Offene Tätigkeiten anderer Organisationen. Angezeigt werden nur Titel und Bezirk.",
-        "empty": "Keine anderen Tätigkeiten gefunden.",
+        "title": "Andere Einsätze",
+        "description": "Offene Einsätze anderer Organisationen. Angezeigt werden nur Titel und Bezirk.",
+        "empty": "Keine anderen Einsätze gefunden.",
         "columns": {
           "title": "Titel",
           "district": "Bezirk",
           "createdAt": "Erstellt am"
         }
-      }
+      },
+      "otherNgoVolunteer": "Ehrenamtliche*r einer anderen Einrichtung"
     },
     "documentSection": {
       "title": "Dokumente",
@@ -1253,6 +1487,8 @@
       }
     },
     "appreciationSection": {
+      "forOpportunity": "Für welchen Einsatz? (optional)",
+      "forOpportunityRequired": "Für welchen Einsatz?*",
       "title": "Anerkennung",
       "addNew": "+ Anerkennung hinzufügen",
       "emptyState": "Dieser Freiwillige hat noch keine Anerkennung erhalten",
@@ -1305,7 +1541,8 @@
       "deleteEntry": "Eintrag löschen",
       "datePlaceholder": "Datum des Einsatzes",
       "hoursPlaceholder": "z. B. 2,5",
-      "hoursInvalid": "Bitte Stunden größer als 0 eingeben",
+      "hoursInvalid": "Bitte Stunden zwischen 0 und 24 eingeben",
+      "dayLogged": "Für diesen Tag gibt es schon einen Eintrag.",
       "cancel": "Abbrechen",
       "save": "Speichern",
       "emptyState": "Für dieses Match wurden noch keine Stunden erfasst",
@@ -1317,10 +1554,13 @@
     },
     "profile": {
       "loading": "Profil wird geladen...",
-      "notSetUp": "Ihr Organisationsprofil ist noch nicht eingerichtet — bitte schließen Sie die Registrierung ab.",
+      "notSetUp": "Dein Organisationsprofil ist noch nicht fertig eingerichtet.",
+      "finishSetup": "Einrichtung abschließen",
+      "setupLinkSent": "Wir haben Dir einen Link zum Abschließen der Einrichtung geschickt. Schau in Deine E-Mails.",
       "notVolProfSetUp": "Ihr Ehrenamtsprofil ist noch nicht eingerichtet — bitte schließen Sie die Registrierung ab.",
       "nextNgoProfile": "Nächstes NGO-Profil",
-      "prevNgoProfile": "Vorheriges NGO-Profil"
+      "prevNgoProfile": "Vorheriges NGO-Profil",
+      "selectNgoProfile": "NGO-Profil auswählen"
     },
     "agentProfile": {
       "agentProfile": "Einrichtungs-/Projektprofil",
@@ -1432,6 +1672,10 @@
           "fullNameRequired": "Vollständiger Name ist erforderlich",
           "fullNameInvalid": "Bitte geben Sie einen gültigen Namen ein",
           "landlineInvalid": "Die Festnetznummer muss mit + beginnen und darf nur Ziffern und Leerzeichen enthalten"
+        },
+        "linkedExistingUser": {
+          "named": "{{name}} hat schon ein Need4Deed-Konto und ist mit dieser Einrichtung verknüpft. Name und Kontaktdaten kommen aus dem eigenen Profil der Person.",
+          "unnamed": "Diese Person hat schon ein Need4Deed-Konto und ist mit dieser Einrichtung verknüpft. Name und Kontaktdaten kommen aus ihrem eigenen Profil."
         }
       },
       "organisationDetails": {
@@ -1445,6 +1689,10 @@
         "operator": "Träger",
         "services": "Leistungen",
         "clientLanguages": "Sprachen des*der Klienten*in",
+        "sharesVolunteers": "Teilt Freiwillige",
+        "sharesVolunteersYes": "Ja",
+        "sharesVolunteersNo": "Nein",
+        "sharesVolunteersHint": "Andere Einrichtungen, die ebenfalls teilen, sehen die Freiwilligen eurer Einrichtung und können sie für ihre Einsätze vorschlagen.",
         "cancel": "Abbrechen",
         "saveChanges": "Änderungen speichern",
         "saveSuccess": "Organisationsdetails erfolgreich aktualisiert",
@@ -1460,10 +1708,11 @@
           "operatorPlaceholder": "Geben Sie die ersten drei Buchstaben des Trägers ein"
         },
         "addressStreet": "Straße",
-        "addressPostcode": "PLZ"
+        "addressPostcode": "PLZ",
+        "noOperatorFound": "Kein Träger mit diesem Namen gefunden."
       },
       "opportunitiesSec": {
-        "postOpportunity": "Möglichkeit posten",
+        "postOpportunity": "Einsatz posten",
         "tabs": {
           "lookingForVolunteers": "Suche nach Ehrenamtlichen",
           "active": "Aktiv",
@@ -1473,14 +1722,55 @@
       "dangerZone": {
         "title": "Gefahrenzone",
         "deleteButton": "Einrichtung löschen",
-        "blockedMessage": "Ehrenamtsbedarfe oben zuerst übertragen.",
+        "blockedMessage": "Einsätze oben zuerst übertragen.",
         "confirmTitle": "Diese Einrichtung löschen?",
         "confirmMessage": "Dadurch wird \"{{name}}\" dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
         "deleteSuccess": "Einrichtung erfolgreich gelöscht"
       }
     },
+    "organizationProfile": {
+      "title": "Trägerprofil",
+      "contactDetails": {
+        "title": "Kontaktdaten",
+        "contactPerson": "Ansprechperson",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "edit": "Bearbeiten",
+        "cancel": "Abbrechen",
+        "saveChanges": "Änderungen speichern",
+        "saveSuccess": "Kontaktdaten erfolgreich aktualisiert",
+        "validation": {
+          "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein",
+          "phoneInvalid": "Die Telefonnummer darf nur Ziffern, +, Leerzeichen, Bindestriche und Klammern enthalten"
+        }
+      },
+      "organisationDetails": {
+        "title": "Details zum Träger",
+        "orgTitle": "Name des Trägers",
+        "edit": "Bearbeiten",
+        "about": "Über den Träger",
+        "website": "Webseite",
+        "address": "Adresse",
+        "addressStreet": "Straße",
+        "addressPostcode": "PLZ",
+        "services": "Leistungen",
+        "cancel": "Abbrechen",
+        "saveChanges": "Änderungen speichern",
+        "saveSuccess": "Details zum Träger erfolgreich aktualisiert",
+        "validation": {
+          "required": "Dieses Feld ist erforderlich",
+          "aboutMaxLength": "Maximal {{max}} Zeichen erlaubt",
+          "websiteInvalid": "Die Webseite muss mit http:// oder https:// beginnen",
+          "postcodeRequiredWithStreet": "Für eine Straßenadresse ist eine PLZ erforderlich"
+        }
+      },
+      "agents": {
+        "title": "Einrichtungen",
+        "emptyState": "Diesem Träger sind noch keine Einrichtungen zugeordnet."
+      }
+    },
     "opportunityProfile": {
-      "opportunityProfile": "Profil der ehrenamtlichen Tätigkeit",
+      "opportunityProfile": "Einsatzprofil",
       "postedOn": "Veröffentlicht am",
       "currentStatus": "Aktueller Status",
       "matchingStatus": "Zuordnungsstatus",
@@ -1500,14 +1790,14 @@
         "unmatched": "Nicht zugewiesen",
         "past": "Vergangen"
       },
-      "statusUpdateSuccess": "Status der ehrenamtlichen Tätigkeit erfolgreich aktualisiert",
+      "statusUpdateSuccess": "Status des Einsatzes erfolgreich aktualisiert",
       "change_status": "Status ändern",
-      "statusHelpAgent": "Nur need4deed kann eine Tätigkeit als „{{status}}“ markieren. Erst dann suchen wir aktiv nach Ehrenamtlichen.",
+      "statusHelpAgent": "Nur need4deed kann einen Einsatz als „{{status}}“ markieren. Erst dann suchen wir aktiv nach Ehrenamtlichen.",
       "change_ngo": "Einrichtung/Projekt ändern",
-      "typeUpdateSuccess": "Art der Tätigkeit erfolgreich aktualisiert",
+      "typeUpdateSuccess": "Art des Einsatzes erfolgreich aktualisiert",
       "change_type": "Typ ändern",
       "typeModal": {
-        "title": "Art der ehrenamtlichen Tätigkeit ändern",
+        "title": "Art des Einsatzes ändern",
         "save": "Speichern",
         "cancel": "Abbrechen",
         "accompanyingWarning": "Die Begleitdetails (Kontakt der geflüchteten Person, Terminadresse) sind möglicherweise nicht mehr relevant.",
@@ -1515,22 +1805,22 @@
         "eventTimeRequired": "Veranstaltungszeit ist erforderlich",
         "invalidEventTime": "Bitte eine gültige Uhrzeit eingeben (HH:MM)",
         "options": {
-          "accompanying": "Ideal für Tätigkeiten, bei denen ein*e Ehrenamtliche*r eine geflüchtete Person zu einem Termin oder einer Aktivität begleitet.",
-          "regular": "Eine reguläre ehrenamtliche Tätigkeit mit wiederkehrenden Aufgaben wie Nachhilfe oder Unterstützung.",
+          "accompanying": "Ideal für Einsätze, bei denen ein*e Ehrenamtliche*r eine geflüchtete Person zu einem Termin oder einer Aktivität begleitet.",
+          "regular": "Ein regelmäßiger Einsatz mit wiederkehrenden Aufgaben wie Nachhilfe oder Unterstützung.",
           "events": "Eine einmalige oder regelmäßige Veranstaltung wie ein Workshop, eine Feier oder eine Gruppenaktivität."
         }
       },
       "statusModal": {
-        "title": "Status der ehrenamtlichen Tätigkeit ändern",
+        "title": "Status des Einsatzes ändern",
         "save": "Speichern",
         "cancel": "Abbrechen",
         "options": {
           "new": "Neu / Validierung erforderlich",
-          "new_description": "Die ehrenamtliche Tätigkeit wurde noch nicht validiert.",
+          "new_description": "Der Einsatz wurde noch nicht validiert.",
           "searching": "Validiert",
-          "searching_description": "Die ehrenamtliche Tätigkeit wurde validiert, es kann danach gesucht werden.",
+          "searching_description": "Der Einsatz wurde validiert, es kann danach gesucht werden.",
           "inactive": "Inaktiv",
-          "inactive_description": "Diese ehrenamtliche Tätigkeit ist nicht mehr aktuell."
+          "inactive_description": "Dieser Einsatz ist nicht mehr aktuell."
         }
       },
       "ngoModal": {
@@ -1574,6 +1864,7 @@
         "refugeeNumber": "Telefonnummer der*des Geflüchteten",
         "refugeeName": "Name des Geflüchteten",
         "refugeeLanguage": "Sprache der*des Geflüchteten",
+        "contactErased": "Automatisch gelöscht, einen Monat nach dem Termin",
         "appointmentLanguage": "Terminsprache",
         "appointmentLanguageOptions": {
           "deutsche": "Deutsch",
@@ -1583,7 +1874,6 @@
         "cancel": "Abbrechen",
         "saveChanges": "Änderungen speichern",
         "saveSuccess": "Details zur Begleitung erfolgreich aktualisiert",
-        "notAccompanyingMessage": "Diese ehrenamtliche Tätigkeit ist nicht als Begleitung markiert. Ändern Sie diesen Status in der oberen Karte, wenn Sie die Begleitinformationen ausfüllen müssen (Terminadresse, Angaben zu Geflüchteten usw.).",
         "validation": {
           "invalidTimeFormat": "Ungültiges Zeitformat (verwenden Sie HH:MM)",
           "addressRequired": "Terminadresse ist erforderlich",
@@ -1600,7 +1890,7 @@
         "findVolunteers": "Ehrenamtliche finden",
         "suggestButtonName": "Vorschlagen",
         "suggestDialog": {
-          "title": "Für diese ehrenamtliche Tätigkeit vorschlagen?",
+          "title": "Für diesen Einsatz vorschlagen?",
           "messageStart": "Der Verantwortliche von",
           "messageMid": "wird benachrichtigt, dass Sie",
           "messageEnd": "vorgeschlagen haben. Es erscheint in seinem*ihrem Profil unter \"Angefragt\".",
@@ -1620,7 +1910,7 @@
         "removeSuccess": "Ehrenamtliche*r erfolgreich entfernt"
       },
       "opportunityDetails": {
-        "title": "Details zur ehrenamtlichen Tätigkeit",
+        "title": "Details zum Einsatz",
         "opportunityName": "Name",
         "description": "Beschreibung",
         "mainCommunication": "Hauptkommunikation",
@@ -1631,14 +1921,16 @@
         "numberOfVolunteers": "Anzahl der Ehrenamtlichen",
         "activities": "Aktivitäten",
         "skills": "Fähigkeiten & Erfahrung",
-        "descriptionHint": "Max. {{max}} Zeichen",
+        "maxCharsHint": "Max. {{max}} Zeichen",
         "cancel": "Abbrechen",
         "saveChanges": "Änderungen speichern",
-        "saveSuccess": "Ehrenamtliche Tätigkeit erfolgreich aktualisiert",
+        "saveSuccess": "Einsatz erfolgreich aktualisiert",
         "validation": {
           "opportunityNameRequired": "Name ist erforderlich",
+          "opportunityNameTooLong": "Name ist zu lang (max. {{max}} Zeichen)",
+          "shortenOnly": "Bereits über {{max}} Zeichen; kürzen Sie auf höchstens {{allowed}} (aktuell {{count}}).",
           "descriptionRequired": "Beschreibung ist erforderlich",
-          "descriptionTooLong": "Beschreibung ist zu lang",
+          "descriptionTooLong": "Beschreibung ist zu lang (max. {{max}} Zeichen)",
           "numberOfVolunteersRequired": "Anzahl der Ehrenamtlichen muss mindestens 1 sein",
           "languageRequired": "Mindestens eine Sprache ist erforderlich",
           "mainCommunicationInvalid": "Hauptkommunikation muss Deutsch, Englisch oder beides sein",
@@ -1649,12 +1941,21 @@
       },
       "dangerZone": {
         "title": "Gefahrenzone",
-        "deleteButton": "Möglichkeit löschen",
+        "deleteButton": "Einsatz löschen",
         "transferButton": "An andere Einrichtung übertragen",
-        "confirmTitle": "Diese Möglichkeit löschen?",
+        "confirmTitle": "Diesen Einsatz löschen?",
         "confirmMessage": "Dadurch wird \"{{name}}\" dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
-        "deleteSuccess": "Möglichkeit erfolgreich gelöscht"
-      }
+        "deleteSuccess": "Einsatz erfolgreich gelöscht"
+      },
+      "opportunityAddress": {
+        "notMyLocation": "Nicht mein Standort",
+        "street": "Straße und Hausnummer",
+        "postcode": "PLZ",
+        "city": "Stadt",
+        "required": "Pflichtfeld",
+        "postcodeInvalid": "Bitte eine 5-stellige deutsche PLZ eingeben"
+      },
+      "duplicateOpportunity": "Einsatz duplizieren"
     },
     "racTitle": "Geflüchtetenunterkunft",
     "rac": {
@@ -1694,15 +1995,15 @@
       "communicationTypes": {
         "briefedVolunteer": "Briefing erfolgt (begleitende*r Ehrenamtliche*r)",
         "firstInquiry": "Erste Anfrage gesendet",
-        "opportunityList": "Liste der Ehrenamtsbedarfe gesendet",
+        "opportunityList": "Liste der Einsätze gesendet",
         "statusUpdate": "Statusaktualisierung",
         "postMatchFollowUp": "Folgegespräch nach Zuweisung",
         "cgcApplicationEmail": "E-Mail mit Antrag (EFZ)",
         "accompanyingMatched": "Vermittlungs-E-Mail (Begleitung) gesendet",
         "matched": "Vermittlungs-E-Mail gesendet",
-        "opportunityConfirmation": "Bestätigung des Ehrenamtsbedarfs gesendet",
+        "opportunityConfirmation": "Bestätigung des Einsatzes gesendet",
         "accompanyingNotFound": "Keine Begleitung gefunden",
-        "opportunityUpdated": "Aktualisierung des Ehrenamtsbedarfs gesendet"
+        "opportunityUpdated": "Aktualisierung des Einsatzes gesendet"
       },
       "platformOptions": {
         "phoneNumber": "Telefonnummer",
@@ -1752,6 +2053,7 @@
       "noPastEvents": "Keine vergangenen Veranstaltungen vorhanden.",
       "published": "Veröffentlicht",
       "draft": "Entwurf",
+      "unlisted": "Nicht gelistet",
       "publishEvent": "Veranstaltung veröffentlichen",
       "unpublishEvent": "Veröffentlichung aufheben",
       "publishConfirmTitle": "Diese Veranstaltung veröffentlichen?",
@@ -1762,7 +2064,6 @@
       "deleteEvent": "Veranstaltung löschen",
       "openRegistration": "Anmeldelink öffnen",
       "hostedBy": "Veranstaltet von {{name}}",
-      "registrationUnavailable": "Anmeldelink nicht verfügbar",
       "editLoading": "Veranstaltung wird geladen…",
       "editLoadError": "Diese Veranstaltung konnte nicht geladen werden. Möglicherweise wurde sie gelöscht.",
       "backToCalendar": "Zurück zum Kalender",
@@ -1786,7 +2087,7 @@
         "typeLabel": "Veranstaltungsart",
         "typeWorkshop": "Workshop",
         "typeParty": "Veranstaltung",
-        "titleLabel": "Titel der ehrenamtlichen Tätigkeit",
+        "titleLabel": "Titel des Einsatzes",
         "titlePlaceholder": "Titel",
         "titleHelper": "z.B. \"Begleitung zur Augenklinik\", \"Basteln & Malen\"",
         "hostLabel": "Veranstaltet von (optional)",
@@ -1814,22 +2115,48 @@
         "next": "Weiter",
         "saveDraft": "Als Entwurf speichern",
         "saveChanges": "Änderungen speichern",
-        "locationHelper": "z.B. Elsenstr., Nr. 87, 12435"
+        "locationHelper": "z.B. Elsenstr., Nr. 87, 12435",
+        "registrationLinkHelper": "Optional. Leer lassen, um das eigene Anmeldeformular von need4deed zu nutzen.",
+        "signUpQuestion": "Frage für Anmeldungen",
+        "signUpQuestionHelper": "Optional. Erscheint als zusätzliches Feld im eigenen Anmeldeformular von need4deed.",
+        "listed": "Auf der öffentlichen Veranstaltungsseite zeigen",
+        "listedHelper": "Aus: Die Veranstaltung wird nicht aufgelistet, aber alle mit dem Link können sich weiterhin anmelden. Den Link findest Du auf der Veranstaltungskarte im Kalender."
+      },
+      "openInternalRegistration": "Anmeldeformular öffnen",
+      "copySignUpLink": "Anmeldelink kopieren",
+      "signUpLinkCopied": "Anmeldelink kopiert",
+      "signUpLinkCopyFailed": "Link konnte nicht kopiert werden",
+      "registrations": {
+        "open": "Anmeldungen",
+        "title": "Anmeldungen: {{title}}",
+        "summary_one": "{{count}} Anmeldung, {{people}} Personen",
+        "summary_other": "{{count}} Anmeldungen, {{people}} Personen",
+        "empty": "Noch keine Anmeldungen",
+        "people": "Personen",
+        "volunteer": "Ehrenamtlich mit Geflüchteten",
+        "attended": "Teilgenommen",
+        "delete": "Löschen",
+        "deleteAria": "Anmeldung von {{name}} löschen",
+        "deleteTitle": "Anmeldung löschen?",
+        "deleteMessage": "{{name}} wird aus den Anmeldungen zu dieser Veranstaltung entfernt. Das kann nicht rückgängig gemacht werden.",
+        "deleted": "Anmeldung gelöscht"
       }
     },
     "newOpportunity": {
-      "title": "Neue Möglichkeit",
+      "title": "Neuer Einsatz",
       "subtitle": "Füllen Sie die Details aus. Sie können alles nach der Erstellung bearbeiten.",
       "fields": {
-        "title": "Titel der Möglichkeit",
+        "title": "Titel des Einsatzes",
         "titlePlaceholder": "z. B. Deutschkurs für Erwachsene",
         "ngo": "Einrichtung"
       },
       "contactSection": "Kontaktdaten",
       "agentSection": "Eure Organisation",
-      "submit": "Möglichkeit erstellen",
-      "addressMissing": "Im Profil Eurer Organisation fehlt noch die Postleitzahl, daher kann diese Tätigkeit nicht erstellt werden. Eure Eingaben hier bleiben erhalten.",
-      "addressMissingLink": "Adresse im Organisationsprofil ergänzen (öffnet in neuem Tab)"
+      "submit": "Einsatz erstellen",
+      "addressMissing": "Im Profil Eurer Organisation fehlt noch die Postleitzahl, daher kann dieser Einsatz nicht erstellt werden. Eure Eingaben hier bleiben erhalten.",
+      "addressMissingLink": "Adresse im Organisationsprofil ergänzen (öffnet in neuem Tab)",
+      "agentUnavailable": "Diese Einrichtung konnte nicht geladen werden. Bitte erneut oder eine andere auswählen.",
+      "agentInactive": "Diese Einrichtung ist inaktiv, daher kann kein Einsatz für sie erstellt werden."
     },
     "admin": {
       "title": "Admin",
@@ -1848,12 +2175,1305 @@
         "removeMessage": "Personen mit einer E-Mail-Adresse auf {{domain}} können sich dann nicht mehr als NGO registrieren, außer die NGO hat bereits eine Kontaktperson mit dieser Domain."
       },
       "stats": {
-        "comingSoon": "Kommt bald"
+        "metricLabel": "Kennzahl",
+        "metric": {
+          "newVolunteers": "Neue Freiwillige",
+          "matchedVolunteers": "Vermittelte Freiwillige",
+          "activeVolunteers": "Aktive Freiwillige",
+          "availableVolunteers": "Verfügbare Freiwillige",
+          "newOpportunities": "Neue Anfragen",
+          "validatedOpportunities": "Validierte Anfragen",
+          "matchedOpportunities": "Vermittelte Anfragen",
+          "unmatchedOpportunities": "Nie vermittelte Anfragen",
+          "pastOpportunities": "Vergangene Anfragen",
+          "leadFrom": "Wie haben Sie von uns erfahren",
+          "ownedVolunteers": "Neue Freiwillige von Einrichtungen",
+          "ownedVolunteerMatches": "Vermittelte Freiwillige von Einrichtungen"
+        },
+        "granularityLabel": "Zeitraum",
+        "granularity": {
+          "month": "Monat",
+          "quarter": "Quartal",
+          "year": "Jahr"
+        },
+        "rangeLabel": "Datumsbereich",
+        "from": "Von",
+        "to": "Bis",
+        "clearRange": "Daten zurücksetzen",
+        "invalidRange": "Das Startdatum muss vor oder auf dem Enddatum liegen.",
+        "groupByLabel": "Aufteilen nach",
+        "groupBy": {
+          "none": "Keine Aufteilung",
+          "district": "Bezirk",
+          "opportunityType": "Art der Anfrage",
+          "volunteerType": "Art des Engagements",
+          "leadFrom": "Quelle",
+          "agent": "Einrichtung"
+        },
+        "titleBy": "{{metric}} nach {{groupBy}}",
+        "total": "Gesamt",
+        "other": "Sonstige",
+        "period": "Zeitraum",
+        "legend": "Legende",
+        "showTable": "Als Tabelle anzeigen",
+        "hideTable": "Tabelle ausblenden",
+        "empty": "Keine Daten für diesen Zeitraum.",
+        "loadError": "Die Statistiken konnten nicht geladen werden. Bitte laden Sie die Seite neu.",
+        "overlapNote": "Manche Einträge zählen zu mehreren Gruppen, daher können die Segmente zusammen mehr als die Gesamtzahl ergeben.",
+        "snapshotNote": "Zählt die Freiwilligen, die am Monatsende diesen Status hatten; Quartal oder Jahr zeigen den letzten Monatsendstand. Ein Monat wird erst nach seinem Ende gezählt, Zeiträume vor Beginn der Erfassung sind leer.",
+        "allTime": {
+          "title": "Gesamtzahlen seit Beginn",
+          "tracked": "Seit Beginn der Erfassung",
+          "beforeTracking": "Vor Beginn der Erfassung",
+          "beforeTrackingNote": "„Vor Beginn der Erfassung“ umfasst Antworten, die gesammelt wurden, bevor wir festgehalten haben, wann sie gegeben wurden. Sie sind daher nicht im Diagramm oben enthalten."
+        },
+        "ownedNote": "Zählt neue Freiwillige, die einer Einrichtung gehören (ohne need4deed), nach Registrierung. Die Zahlen folgen der aktuellen Einrichtung: Wird ein*e Freiwillige*r neu zugeordnet, ändern sich auch frühere Zeiträume.",
+        "ownedMatchesNote": "Zählt Freiwillige von Einrichtungen (ohne need4deed), die im Zeitraum vermittelt wurden. Die Zahlen folgen der aktuellen Einrichtung: Wird ein*e Freiwillige*r neu zugeordnet, ändern sich auch frühere Zeiträume."
+      },
+      "emailTemplates": {
+        "helper": "Bearbeiten Sie die E-Mails, die die Plattform verschickt. Gespeicherte Änderungen gelten nach wenigen Minuten für neue E-Mails.",
+        "loadError": "Die E-Mail-Vorlagen konnten nicht geladen werden. Bitte laden Sie die Seite neu.",
+        "readOnly": "Auf diesem Server ist das Bearbeiten nicht eingerichtet, die Vorlagen sind daher schreibgeschützt.",
+        "template": "E-Mail-Vorlage",
+        "choose": "Vorlage wählen",
+        "templateLoadError": "Diese Vorlage konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+        "layout": "Sprachen",
+        "layoutSingle": "Ein Text für alle Empfänger*innen",
+        "layoutPerLanguage": "Getrennte Texte auf Deutsch und Englisch",
+        "layoutSingleHint": "Alle erhalten diesen Text. Wer Englisch gewählt hat, bekommt bei zweisprachigen Platzhaltern die englischen Werte.",
+        "layoutPerLanguageHint": "Empfänger*innen erhalten je nach ihrer Sprache den deutschen oder den englischen Text. Beim Wechsel zurück zu einem Text bleibt die angezeigte Sprache erhalten.",
+        "language": "Sprache",
+        "languages": {
+          "de": "Deutsch",
+          "en": "Englisch"
+        },
+        "subject": "Betreff",
+        "text": "Text",
+        "labels": "Bezeichnungen",
+        "labelsHint": "Kurze Texte, die die Plattform in die E-Mail einsetzt, zum Beispiel wo jemand markiert wurde oder das Wort, wenn ein Name fehlt. Leer lassen, um den Standardtext zu verwenden.",
+        "placeholders": "Platzhalter",
+        "placeholdersHint": "Klicken Sie auf einen Platzhalter, um ihn an der Cursorposition im Betreff oder Text einzufügen. Die Plattform ersetzt ihn beim Versand durch den echten Wert.",
+        "placeholdersReadOnlyHint": "Die Plattform ersetzt diese beim Versand durch die echten Werte.",
+        "placeholderRequired": "Wird in der aktuellen E-Mail verwendet und muss bleiben",
+        "placeholderRequiredLegend": "* Wird in der aktuellen E-Mail verwendet: Lassen Sie ihn im Betreff oder Text stehen.",
+        "insertPlaceholder": "{{name}} einfügen",
+        "insertRequiredPlaceholder": "{{name}} einfügen (muss in der E-Mail bleiben)",
+        "save": "Speichern",
+        "discard": "Änderungen verwerfen",
+        "hasHtmlWarning": "Diese E-Mail hat auch eine formatierte (HTML-)Fassung. Beim Speichern wird sie durch diesen reinen Text ersetzt.",
+        "savedNote_one": "Gespeichert. Neue E-Mails verwenden die Vorlage nach etwa {{count}} Minute.",
+        "savedNote_other": "Gespeichert. Neue E-Mails verwenden die Vorlage nach etwa {{count}} Minuten.",
+        "conflict": "Jemand anderes hat diese Vorlage gespeichert, nachdem Sie sie geöffnet haben. Deshalb wurde sie nicht gespeichert. Ihre Änderungen sind noch da. Laden Sie die gespeicherte Fassung, um von ihr neu zu beginnen, oder behalten Sie Ihre Änderungen und speichern Sie sie darüber.",
+        "loadLatest": "Gespeicherte Fassung laden",
+        "keepMine": "Meine Änderungen behalten",
+        "unsavedTitle": "Änderungen verwerfen?",
+        "unsavedMessage": "Diese Vorlage hat ungespeicherte Änderungen. Sie gehen verloren, wenn Sie eine andere Vorlage öffnen.",
+        "unsavedConfirm": "Verwerfen und öffnen",
+        "errors": {
+          "unknownPlaceholderGeneric": "Der Text enthält Platzhalter, die die Plattform nicht kennt. Verwenden Sie die oben aufgeführten Platzhalter.",
+          "missingPlaceholderGeneric": "Einige Platzhalter, die die E-Mail braucht, fehlen. Fügen Sie die mit * markierten wieder ein.",
+          "fieldBlank": "Darf nicht leer sein.",
+          "not_editable": "Auf diesem Server ist das Bearbeiten nicht eingerichtet.",
+          "layout_not_allowed": "Diese Vorlage kann keine getrennten Texte auf Deutsch und Englisch haben.",
+          "blank_field": "Füllen Sie die leeren Felder aus.",
+          "unknown_label": "Unbekannte Bezeichnungen: {{labels}}.",
+          "unknown_placeholder": "Unbekannte Platzhalter: {{placeholders}}. Verwenden Sie die oben aufgeführten Platzhalter.",
+          "needsLanguage": "Diese E-Mail kennt die Sprache der empfangenden Person nicht, daher brauchen diese Platzhalter eine Sprache: {{placeholders}}. Zum Beispiel {{example}}.",
+          "missing_placeholder": "Fügen Sie diese Platzhalter wieder ein: {{placeholders}}."
+        },
+        "conflictLoading": "Die gespeicherte Fassung wird geladen … Wenn das lange dauert, prüfen Sie erneut.",
+        "checkAgain": "Erneut prüfen",
+        "unsavedLeaveMessage": "Diese Vorlage hat ungespeicherte Änderungen. Sie gehen verloren, wenn Sie diese Seite verlassen.",
+        "unsavedLeaveConfirm": "Verwerfen und verlassen",
+        "retry": "Erneut versuchen",
+        "labelNames": {
+          "commentOnVolunteer": "Markiert in: Kommentar zu einer freiwilligen Person",
+          "commentOnOpportunity": "Markiert in: Kommentar zu einem Einsatz",
+          "commentOnAgent": "Markiert in: Kommentar zu einer Einrichtung",
+          "comment": "Markiert in: Kommentar",
+          "post": "Markiert in: Beitrag",
+          "someone": "Name, wenn der Name der absendenden Person unbekannt ist",
+          "noName": "Anrede, wenn der Name der empfangenden Person unbekannt ist"
+        },
+        "names": {
+          "accompanymatch": "Begleitung vermittelt",
+          "accompanymatchvolunteer": "Begleitung vermittelt (an Freiwillige)",
+          "accompanynotfound": "Keine Begleitung gefunden",
+          "cgcapplication": "Antrag auf Führungszeugnis",
+          "checkup": "Nachfrage nach einer Vermittlung",
+          "confirmation": "Bestätigung eines neuen Angebots",
+          "confirmationaccompanying": "Bestätigung einer neuen Begleitung",
+          "introduction": "Vorstellung bei einer Vermittlung",
+          "password-reset": "Passwort zurücksetzen",
+          "registration": "Registrierung von Freiwilligen",
+          "stale": "Erinnerung bei ruhender Vermittlung",
+          "suggestion": "Vorschlag eines Angebots",
+          "suggestion-request": "Anfrage nach Vorschlägen",
+          "suggestionaccompanying": "Vorschlag einer Begleitung",
+          "tagged": "In einem Kommentar markiert",
+          "update": "Aktualisierung eines Angebots",
+          "verification": "E-Mail-Bestätigung",
+          "agent-access": "Zugang zu einer Einrichtung"
+        }
       },
       "nav": {
         "domains": "Domains",
-        "stats": "Statistiken"
+        "stats": "Statistiken",
+        "ngoVolunteers": "Freiwillige der NGOs",
+        "accounts": "Konten",
+        "emailTemplates": "E-Mail-Vorlagen",
+        "groups": "Gruppen"
+      },
+      "ngoVolunteers": {
+        "helper": "Wählen Sie eine NGO, um ihren Freiwilligen einen Registrierungslink zu geben oder ihre bestehenden Freiwilligen zu importieren.",
+        "search": "NGOs suchen",
+        "noResults": "Keine NGO gefunden",
+        "change": "NGO ändern",
+        "link": {
+          "title": "Registrierungslink",
+          "helper": "Freiwillige, die sich über diesen Link registrieren, gehören zur NGO. Ein Link gilt 90 Tage; ein neuer Link hebt ältere nicht auf. Wird die NGO inaktiv gesetzt, funktionieren alle ihre Links nicht mehr.",
+          "create": "Link erstellen",
+          "copy": "Link kopieren",
+          "copied": "Link kopiert",
+          "expires": "Gültig bis {{date}}",
+          "copyFailed": "Der Link konnte nicht kopiert werden. Bitte markieren und kopieren Sie ihn."
+        },
+        "inactive": "{{title}} (inaktiv)",
+        "import": {
+          "title": "Bestehende Freiwillige importieren",
+          "helper": "Lade die Vorlage herunter, trag Deine Ehrenamtlichen ein und lade die Datei hier hoch. Spaltenreihenfolge und -namen sind flexibel (z. B. Vorname, E-Mail, PLZ); unbekannte Spalten werden ignoriert. Pflicht sind nur Vorname und E-Mail. Lösch die Beispielzeile vor dem Hochladen. Zuerst kommt die Vorschau: Gespeichert wird erst, wenn sie keine ungültigen Zeilen hat. Bestehende Ehrenamtliche werden übersprungen.",
+          "file": "CSV-Datei",
+          "tooMany": "Höchstens {{max}} Zeilen pro Import.",
+          "missingColumns": "Fehlende Spalten: {{columns}}",
+          "empty": "Die Datei enthält keine Datenzeilen.",
+          "preview": "Vorschau",
+          "import": "Importieren",
+          "summary": "{{created}} anlegen, {{skipped}} übersprungen, {{invalid}} ungültig",
+          "imported": "{{created}} importiert, {{skipped}} übersprungen",
+          "line": "Zeile",
+          "email": "E-Mail",
+          "outcome": "Ergebnis",
+          "details": "Details",
+          "outcomes": {
+            "created": "Anlegen",
+            "skipped": "Überspringen",
+            "invalid": "Ungültig"
+          },
+          "skipReasons": {
+            "already-volunteer": "Bereits freiwillig registriert",
+            "duplicate-in-import": "Doppelt in dieser Datei"
+          },
+          "rowsLoaded_one": "{{count}} Zeile geladen",
+          "rowsLoaded_other": "{{count}} Zeilen geladen",
+          "duplicateColumns": "Doppelte Spalten: {{columns}}",
+          "rejected": "Es wurde nichts importiert: {{invalid}} ungültig, {{created}} würden angelegt, {{skipped}} übersprungen",
+          "rowErrors": {
+            "firstName": "Vorname fehlt",
+            "email": "E-Mail-Adresse ist ungültig",
+            "postcode": "Postleitzahl ist unbekannt",
+            "registered": "E-Mail gehört zu einem registrierten Konto",
+            "otherPerson": "E-Mail gehört zu einer anderen Person"
+          },
+          "template": "Vorlage herunterladen",
+          "templateFile": "ehrenamtliche-vorlage.csv",
+          "warningsTitle": "Hinweise",
+          "warnings": {
+            "opportunityStatus": "„{{title}}“ nicht übernommen: Status {{status}} (nur vermittelt oder aktiv)",
+            "availability": "Verfügbarkeit „{{value}}“ nicht erkannt",
+            "unknownOption": "„{{value}}“ ist unbekannt und wurde ausgelassen",
+            "unknownPostcode": "PLZ „{{value}}“ ist unbekannt"
+          },
+          "target": "Import für: {{title}}",
+          "overLimit": "Diese Zellen sind zu lang oder haben zu viele Einträge: {{cells}}. Bitte kürzen und erneut hochladen.",
+          "exampleSkipped": "Die Beispielzeile der Vorlage wurde übersprungen."
+        },
+        "owner": {
+          "title": "Ehrenamtliche*n zuordnen",
+          "helper": "Gib die ID einer*s Ehrenamtlichen ein, um sie dieser Einrichtung zuzuordnen oder die Zuordnung zu entfernen. Das Profil musst Du dafür nicht öffnen.",
+          "volunteerId": "ID der*des Ehrenamtlichen",
+          "assign": "{{title}} zuordnen",
+          "clear": "Keiner Einrichtung zuordnen",
+          "saved": "Zuordnung gespeichert",
+          "confirmAssignTitle": "Ehrenamtliche*n #{{id}} {{title}} zuordnen?",
+          "confirmClearTitle": "Zuordnung von Ehrenamtlicher*m #{{id}} entfernen?",
+          "confirmMessage": "Prüfe die ID. Gehört die Person danach zu einer Einrichtung, ist ihr Profil für need4deed nicht mehr sichtbar.",
+          "confirm": "Speichern",
+          "cancel": "Abbrechen"
+        }
+      },
+      "accounts": {
+        "helper": "Konten von Koordinator*innen, NGOs und Admins. Hier lassen sich Namen ändern, Rollen wechseln, Passwort-Resets senden und Konten deaktivieren oder löschen.",
+        "role": "Rolle",
+        "search": "Nach Name suchen",
+        "loadError": "Konten konnten nicht geladen werden.",
+        "empty": "Keine Konten gefunden.",
+        "name": "Name",
+        "email": "E-Mail",
+        "status": "Status",
+        "active": "Aktiv",
+        "inactive": "Deaktiviert",
+        "edit": "Name bearbeiten",
+        "editAria": "Name von {{email}} bearbeiten",
+        "editTitle": "Name bearbeiten",
+        "firstName": "Vorname",
+        "lastName": "Nachname",
+        "save": "Speichern",
+        "renamed": "Name aktualisiert",
+        "personLoadError": "Diese Person konnte nicht geladen werden, der Name lässt sich gerade nicht bearbeiten.",
+        "truncated": "Es werden nur die neuesten Konten angezeigt. Suche, um weitere zu finden.",
+        "unverified": "Nicht bestätigt",
+        "manage": {
+          "open": "Konto verwalten",
+          "openAria": "Konto von {{email}} verwalten",
+          "title": "Konto verwalten",
+          "role": "Rolle",
+          "ngoRole": "NGO-Konto: Die Rolle lässt sich hier nicht ändern.",
+          "saveRole": "Rolle speichern",
+          "roleSaved": "Rolle gespeichert. Die Person muss sich neu anmelden.",
+          "password": "Passwort",
+          "passwordHelper": "Admins sehen und setzen keine Passwörter. Die Person bekommt eine E-Mail mit einem Link, um ein neues festzulegen.",
+          "sendReset": "Passwort-Reset senden",
+          "resetSent": "E-Mail zum Zurücksetzen des Passworts gesendet.",
+          "access": "Zugang",
+          "deactivateHelper": "Ein deaktiviertes Konto kann sich nicht anmelden. Die Daten bleiben erhalten und das Konto lässt sich wieder aktivieren.",
+          "reactivateHelper": "Dieses Konto ist deaktiviert und kann sich nicht anmelden.",
+          "deactivate": "Deaktivieren",
+          "reactivate": "Wieder aktivieren",
+          "deactivated": "Konto deaktiviert.",
+          "reactivated": "Konto wieder aktiviert.",
+          "close": "Schließen"
+        },
+        "errors": {
+          "self": "Das geht nicht mit Deinem eigenen Konto.",
+          "lastAdmin": "Das letzte aktive Admin-Konto muss ein aktives Admin-Konto bleiben.",
+          "notManageable": "Admins verwalten nur Konten von Koordinator*innen, NGOs und Admins.",
+          "volunteerProfile": "Diese Person hat auch ein Ehrenamtsprofil. Lösche zuerst das Ehrenamtsprofil, dann dieses Konto.",
+          "roleNotAssignable": "NGO-Konten können nicht zu einer Mitarbeiterrolle wechseln.",
+          "erased": "Dieses Konto wurde gelöscht.",
+          "notDeactivated": "Dieses Konto ist nicht deaktiviert.",
+          "notVerified": "Dieses Konto ist noch nicht bestätigt.",
+          "deactivated": "Aktiviere das Konto zuerst wieder.",
+          "samePerson": "Dieses Konto gehört derselben Person wie Dein eigenes Konto."
+        },
+        "delete": {
+          "open": "Konto löschen",
+          "openAria": "Konto von {{email}} löschen",
+          "title": "Konto löschen",
+          "message": "Das Konto von {{name}} ({{email}}) löschen? Die persönlichen Daten werden gelöscht und die Person kann sich nicht mehr anmelden. Das lässt sich nicht rückgängig machen.",
+          "confirm": "Löschen",
+          "deleted": "Konto {{email}} gelöscht.",
+          "messageNoName": "Das Konto {{email}} löschen? Die persönlichen Daten werden gelöscht und es kann sich nicht mehr anmelden. Das lässt sich nicht rückgängig machen."
+        }
+      },
+      "groups": {
+        "helper": "Gruppen für Organisationen mit eigenen Ehrenamtlichen erstellen und verwalten – für einen Träger oder eine einzelne Einrichtung.",
+        "create": "Gruppe erstellen",
+        "loadError": "Gruppen konnten nicht geladen werden. Bitte lade die Seite neu.",
+        "empty": "Noch keine Gruppen.",
+        "columns": {
+          "title": "Gruppe",
+          "scope": "Bereich",
+          "volunteers": "Ehrenamtliche",
+          "opportunities": "Einsätze",
+          "accounts": "Konten"
+        },
+        "scope": "Bereich",
+        "scopeOrganization": "Träger",
+        "scopeAgent": "Einzelne Einrichtung",
+        "scopeOrganizationHint": "Umfasst alle Einrichtungen dieses Trägers.",
+        "scopeAgentHint": "Gilt nur für eine einzelne Einrichtung.",
+        "organization": "Träger",
+        "chooseOrganization": "Träger wählen",
+        "loadingOrganizations": "Träger werden geladen …",
+        "organizationsLoadError": "Träger konnten nicht geladen werden. Bitte versuche es erneut.",
+        "alreadyGrouped": "{{title}} (hat bereits eine Gruppe)",
+        "agent": "Einrichtung",
+        "title": "Name",
+        "titlePlaceholder": "Gruppenname",
+        "createTitle": "Gruppe erstellen",
+        "createMessage": "Wähle aus, ob die Gruppe einen Träger oder eine einzelne Einrichtung umfasst, und gib einen Namen ein.",
+        "createConfirm": "Erstellen",
+        "created": "Gruppe erstellt",
+        "rename": "Umbenennen",
+        "renameAria": "{{title}} umbenennen",
+        "renameTitle": "Gruppe umbenennen",
+        "save": "Speichern",
+        "renamed": "Gruppe umbenannt",
+        "remove": "Entfernen",
+        "removeAria": "{{title}} entfernen",
+        "removeTitle": "„{{title}}“ entfernen?",
+        "removeMessage": "Die Ehrenamtlichen, Einsätze und Konten gehen an need4deed zurück, und die personenbezogenen Daten der zugehörigen Personen werden dauerhaft gelöscht.",
+        "removed": "Gruppe entfernt",
+        "errors": {
+          "titleTooLong": "Der Name darf höchstens {{max}} Zeichen lang sein.",
+          "organizationHasGroup": "Dieser Träger hat bereits eine Gruppe.",
+          "organizationAgentHasGroup": "Mindestens eine Einrichtung dieses Trägers gehört bereits zu einer Gruppe.",
+          "agentHasGroup": "Diese Einrichtung hat bereits eine Gruppe.",
+          "agentInOrganizationGroup": "Diese Einrichtung gehört bereits zu einer Trägergruppe.",
+          "conflict": "Für diesen Bereich existiert bereits eine Gruppe.",
+          "orphanageAgent": "Diese System-Einrichtung kann nicht für eine Gruppe verwendet werden."
+        }
       }
+    },
+    "volunteerActivityLog": {
+      "emptyState": "Noch keine Aktivitäten",
+      "linked": "Verknüpft mit „{{title}}“",
+      "linkedAs": "Verknüpft mit „{{title}}“ als {{status}}",
+      "removed": "Entfernt aus „{{title}}“ (war {{from}})",
+      "statusChanged": "„{{title}}“: Status geändert zu {{to}}",
+      "statusChangedFrom": "„{{title}}“: {{from}} → {{to}}",
+      "imported": "{{entry}} (importiert, Datum ungefähr)"
+    },
+    "recommended": {
+      "volunteersTitle": "Empfohlene Ehrenamtliche",
+      "opportunitiesTitle": "Empfohlene Einsätze"
+    },
+    "volunteerEvents": {
+      "title": "Veranstaltungen",
+      "emptyState": "Noch keine Anmeldungen zu Veranstaltungen",
+      "loadError": "Die Anmeldungen zu Veranstaltungen konnten nicht geladen werden.",
+      "event": "Veranstaltung",
+      "date": "Datum",
+      "attended": "Teilgenommen"
+    },
+    "help": {
+      "title": "Hilfe",
+      "rootQuestion": "Wobei brauchst Du Hilfe?",
+      "back": "Zurück",
+      "related": "Siehe auch",
+      "contactNgo": "Hat nicht geholfen? Schreib uns:",
+      "contactCoordinator": "Hat nicht geholfen? Frag im Team nach.",
+      "noHelp": "Für Dein Konto gibt es hier noch keine Hilfe. Schreib uns:",
+      "nodes": {
+        "ngoMenu": {
+          "title": "Was finde ich wo im Menü?"
+        },
+        "ngoMenuHome": {
+          "title": "Startseite",
+          "blocks": [
+            {
+              "text": "Deine Einsätze als Karten auf einen Blick. Hier erstellst Du mit „+ Neuen Einsatz erstellen“ einen neuen Einsatz."
+            }
+          ]
+        },
+        "ngoMenuVolunteers": {
+          "title": "Ehrenamtliche",
+          "blocks": [
+            {
+              "text": "Hier suchst Du Ehrenamtliche und filterst nach Sprache, Bezirk, Fähigkeiten oder Begleitung. Du siehst sie als Liste, als Karten oder auf der Berlin-Karte."
+            },
+            {
+              "list": [
+                "Meine Ehrenamtlichen: die Personen Deiner Einrichtung",
+                "Need4Deed-Ehrenamtliche: alle anderen, die Du über uns anfragen kannst"
+              ]
+            }
+          ]
+        },
+        "ngoMenuOpportunities": {
+          "title": "Einsätze",
+          "blocks": [
+            {
+              "text": "Deine eigenen Einsätze mit Status, Filtern und Suche, als Liste, Karten oder Berlin-Karte. Ein Klick auf einen Einsatz öffnet die Details."
+            },
+            {
+              "text": "Im Tab „Andere Einsätze“ siehst Du offene Einsätze anderer Einrichtungen, nur mit Titel und Bezirk."
+            }
+          ]
+        },
+        "ngoMenuAgents": {
+          "title": "Einrichtungen / Projekte",
+          "blocks": [
+            {
+              "text": "Eine Übersicht aller Einrichtungen und Projekte, mit Filtern und Karte. Zu anderen Einrichtungen siehst Du nur wenige Angaben. Die Daten Deiner eigenen Einrichtung änderst Du unter „Profil“."
+            }
+          ]
+        },
+        "ngoMenuPosts": {
+          "title": "Beiträge",
+          "blocks": [
+            {
+              "text": "Der Chat mit anderen Einrichtungen und mit uns."
+            }
+          ]
+        },
+        "ngoMenuProfile": {
+          "title": "Profil",
+          "blocks": [
+            {
+              "text": "Die Daten Deiner Einrichtung: Kontakt, Adresse, Bezirk. Gehören zu Deinem Konto mehrere Einrichtungen, wechselst Du hier zwischen ihnen."
+            }
+          ]
+        },
+        "ngoAccount": {
+          "title": "Konto & Anmeldung"
+        },
+        "ngoAccountCreate": {
+          "title": "Wie erstelle ich ein Konto für meine Einrichtung?",
+          "blocks": [
+            {
+              "steps": [
+                "Öffne need4deed.org/de/login und klick auf „NGO-Konto erstellen“.",
+                "Gib Name, E-Mail, Passwort und Telefonnummer ein.",
+                "Bestätige Datenschutz, Richtlinien und die ehrenamtliche Vereinbarung und klick auf „Weiter“.",
+                "Ergänze die Daten Deiner Organisation.",
+                "Klick auf den Bestätigungslink in der E-Mail.",
+                "Gib den Standort ein (Straße, Hausnummer, PLZ, Bezirk) und ordne Deine Einrichtung zu."
+              ]
+            }
+          ]
+        },
+        "ngoAccountNoEmail": {
+          "title": "Ich habe keine Bestätigungs-E-Mail bekommen",
+          "blocks": [
+            {
+              "text": "Schau bitte im Spam-Ordner nach. Ist sie nicht da, schreib uns."
+            }
+          ]
+        },
+        "ngoAccountNoFacility": {
+          "title": "Meine Einrichtung wird nicht gefunden",
+          "blocks": [
+            {
+              "text": "Leg eine neue Einrichtung an und klick auf „Weiter“."
+            }
+          ]
+        },
+        "ngoAccountPassword": {
+          "title": "Passwort vergessen",
+          "blocks": [
+            {
+              "text": "Klick auf der Login-Seite auf „Passwort vergessen“ und folge dem Link in der E-Mail."
+            }
+          ]
+        },
+        "ngoAccountTraeger": {
+          "title": "Wir sind ein Träger mit mehreren Einrichtungen",
+          "blocks": [
+            {
+              "text": "Melde Dich bei uns, wir richten den gemeinsamen Zugang ein. Dann verwaltest Du alle Einrichtungen unter einem Konto, jede mit eigenen Einsätzen, Ehrenamtlichen und Standortdaten. Unter „Profil“ wechselst Du zwischen ihnen."
+            }
+          ]
+        },
+        "ngoCreate": {
+          "title": "Einsatz erstellen"
+        },
+        "ngoCreateWhichType": {
+          "title": "Welche Art passt?",
+          "blocks": [
+            {
+              "list": [
+                "Regelmäßig: wiederkehrende Unterstützung, z. B. Deutschkurs, Nachhilfe, Kinderbetreuung jeden Mittwoch",
+                "Begleitend: eine Person begleitet eine*n Geflüchtete*n zu einem einzelnen Termin, z. B. Arzt oder Amt",
+                "Veranstaltungen: ein Event an einem bestimmten Tag, z. B. Workshop, Sommerfest, Gruppenaktivität"
+              ]
+            }
+          ]
+        },
+        "ngoCreateRegular": {
+          "title": "Regelmäßigen Einsatz erstellen",
+          "blocks": [
+            {
+              "steps": [
+                "Klick auf der Startseite auf „+ Neuen Einsatz erstellen“.",
+                "Titel des Einsatzes: kurz und klar, z. B. „Kinderbetreuung für 3- bis 5-Jährige“ (max. 150 Zeichen).",
+                "Art des Einsatzes: klick auf „Regelmäßig“.",
+                "Einrichtung: ist schon ausgefüllt. Gehören mehrere Einrichtungen zu Deinem Konto, wähl die richtige aus.",
+                "Füll unter „Details zum Einsatz“ alle Felder aus (siehe unten).",
+                "Klick auf „Einsatz erstellen“."
+              ]
+            },
+            {
+              "list": [
+                "Beschreibung: was die Person macht, mit wem, und was sie mitbringen sollte",
+                "Hauptkommunikation: Deutsch, Englisch oder beides",
+                "Geflüchtete sprechen: die Sprachen der Menschen, mit denen die Person arbeitet",
+                "Zeitplan: an welchen Tagen und zu welcher Tageszeit",
+                "Anzahl der Ehrenamtlichen: wie viele Personen Du brauchst",
+                "Aktivitäten: mindestens eine, z. B. Kinderbetreuung",
+                "Fähigkeiten & Erfahrung: mindestens eine",
+                "Adresse: standardmäßig die Adresse Deiner Einrichtung. Findet der Einsatz woanders statt, setz das Häkchen bei „Nicht mein Standort“ und gib Straße, PLZ und Stadt ein."
+              ]
+            }
+          ]
+        },
+        "ngoCreateAccompanying": {
+          "title": "Begleitung erstellen",
+          "blocks": [
+            {
+              "steps": [
+                "Klick auf der Startseite auf „+ Neuen Einsatz erstellen“.",
+                "Titel, z. B. „Begleitung zum Kinderarzt, Arabisch“.",
+                "Art des Einsatzes: klick auf „Begleitend“.",
+                "Einrichtung: prüfen oder auswählen.",
+                "Füll unter „Details zur Begleitung“ alle Felder aus (siehe unten).",
+                "Klick auf „Einsatz erstellen“."
+              ]
+            },
+            {
+              "list": [
+                "Terminadresse und Terminpostleitzahl",
+                "Termindatum: mindestens 7 Werktage ab heute. Früher geht nicht, das Formular zeigt Dir das erste mögliche Datum.",
+                "Terminzeit: nicht vor 9 Uhr, der Termin dauert höchstens 3 Stunden",
+                "Name und Telefonnummer der*des Geflüchteten",
+                "Sprache der*des Geflüchteten",
+                "Terminsprache: Deutsch, Deutsch und Englisch, oder keine Übersetzung",
+                "Beschreibung: worum es beim Termin geht und was die Begleitung wissen sollte"
+              ]
+            },
+            {
+              "text": "Name, Telefonnummer und Terminadresse sehen Ehrenamtliche erst, wenn sie vermittelt sind. Vorher sehen sie nur PLZ und Bezirk."
+            }
+          ]
+        },
+        "ngoCreateEvent": {
+          "title": "Veranstaltung erstellen",
+          "blocks": [
+            {
+              "steps": [
+                "Klick auf der Startseite auf „+ Neuen Einsatz erstellen“.",
+                "Titel, z. B. „Helfer*innen für Sommerfest“.",
+                "Art des Einsatzes: klick auf „Veranstaltungen“.",
+                "Füll dieselben Felder aus wie bei einem regelmäßigen Einsatz, nur statt Zeitplan gibst Du Veranstaltungsdatum und Veranstaltungszeit an.",
+                "Klick auf „Einsatz erstellen“."
+              ]
+            }
+          ]
+        },
+        "ngoCreateAfter": {
+          "title": "Was passiert nach dem Erstellen?",
+          "blocks": [
+            {
+              "steps": [
+                "Du landest wieder auf der Startseite. Der neue Einsatz hat den Status „Neu“.",
+                "Wir prüfen sie innerhalb von einem Werktag.",
+                "Ist alles in Ordnung, setzen wir sie auf „Suche läuft“. Erst dann suchen wir aktiv nach Ehrenamtlichen. Diesen Status kann nur need4deed setzen.",
+                "Fehlt etwas, schreiben wir Dir eine E-Mail."
+              ]
+            }
+          ]
+        },
+        "ngoCreateBlocked": {
+          "title": "Ich kann nicht auf „Einsatz erstellen“ klicken",
+          "blocks": [
+            {
+              "list": [
+                "Ein Feld ist rot markiert: füll es aus. Pflicht sind Titel, Art, Beschreibung, Sprachen, Zeitplan oder Datum, Aktivitäten und Fähigkeiten.",
+                "„Im Profil Eurer Organisation fehlt noch die Postleitzahl“: klick auf den Link in der Meldung, ergänz die Adresse im Profil und komm zurück. Deine Eingaben bleiben erhalten.",
+                "„Diese Einrichtung ist inaktiv“: schreib uns, wir schalten sie wieder frei.",
+                "Termin zu früh (Begleitung): wähl ein Datum mindestens 7 Werktage ab heute. Ist es dringender, schreib uns."
+              ]
+            }
+          ]
+        },
+        "ngoCreateDuplicate": {
+          "title": "Einsatz duplizieren",
+          "blocks": [
+            {
+              "text": "Praktisch, wenn Du etwas Ähnliches noch einmal brauchst, z. B. eine zweite Begleitung für dieselbe Person."
+            },
+            {
+              "steps": [
+                "Öffne den Einsatz: klick auf seine Karte auf der Startseite oder unter „Einsätze“.",
+                "Scroll nach unten zu „Einsatz duplizieren“ und klick auf den Knopf.",
+                "Ein neues Formular öffnet sich, fast alles ist schon ausgefüllt.",
+                "Ändere, was anders ist. Bei Begleitungen trägst Du Datum, Uhrzeit, Name und Telefonnummer neu ein.",
+                "Klick auf „Einsatz erstellen“. Auch die Kopie prüfen wir vorher."
+              ]
+            }
+          ]
+        },
+        "ngoCreateEdit": {
+          "title": "Einsatz bearbeiten, pausieren oder beenden",
+          "blocks": [
+            {
+              "steps": [
+                "Öffne den Einsatz über seine Karte.",
+                "Inhalt ändern: In jedem Abschnitt (Details, Kontaktdaten, Details zur Begleitung) gibt es „Bearbeiten“. Änder die Felder und klick auf „Änderungen speichern“.",
+                "Art ändern: oben auf „Typ ändern“. Wechselst Du weg von Begleitung, passen die Begleitdetails womöglich nicht mehr.",
+                "Pausieren oder beenden: oben auf „Status ändern“ und „Inaktiv“ wählen. Löschen kann nur need4deed, schreib uns dafür."
+              ]
+            },
+            {
+              "text": "Etwa einmal im Monat fragen wir per E-Mail, ob Deine Einsätze noch aktuell sind."
+            }
+          ]
+        },
+        "ngoCreateRules": {
+          "title": "Begleitungen: was geht und was nicht?",
+          "blocks": [
+            {
+              "list": [
+                "Arzttermine, außer: Charité und Vivantes, Termine vor oder nach einer OP, Chirurgie, Neurochirurgie, Anästhesiologie, Strahlentherapie",
+                "Behörden, außer Standesamt und Gericht",
+                "Beratungsstellen und Banken, keine Termine bei Anwält*innen",
+                "Kontoeröffnungen, Wohnungsbesichtigungen, Schulen und Kitas, Wegbegleitung"
+              ]
+            },
+            {
+              "text": "Fristen: mindestens 7 Werktage vorher, höchstens 3 Stunden, nicht vor 9 Uhr. Spätestens 4 Werktage vorher sagen wir Dir, ob wir jemanden gefunden haben."
+            },
+            {
+              "text": "Ehrenamtliche sind keine professionellen Dolmetscher*innen und übersetzen nach bestem Wissen. Need4Deed und die Ehrenamtlichen haften nicht für die Sprachmittlung. Sie beraten auch nicht."
+            }
+          ]
+        },
+        "ngoCreateStatuses": {
+          "title": "Was bedeuten die Zeichen auf den Karten?",
+          "blocks": [
+            {
+              "text": "Erstes Zeichen: der Stand des Einsatzes"
+            },
+            {
+              "list": [
+                "Neu: wartet auf unsere Prüfung",
+                "Suche läuft: geprüft, wir suchen Ehrenamtliche",
+                "Aktiv: jemand engagiert sich schon",
+                "Inaktiv: pausiert oder beendet",
+                "Vergangen: der Termin ist vorbei"
+              ]
+            },
+            {
+              "text": "Zweites Zeichen: der Stand der Vermittlung"
+            },
+            {
+              "list": [
+                "Keine Zuweisungen: noch niemand vorgeschlagen",
+                "Zuordnung ausstehend: jemand ist angefragt, die Antwort fehlt noch",
+                "Zugeordnet: jemand ist vermittelt",
+                "Erneute Zuordnung erforderlich: die Person macht nicht mehr mit, wir suchen neu",
+                "Nicht zugeordnet: die Vermittlung hat nicht geklappt",
+                "Keine Vermittlung: wir haben niemanden gefunden"
+              ]
+            },
+            {
+              "text": "Das grüne Zeichen zeigt die Art: Begleitung, Regelmäßig oder Veranstaltung."
+            }
+          ]
+        },
+        "ngoFind": {
+          "title": "Ehrenamtliche finden"
+        },
+        "ngoFindByUs": {
+          "title": "Need4Deed sucht für mich",
+          "blocks": [
+            {
+              "text": "Sobald Dein Einsatz „Suche läuft“ hat, suchen wir. Du musst nichts weiter tun."
+            },
+            {
+              "steps": [
+                "Wir prüfen, ob alle Angaben vollständig sind, und sprechen passende Ehrenamtliche an, nach Sprache, Bezirk, Verfügbarkeit und Tätigkeit.",
+                "Wir stellen Euch per E-Mail einander vor.",
+                "Lade die Person bitte innerhalb von 5 bis 7 Werktagen zu einem ersten Treffen ein und setz uns in CC.",
+                "Die Person erscheint in Deinem Einsatz unter „Ehrenamtliche“, Tab „Zugeordnet“."
+              ]
+            },
+            {
+              "text": "Da alle ehrenamtlich helfen, bitten wir um etwas Geduld."
+            }
+          ]
+        },
+        "ngoFindRecommended": {
+          "title": "Passende Vorschläge zu meinem Einsatz",
+          "blocks": [
+            {
+              "steps": [
+                "Öffne den Einsatz über seine Karte.",
+                "Scroll zum Abschnitt „Ehrenamtliche“. Darunter siehst Du Ehrenamtliche, die gut passen, mit Fahrzeit zu Deinem Standort.",
+                "Klick auf den Namen, um das Profil zu sehen.",
+                "Klick bei einer passenden Person auf „Vorschlag anfragen“. Wir bekommen Deine Anfrage und melden uns."
+              ]
+            }
+          ]
+        },
+        "ngoFindSearch": {
+          "title": "Selbst suchen",
+          "blocks": [
+            {
+              "steps": [
+                "Klick im Menü auf „Ehrenamtliche“ und dann oben auf „Need4Deed-Ehrenamtliche“.",
+                "Filtere nach Sprache, Bezirk, Fähigkeiten, Aktivitäten oder „Begleitung“. Bei mehreren Sprachen wählst Du, ob die Person eine davon oder alle sprechen soll.",
+                "Wechsle oben zwischen Liste, Karten und Berlin-Karte.",
+                "Klick auf eine Person, um ihr Profil zu öffnen.",
+                "Klick im Abschnitt „Einsätze“ auf „Vorschlag anfragen“ und wähl Deinen Einsatz aus.",
+                "Wir bekommen die Anfrage und stellen den Kontakt her. Die Person erscheint in Deinem Einsatz unter „Angefragt“."
+              ]
+            }
+          ]
+        },
+        "ngoFindOwn": {
+          "title": "Eine eigene Ehrenamtliche Person einsetzen",
+          "blocks": [
+            {
+              "steps": [
+                "Klick im Menü auf „Ehrenamtliche“ und dann auf „Meine Ehrenamtlichen“.",
+                "Öffne das Profil der Person.",
+                "Klick im Abschnitt „Einsätze“ auf „Vorschlagen“ und wähl Deinen Einsatz. Die Person sieht den Vorschlag als offen."
+              ]
+            }
+          ]
+        },
+        "ngoFindNobody": {
+          "title": "Es hat sich niemand gefunden",
+          "blocks": [
+            {
+              "text": "Bei Begleitungen sagen wir Dir spätestens 4 Werktage vor dem Termin Bescheid. Bei anderen Einsätzen suchen wir weiter. Schreib uns, wenn es eilt."
+            }
+          ]
+        },
+        "ngoFindNoContact": {
+          "title": "Warum sehe ich keine Kontaktdaten?",
+          "blocks": [
+            {
+              "text": "Kontaktdaten bekommst Du, wenn wir Euch einander vorstellen. Bis dahin läuft die Anfrage über uns."
+            }
+          ]
+        },
+        "ngoFindMessages": {
+          "title": "Meldungen bei „Vorschlag anfragen“",
+          "blocks": [
+            {
+              "list": [
+                "„Bereits angefragt oder verknüpft“: Du hast diese Person für diesen Einsatz schon angefragt.",
+                "„Der Einsatz ist nicht mehr offen“: er ist inaktiv oder vergangen.",
+                "„Du hast noch keine Einsätze“: erstell zuerst einen Einsatz.",
+                "Anfrage zurückziehen: im Profil der Person beim Einsatz auf „Vorschlag zurückziehen“."
+              ]
+            }
+          ]
+        },
+        "ngoFindVetting": {
+          "title": "Wie prüft Ihr die Ehrenamtlichen?",
+          "blocks": [
+            {
+              "list": [
+                "Alle neuen Ehrenamtlichen führen ein persönliches Telefonat mit uns.",
+                "Sie beantragen ein erweitertes Führungszeugnis und weisen die Masernimpfung nach.",
+                "Wer Begleitungen übernimmt, bekommt zusätzlich eine Einführung per Video."
+              ]
+            }
+          ]
+        },
+        "ngoManage": {
+          "title": "Ehrenamtliche betreuen"
+        },
+        "ngoManageMatched": {
+          "title": "Wo finde ich vermittelte Ehrenamtliche?",
+          "blocks": [
+            {
+              "text": "Öffne Deinen Einsatz über seine Karte. Im Abschnitt „Ehrenamtliche“ stehen die vermittelten Personen im Tab „Zugeordnet“, wer schon aktiv ist unter „Aktiv“."
+            }
+          ]
+        },
+        "ngoManageAppreciation": {
+          "title": "Anerkennung",
+          "blocks": [
+            {
+              "text": "Für Ehrenamtliche, die wir vermittelt haben, kümmern wir uns um die Anerkennung."
+            }
+          ]
+        },
+        "ngoManageStops": {
+          "title": "Eine Person hört auf",
+          "blocks": [
+            {
+              "text": "Sag uns Bescheid, dann suchen wir neu. Etwa einmal im Monat fragen wir ohnehin nach, wie es läuft."
+            }
+          ]
+        },
+        "ngoEfz": {
+          "title": "Erweitertes Führungszeugnis (EFZ)",
+          "blocks": [
+            {
+              "text": "Wir fragen das EFZ für Dich an. Schreib uns einfach."
+            }
+          ]
+        },
+        "ngoPosts": {
+          "title": "Beiträge (Chat)",
+          "blocks": [
+            {
+              "steps": [
+                "Öffne den Chat über „Beiträge“ im Menü.",
+                "Schreib anderen Einrichtungen oder uns.",
+                "Absprachen, Termine und Rückfragen bleiben an einem Ort."
+              ]
+            }
+          ]
+        },
+        "ngoPrivacy": {
+          "title": "Datenschutz & Sicherheit"
+        },
+        "ngoPrivacyWhere": {
+          "title": "Wo liegen unsere Daten?",
+          "blocks": [
+            {
+              "text": "Bei Infomaniak in der Schweiz. Alle Daten bleiben dort, es gibt keinen Transfer ins Ausland. Das Dashboard ist Open Source und DSGVO-konform."
+            }
+          ]
+        },
+        "ngoPrivacySecurity": {
+          "title": "Wie sicher ist das?",
+          "blocks": [
+            {
+              "list": [
+                "Verschlüsselt bei der Übertragung (SSL/TLS)",
+                "Tägliche Backups, AES-256-verschlüsselt, bevor sie den Server verlassen",
+                "Gehostet in der Schweiz bei Infomaniak, einem nach ISO 27001 zertifizierten Anbieter"
+              ]
+            }
+          ]
+        },
+        "ngoPrivacyAvv": {
+          "title": "Brauchen wir einen Auftragsverarbeitungsvertrag (AVV)?",
+          "blocks": [
+            {
+              "text": "Wenn Ihr einen braucht, stellen wir ihn aus. Schreib uns einfach."
+            }
+          ]
+        },
+        "ngoPrivacyPhotos": {
+          "title": "Macht Ihr Fotos in unserer Einrichtung?",
+          "blocks": [
+            {
+              "text": "Manchmal besuchen wir Einrichtungen und fotografieren die Aktivitäten, um neue Ehrenamtliche zu gewinnen. Gesichter von Kindern oder Geflüchteten sind nur mit ausdrücklicher Erlaubnis zu sehen."
+            }
+          ]
+        },
+        "coordProcess": {
+          "title": "Der Vermittlungsablauf auf einen Blick",
+          "blocks": [
+            {
+              "steps": [
+                "Neue*r Ehrenamtliche*r registriert sich und hat den Status „Neu“.",
+                "Erstgespräch am Telefon.",
+                "Wir schicken 2 bis 3 passende Einsätze.",
+                "EFZ-Antrag per E-Mail schicken, direkt nach dem Gespräch oder nach der Wahl.",
+                "Die Person sagt Ja und schickt das unterschriebene Formular und eine Ausweiskopie.",
+                "Im Dashboard zuordnen.",
+                "EFZ beantragen.",
+                "Nach einem Monat nachfragen, ob sie angefangen hat."
+              ]
+            },
+            {
+              "text": "Passt nichts, versuchen wir es in 2 Wochen erneut."
+            },
+            {
+              "text": "Immer: Jeder Kontakt (Anruf, Versuch, Nachricht, E-Mail) kommt in die Kommunikationsverfolgung im Profil der Person. Und: keine Vermittlung ohne vorheriges Telefonat."
+            }
+          ]
+        },
+        "coordCall": {
+          "title": "Erstgespräch"
+        },
+        "coordCallAsk": {
+          "title": "Was frage ich?",
+          "blocks": [
+            {
+              "list": [
+                "Wünsche: welche Tätigkeiten, mit wem (Kinder, Erwachsene, Familien)",
+                "Zeit: an welchen Tagen und wie viele Stunden",
+                "Fähigkeiten und Erfahrung",
+                "Sprachen und wie gut",
+                "Wohnort und Bezirk",
+                "Masernimpfung: liegt ein Nachweis vor?",
+                "In Berlin gemeldet? (wichtig für das EFZ)"
+              ]
+            }
+          ]
+        },
+        "coordCallExplain": {
+          "title": "Was erkläre ich?",
+          "blocks": [
+            {
+              "list": [
+                "Wir vermitteln an Unterkünfte für Geflüchtete und an Projekte.",
+                "Die Fahrzeit liegt meist bei etwa 35 Minuten.",
+                "Wir richten uns nach den Bedarfen der Einrichtungen.",
+                "Nach dem Gespräch schicken wir ein paar passende Einsätze."
+              ]
+            }
+          ]
+        },
+        "coordCallRecord": {
+          "title": "Was trage ich danach im Dashboard ein?",
+          "blocks": [
+            {
+              "steps": [
+                "Öffne das Profil der Person: „Ehrenamtliche“, dann den Namen anklicken.",
+                "Kontakt eintragen: in der „Kommunikationsverfolgung“ auf „+ Kontakt registrieren“, Art „Angerufen“, Datum und kurze Notizen.",
+                "Status setzen: oben beim Engagement-Status auf „Als suchend markieren“ und „Verfügbar“ wählen.",
+                "Profil ergänzen: über „Bearbeiten“ Verfügbarkeit, bevorzugte Bezirke, Sprachen mit Niveau, Aktivitäten und Fähigkeiten nachtragen. Davon hängen die Empfehlungen ab.",
+                "Masernimpfung: liegt der Nachweis vor, im Abschnitt „Dokumente“ bei „Masernimpfung“ hochladen."
+              ]
+            }
+          ]
+        },
+        "coordCallNoAnswer": {
+          "title": "Ich erreiche die Person nicht am Telefon",
+          "blocks": [
+            {
+              "steps": [
+                "Trag jeden Versuch ein: „+ Kontakt registrieren“, Art „Versuch anzurufen“.",
+                "Schreib ihr dann über WhatsApp, Telegram, Signal oder SMS und bitte um ein Telefonat. Eintragen mit Art „SMS oder E-Mail gesendet“ und der passenden Kontaktmethode.",
+                "Kommt keine Antwort, schick eine E-Mail und trag sie genauso ein.",
+                "Nach mehreren Versuchen ohne Antwort: Engagement-Status „Nicht erreichbar“."
+              ]
+            },
+            {
+              "text": "Auch wenn die Person per Nachricht antwortet, brauchen wir vor jeder Vermittlung ein Telefonat."
+            }
+          ]
+        },
+        "coordOptions": {
+          "title": "Passende Einsätze schicken"
+        },
+        "coordOptionsFind": {
+          "title": "Passende Einsätze für eine Person finden",
+          "blocks": [
+            {
+              "steps": [
+                "Öffne das Profil der Person.",
+                "Unter „Empfohlene Einsätze“ stehen die Einsätze, die nach Bezirk, Sprache und Verfügbarkeit am besten passen, mit Fahrzeit.",
+                "Oder im Abschnitt „Einsätze“ auf „Einsätze finden“ und selbst filtern.",
+                "Achte auf die Fahrzeit (etwa 35 Minuten) und darauf, dass der Einsatz „Suche läuft“ hat."
+              ]
+            }
+          ]
+        },
+        "coordOptionsSend": {
+          "title": "Optionen schicken",
+          "blocks": [
+            {
+              "steps": [
+                "Such 2 bis 3 passende Einsätze aus.",
+                "Bei jedem auf „Vorschlagen“ klicken. Der Einsatz erscheint im Profil der Person unter „Angefragt“, und sie sieht den Vorschlag in ihrem Dashboard.",
+                "Schick ihr die Optionen zusätzlich per E-Mail.",
+                "„+ Kontakt registrieren“, Typ „Liste der Einsätze gesendet“."
+              ]
+            }
+          ]
+        },
+        "coordOptionsReverse": {
+          "title": "Für einen Einsatz passende Personen finden",
+          "blocks": [
+            {
+              "steps": [
+                "Öffne den Einsatz.",
+                "Unter „Empfohlene Ehrenamtliche“ siehst Du passende Personen mit Fahrzeit.",
+                "Oder im Abschnitt „Ehrenamtliche“ auf „Ehrenamtliche finden“ und selbst filtern.",
+                "Bei einer passenden Person auf „Vorschlagen“."
+              ]
+            }
+          ]
+        },
+        "coordOptionsNgoRequest": {
+          "title": "Eine Einrichtung hat „Vorschlag anfragen“ geklickt",
+          "blocks": [
+            {
+              "text": "Du bekommst eine Benachrichtigung auf der Startseite und per E-Mail. Öffne den Einsatz, sprich die Person an und schlag sie vor, wenn sie Interesse hat."
+            }
+          ]
+        },
+        "coordOptionsStale": {
+          "title": "Ein Vorschlag bleibt liegen",
+          "blocks": [
+            {
+              "text": "Hängt ein Vorschlag 2 Monate auf „Angefragt“, schickt das System der Person automatisch eine Erinnerung. Ist sie nicht mehr interessiert: im Profil auf „Vorschlag zurückziehen“."
+            }
+          ]
+        },
+        "coordEfz": {
+          "title": "Erweitertes Führungszeugnis (EFZ)"
+        },
+        "coordEfzWhen": {
+          "title": "Wann schicke ich den EFZ-Antrag?",
+          "blocks": [
+            {
+              "list": [
+                "Direkt nach dem Gespräch, wenn die Person in Berlin gemeldet ist und es so aussieht, dass sie sich engagieren wird.",
+                "Sonst erst, wenn sie sich für einen konkreten Einsatz entschieden hat."
+              ]
+            }
+          ]
+        },
+        "coordEfzSend": {
+          "title": "Wie schicke ich den Antrag?",
+          "blocks": [
+            {
+              "steps": [
+                "Öffne das Profil der Person, Abschnitt „Dokumente“.",
+                "Klick auf „E-Mail mit Antrag senden“ und bestätige mit „Senden“.",
+                "Die Person bekommt das Antragsformular und die Anleitung, community@need4deed.org in Kopie. Der Versand wird automatisch in der Kommunikationsverfolgung eingetragen."
+              ]
+            }
+          ]
+        },
+        "coordEfzReceived": {
+          "title": "Formular und Ausweis sind da",
+          "blocks": [
+            {
+              "steps": [
+                "Lade im Abschnitt „Dokumente“ den unterschriebenen „Antrag auf Führungszeugnis“ und „Reisepass / Ausweis“ hoch.",
+                "Ordne die Person zu.",
+                "Beantrage danach das EFZ.",
+                "Kommt das Führungszeugnis an, lade es bei „Führungszeugnis“ hoch."
+              ]
+            }
+          ]
+        },
+        "coordEfzNotBerlin": {
+          "title": "Die Person ist nicht in Berlin gemeldet",
+          "blocks": [
+            {
+              "list": [
+                "EFZ über eine andere Stadt: möglich, aber wie es dort genau läuft, müssen wir erst klären. Frag im Team nach.",
+                "Selbst beantragen: Wir geben der Person ein von uns unterschriebenes Schreiben. Damit beantragt sie das EFZ selbst, kostenlos statt 12 Euro."
+              ]
+            }
+          ]
+        },
+        "coordMatch": {
+          "title": "Zuordnen"
+        },
+        "coordMatchHow": {
+          "title": "Die Person hat Ja gesagt: wie ordne ich sie zu?",
+          "blocks": [
+            {
+              "text": "Voraussetzungen:"
+            },
+            {
+              "list": [
+                "Wir haben mit ihr telefoniert. Ohne Telefonat keine Vermittlung, auch wenn sie per Nachricht oder E-Mail zugesagt hat. Steht in der Kommunikationsverfolgung ein Eintrag „Angerufen“?",
+                "Sie hat einen Einsatz gewählt.",
+                "Sie hat das unterschriebene Formular und die Ausweiskopie geschickt."
+              ]
+            },
+            {
+              "steps": [
+                "Öffne den Einsatz, Abschnitt „Ehrenamtliche“, Tab „Angefragt“.",
+                "Bei der Person auf „Match“ klicken. Sie wandert in den Tab „Zugeordnet“.",
+                "Ist sie noch nicht angefragt: erst auf „Vorschlagen“, dann „Match“.",
+                "Stell Einrichtung und Person per E-Mail einander vor. Die Einrichtung lädt sie innerhalb von 5 bis 7 Werktagen ein und setzt uns in CC.",
+                "„+ Kontakt registrieren“, Typ „Vermittlungs-E-Mail gesendet“."
+              ]
+            },
+            {
+              "text": "Bei Begleitungen schickt das System der Person nach dem Match automatisch eine E-Mail mit den Termindetails. Erst dann sieht sie Name, Telefonnummer und Terminadresse."
+            }
+          ]
+        },
+        "coordMatchUndo": {
+          "title": "Doch kein Match",
+          "blocks": [
+            {
+              "text": "Im Tab „Angefragt“ auf „Kein Match“. Ist die Person schon zugeordnet: „Zuordnung aufheben“."
+            }
+          ]
+        },
+        "coordFollow": {
+          "title": "Nachfassen"
+        },
+        "coordFollowMonth": {
+          "title": "Nach einem Monat: hat die Person angefangen?",
+          "blocks": [
+            {
+              "steps": [
+                "Frag bei der Person nach, ob sie die Koordination vor Ort getroffen und angefangen hat.",
+                "„+ Kontakt registrieren“, Typ „Folgegespräch nach Zuweisung“.",
+                "Ja: öffne den Einsatz und klick bei der Person auf „Als aktiv markieren“. Ihr Engagement-Status wird dann „Aktiv“.",
+                "Nein: klär den Grund. Passt es nicht, Zuordnung aufheben und neue Optionen schicken."
+              ]
+            },
+            {
+              "text": "Ist eine Person 2 Monate nach dem Match noch auf „Zugeordnet“, schickt das System automatisch eine Nachfrage-E-Mail. Das ergänzt Dein eigenes Nachfragen nach einem Monat."
+            }
+          ]
+        },
+        "coordFollowStops": {
+          "title": "Die Person hört auf",
+          "blocks": [
+            {
+              "list": [
+                "Öffne den Einsatz und klick auf „Als vergangen markieren“.",
+                "Will sie gar nicht mehr: Engagement-Status „Inaktiv“.",
+                "Nur eine Pause: „Vorübergehend nicht verfügbar“ mit Rückkehrdatum.",
+                "Braucht die Einrichtung Ersatz, bekommt der Einsatz „Erneute Zuordnung erforderlich“. Such neu über „Empfohlene Ehrenamtliche“."
+              ]
+            }
+          ]
+        },
+        "coordNoFit": {
+          "title": "Kein passender Einsatz"
+        },
+        "coordNoFitRetry": {
+          "title": "Es passt gerade nichts (Zeiten, Sprachen, Bezirk)",
+          "blocks": [
+            {
+              "steps": [
+                "Sag der Person, dass Du Dich in etwa 2 Wochen wieder meldest.",
+                "„+ Kontakt registrieren“, Typ „Statusaktualisierung“, mit einer Notiz, warum nichts passt.",
+                "Trag Dir die Erinnerung in Deinen Kalender ein.",
+                "In 2 Wochen erneut unter „Empfohlene Einsätze“ schauen."
+              ]
+            }
+          ]
+        },
+        "coordNoFitAccompanying": {
+          "title": "Für eine Begleitung findet sich niemand",
+          "blocks": [
+            {
+              "text": "Die Einrichtung muss spätestens 4 Werktage vor dem Termin Bescheid bekommen. Das System schickt dann automatisch die E-Mail „Keine Begleitung gefunden“."
+            }
+          ]
+        },
+        "coordReview": {
+          "title": "Neue Einsätze von Einrichtungen prüfen"
+        },
+        "coordReviewNew": {
+          "title": "Ein neuer Einsatz ist da",
+          "blocks": [
+            {
+              "steps": [
+                "Neue Einsätze stehen auf der Startseite unter „Neueste Einsätze“ und haben den Status „Neu“.",
+                "Prüf sie innerhalb von einem Werktag: Sind Beschreibung, Sprachen, Zeiten und Adresse vollständig? Hält eine Begleitung die Regeln ein?",
+                "Alles gut: oben auf „Status ändern“ und „Validiert“ wählen. Der Einsatz bekommt „Suche läuft“.",
+                "Es fehlt etwas: schreib der Einrichtung eine E-Mail."
+              ]
+            }
+          ]
+        },
+        "coordReviewRules": {
+          "title": "Regeln für Begleitungen",
+          "blocks": [
+            {
+              "list": [
+                "Arzttermine, außer: Charité und Vivantes, Termine vor oder nach einer OP, Chirurgie, Neurochirurgie, Anästhesiologie, Strahlentherapie",
+                "Behörden, außer Standesamt und Gericht",
+                "Beratungsstellen und Banken, keine Termine bei Anwält*innen",
+                "Kontoeröffnungen, Wohnungsbesichtigungen, Schulen und Kitas, Wegbegleitung"
+              ]
+            },
+            {
+              "text": "Mindestens 7 Werktage Vorlauf, höchstens 3 Stunden, nicht vor 9 Uhr."
+            }
+          ]
+        },
+        "coordStatuses": {
+          "title": "Status-Übersicht"
+        },
+        "coordStatusesVolunteer": {
+          "title": "Engagement-Status der Ehrenamtlichen",
+          "blocks": [
+            {
+              "list": [
+                "Neu: noch nicht mit uns gesprochen",
+                "Verfügbar: Erstgespräch war, kann sich engagieren",
+                "Aktiv: engagiert sich schon (setzt das System)",
+                "Vorübergehend nicht verfügbar: Pause, mit Rückkehrdatum",
+                "Inaktiv: engagiert sich nicht mehr",
+                "Nicht erreichbar: hat nach mehreren Versuchen nicht geantwortet"
+              ]
+            }
+          ]
+        },
+        "coordStatusesMatch": {
+          "title": "Stand einer Person bei einem Einsatz",
+          "blocks": [
+            {
+              "list": [
+                "Angefragt: vorgeschlagen, wartet auf Antwort",
+                "Zugeordnet: Match ist gemacht",
+                "Aktiv: hat angefangen",
+                "Vergangen: Einsatz ist vorbei"
+              ]
+            }
+          ]
+        },
+        "coordMenu": {
+          "title": "Was finde ich wo im Menü?",
+          "blocks": [
+            {
+              "list": [
+                "Startseite: neueste Ehrenamtliche, neueste Einsätze, Kommentare, in denen Du markiert bist, und Deine letzten Aktivitäten",
+                "Ehrenamtliche: alle Ehrenamtlichen mit Filtern, als Liste, Karten oder Berlin-Karte",
+                "Einsätze: alle Einsätze aller Einrichtungen, mit Status und Filtern",
+                "Einrichtungen / Projekte: alle Einrichtungen und Träger mit ihren Profilen",
+                "Beiträge: der Chat mit den Einrichtungen",
+                "Kalender: need4deed-Veranstaltungen erstellen und veröffentlichen",
+                "Admin: Konten, E-Mail-Vorlagen, Statistiken",
+                "Profil: Dein eigenes Konto"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "opportunityFeedback": {
+      "title": "Feedback",
+      "placeholder": "Schreib Dein Feedback zu diesem Einsatz …",
+      "add": "Feedback senden",
+      "empty": "Noch kein Feedback.",
+      "edit": "Feedback bearbeiten",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "added": "Feedback gespeichert",
+      "updated": "Feedback aktualisiert",
+      "roles": {
+        "volunteer": "Freiwillige*r",
+        "ngo": "Einrichtung",
+        "need4deed": "need4deed"
+      },
+      "edited": "bearbeitet"
+    },
+    "ngoStatistics": {
+      "title": "Statistiken",
+      "noNgo": "Statistiken gibt es für Mitglieder einer Einrichtung.",
+      "range": "Datumsbereich",
+      "from": "Von",
+      "to": "Bis",
+      "lastTwelveMonths": "Letzte 12 Monate",
+      "invalidRange": "Das Startdatum muss vor oder auf dem Enddatum liegen.",
+      "loadError": "Die Statistiken konnten nicht geladen werden. Bitte lade die Seite neu.",
+      "totals": "Im Zeitraum",
+      "current": "Aktuell",
+      "matchesNote": "Vermittlungen zählen nach ihrem Anlegedatum. Freiwillige mit Stunden zählen jede Person für den ganzen Zeitraum einmal.",
+      "activeVolunteers": "Freiwillige in aktiven Einsätzen",
+      "ownVolunteers": "Deine Freiwilligen",
+      "opportunitiesByStatus": "Einsätze nach Status",
+      "perMonth": "Pro Monat",
+      "number": "Kennzahl",
+      "month": "Monat",
+      "showTable": "Als Tabelle anzeigen",
+      "hideTable": "Tabelle ausblenden",
+      "empty": "Keine Daten für diesen Zeitraum.",
+      "numbers": {
+        "newOpportunities": "Neue Einsätze",
+        "newMatches": "Neue Vermittlungen",
+        "hoursLogged": "Geleistete Stunden",
+        "volunteersWithHours": "Freiwillige mit Stunden",
+        "newOwnVolunteers": "Neue eigene Freiwillige"
+      },
+      "ngo": "Einrichtung"
+    },
+    "groupConsole": {
+      "title": "Gruppe",
+      "titleOf": "Gruppe: {{group}}",
+      "noGroup": "Diese Seite ist für die Leitung einer Gruppe.",
+      "group": "Gruppe",
+      "volunteers": "Freiwillige der Gruppe",
+      "statistics": "Statistiken",
+      "loadError": "Die Mitglieder konnten nicht geladen werden. Bitte lade die Seite neu.",
+      "addMember": "Kontakt hinzufügen",
+      "noMembers": "Noch keine Mitglieder.",
+      "roleOf": "Rolle von {{name}}",
+      "remove": "Entfernen",
+      "you": "du",
+      "removeTitle": "Dieses Mitglied entfernen?",
+      "removeMessage": "{{name}} ist dann kein Mitglied von {{org}} mehr. Das Konto und andere Mitgliedschaften bleiben bestehen.",
+      "cancel": "Abbrechen",
+      "roleChanged": "Rolle geändert",
+      "removed": "Mitglied entfernt"
     }
   },
   "aboutus": {
@@ -1906,7 +3526,7 @@
       "bevos": "BEVOS wurde aus dem Europäischen Sozialfonds (ESF) gefördert.",
       "need4deed": "Need4Deed wurde aus dem Asyl-, Migrations- und Integrationsfonds (AMIF) der Europäischen Union gefördert."
     },
-    "forOrganisations": "Für Organisationen",
+    "forOrganizations": "Für Organisationen",
     "intro": "Need4Deed ist ein strukturelles Projekt: Mit eigenen, einzigartigen Werkzeugen vernetzen und stärken wir kleine Ehrenamtsprojekte, die Geflüchtete unterstützen.",
     "offline": {
       "heading": "Vermittlung, Vernetzung, Workshops und Events",
@@ -2420,6 +4040,10 @@
     "applicationEmailSent": "E-Mail mit Antrag gesendet!",
     "applicationEmailJustSent": "Die E-Mail mit Antrag wurde gerade gesendet. Bitte versuchen Sie es in einer Minute erneut.",
     "applicationEmailNotSent": "Die E-Mail mit Antrag konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
+    "applicationEmailNotSentAttachment": "Die E-Mail mit Antrag konnte nicht gesendet werden: Das Antragsformular konnte nicht geladen werden. Bitte versuchen Sie es später erneut; wenn es weiterhin passiert, informieren Sie das Tech-Team.",
+    "applicationEmailNotSentInvalid": "Die E-Mail mit Antrag konnte nicht gesendet werden: Sie hat die Inhaltsprüfung nicht bestanden. Bitte informieren Sie das Tech-Team.",
+    "applicationEmailNotSentRender": "Die E-Mail mit Antrag konnte nicht gesendet werden: Beim Erstellen ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut; wenn es weiterhin passiert, informieren Sie das Tech-Team.",
+    "applicationEmailNotSentSend": "Die E-Mail mit Antrag konnte nicht gesendet werden: Der Mailserver hat sie nicht angenommen. Bitte versuchen Sie es später erneut.",
     "uploadError": "Hochladen fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "deleteError": "Löschen fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "previewError": "Vorschau fehlgeschlagen. Bitte versuchen Sie es erneut.",
@@ -2429,7 +4053,9 @@
       "fileTooLarge": "Die Datei ist zu groß. Bitte wählen Sie eine kleinere Datei.",
       "tooManyRequests": "Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut.",
       "alreadyUsedToken": "Dieser Link wurde bereits verwendet.",
+      "commuteOutsideArea": "Für diese Postleitzahl können wir keine Pendelzeit berechnen. Entferne den Filter „Max. Pendelzeit“.",
       "personAlreadyRegistered": "Für diese E-Mail-Adresse gibt es bereits ein Konto. Bitte melden Sie sich stattdessen an.",
+      "accountDeactivated": "Dieses Konto wurde deaktiviert. Bitte kontaktieren Sie uns unter {{email}}, wenn Sie es wieder nutzen möchten.",
       "emailNoteNotSent": "Der Status wurde gespeichert, aber die E-Mail mit Deinem Text wurde nicht gesendet.",
       "emailAlreadySent": "Diese E-Mail wurde für diesen Match bereits gesendet. Es wurde nichts gespeichert; entferne den Text, um fortzufahren.",
       "emailNotePlaceholder": "Der Text darf kein {{ … }} enthalten. Bitte entferne es und versuche es erneut."
@@ -2501,35 +4127,35 @@
     "other": "Andere"
   },
   "agentRegistration": {
-    "title": "Ihre Organisation registrieren",
-    "subtitle": "Erstellen Sie ein Konto, um sich mit Ehrenamtlichen in Berlin zu vernetzen.",
+    "title": "Deine Organisation registrieren",
+    "subtitle": "Erstell ein Konto, um Ehrenamtliche in Berlin zu finden.",
     "step": "Schritt",
     "next": "Weiter",
     "back": "Zurück",
-    "submit": "Konto erstellen",
+    "submit": "Einrichtung abschließen",
     "optional": "optional",
     "alreadyUser": "Bereits registriert?",
-    "loginLink": "In Ihrem Konto anmelden",
+    "loginLink": "Anmelden",
     "steps": {
       "account": {
-        "title": "Ihr Konto",
-        "description": "Geben Sie Ihre persönlichen Daten ein, um ein Login zu erstellen."
+        "title": "Dein Konto",
+        "description": "Gib Deine Daten ein, um ein Login zu erstellen."
       },
       "orgInfo": {
-        "title": "Ihre Organisation",
-        "description": "Erzählen Sie uns von Ihrer Unterkunft."
+        "title": "Deine Organisation",
+        "description": "Erzähl uns von Deiner Organisation."
       },
       "address": {
         "title": "Standort",
-        "description": "Wo befindet sich Ihre Einrichtung?"
+        "description": "Wo ist Deine Einrichtung?"
       },
       "services": {
         "title": "Leistungen & Sprachen",
-        "description": "Welche Leistungen bieten Sie an und welche Sprachen sprechen die Bewohnenden?"
+        "description": "Welche Leistungen bietest Du an und welche Sprachen sprechen die Menschen, die Du unterstützt?"
       },
       "review": {
         "title": "Überprüfung",
-        "description": "Bitte überprüfen Sie Ihre Angaben vor dem Absenden."
+        "description": "Bitte prüf Deine Angaben vor dem Absenden."
       }
     },
     "fields": {
@@ -2542,13 +4168,13 @@
       "organizationName": "Einrichtung (GU/Projekt)",
       "organizationType": "Art der Organisation",
       "selectOrganizationType": "Typ auswählen…",
-      "about": "Über Ihre Einrichtung",
-      "aboutPlaceholder": "Beschreiben Sie kurz Ihre Einrichtung und die angebotene Unterstützung.",
+      "about": "Über Deine Einrichtung",
+      "aboutPlaceholder": "Beschreib kurz Deine Einrichtung und die Unterstützung, die Du anbietest.",
       "website": "Website",
       "addressStreet": "Straße und Hausnummer",
       "addressPostcode": "Postleitzahl",
       "services": "Angebotene Leistungen",
-      "clientLanguages": "Von Bewohnenden gesprochene Sprachen",
+      "clientLanguages": "Sprachen der Menschen, die Du unterstützt",
       "consent": {
         "header": "Hiermit stimme ich zu:",
         "and": "und"
@@ -2558,52 +4184,60 @@
       "passwordTooShort": "Das Passwort muss mindestens 8 Zeichen lang sein",
       "passwordMismatch": "Die Passwörter stimmen nicht überein",
       "phoneTooShort": "Die Telefonnummer muss mindestens 7 Zeichen lang sein",
-      "emailDomainNotAllowed": "Ihre E-Mail-Domain ist nicht auf unserer genehmigten NGO-Liste. Bitte verwenden Sie die E-Mail-Adresse Ihrer Organisation.",
-      "missingToken": "Dein Registrierungslink ist ungültig oder abgelaufen. Bitte verwende den Link aus deiner Bestätigungs-E-Mail.",
+      "emailDomainNotAllowed": "Diese E-Mail-Domain kennen wir noch nicht. Nutz die E-Mail-Adresse Deiner Organisation oder schreib uns an info@need4deed.org, dann schalten wir Deine Organisation frei.",
+      "missingToken": "Dein Registrierungslink ist ungültig oder abgelaufen. Melde Dich an und fordere auf Deinem Profil einen neuen Link an.",
       "invalidOrganizationEmail": "Es wurde eine ungültige Organisations-E-Mail-Adresse angegeben.",
       "operatorListLoading": "Die Liste der Träger wird noch geladen. Bitte gleich noch einmal versuchen.",
       "operatorListUnavailable": "Die Liste der Träger konnte nicht geladen werden. Bitte später erneut versuchen oder das Feld leer lassen."
     },
     "success": {
       "title": "Registrierung erfolgreich!",
-      "description": "Ihr Konto wurde erstellt. Sie werden in Kürze zur Anmeldeseite weitergeleitet."
+      "description": "Dein Konto wurde erstellt. Du wirst gleich zur Anmeldung weitergeleitet."
     },
     "checkEmail": {
-      "title": "Prüfen Sie Ihre E-Mail",
-      "description": "Wir haben einen Bestätigungslink an Ihre E-Mail-Adresse gesendet. Klicken Sie darauf, um die Einrichtung Ihres Kontos fortzusetzen."
+      "title": "Prüf Deine E-Mails",
+      "description": "Wir haben Dir einen Bestätigungslink geschickt. Klick darauf, um Dein Konto einzurichten."
     },
     "completion": {
       "title": "Konto-Einrichtung abschließen",
-      "subtitle": "Erzählen Sie uns von Ihrer Organisation.",
-      "emailConfirmed": "E-Mail bestätigt. Jetzt nur noch Ihre Organisation vervollständigen.",
-      "matchesFound_one": "Wir haben {{count}} Organisation gefunden, die zu dieser Adresse passt. Wählen Sie Ihre aus oder erstellen Sie eine neue.",
-      "matchesFound_other": "Wir haben {{count}} Organisationen gefunden, die zu dieser Adresse passen. Wählen Sie Ihre aus oder erstellen Sie eine neue.",
-      "skip": "Nein, manuell eingeben",
-      "titleTaken": "Eine Organisation mit diesem Namen existiert bereits.",
+      "subtitle": "Erzähl uns von Deiner Organisation.",
+      "emailConfirmed": "E-Mail bestätigt. Jetzt nur noch Deine Organisation vervollständigen.",
+      "matchesFound_one": "Wir haben {{count}} Organisation gefunden, die zu dieser Adresse passt. Wähl Deine aus oder erstell eine neue.",
+      "matchesFound_other": "Wir haben {{count}} Organisationen gefunden, die zu dieser Adresse passen. Wähl Deine aus oder erstell eine neue.",
+      "skip": "Manuell eingeben",
       "addressTaken": "An dieser Adresse ist bereits eine Organisation registriert.",
-      "titleTakenNamed": "„{{name}}“ existiert bereits.",
       "addressTakenNamed": "An dieser Adresse ist bereits „{{name}}“ registriert.",
-      "createAtSharedAddress": "Andere Organisation? Trotzdem erstellen",
+      "createAtSharedAddress": "Andere Organisation erstellen",
       "editDetails": "Angaben ändern",
-      "joinInstead": "Stattdessen beitreten",
+      "joinInstead": "Organisation beitreten",
       "requestToJoin": "Beitritt anfragen",
       "joinTitle": "Einer bestehenden Organisation beitreten",
       "joiningOrg": "Du beantragst den Beitritt zu {{name}}.",
       "joiningUnnamedOrg": "Du beantragst den Beitritt zu der Organisation, die an dieser Adresse registriert ist.",
       "unnamedMatch": "Eine an dieser Adresse registrierte Organisation",
-      "joinDescription": "Wenn deine Arbeits-E-Mail zu dieser Organisation passt, erhältst du sofort Zugriff; andernfalls prüft ein Administrator deine Anfrage.",
-      "createInstead": "Nicht deine Organisation? Neue erstellen"
+      "joinDescription": "Wenn Deine Arbeits-E-Mail zu dieser Organisation passt, erhältst Du sofort Zugriff; andernfalls prüft ein Administrator Deine Anfrage.",
+      "createInstead": "Andere Organisation erstellen"
+    },
+    "domain": {
+      "title": "Deine Organisation",
+      "description": "Wähl Deinen Träger und dann Deine Einrichtung. Ist sie nicht dabei, legst Du sie im nächsten Schritt an.",
+      "traegerLabel": "Träger",
+      "noTraeger": "Kein Träger",
+      "agentLabel": "Einrichtung",
+      "selectAgent": "Einrichtung auswählen…",
+      "notListed": "Meine Einrichtung ist nicht dabei",
+      "finish": "Registrierung abschließen"
     },
     "completed": {
-      "title": "Ihre Registrierung ist bereits abgeschlossen",
-      "description": "Sie müssen Ihre Organisation nicht erneut registrieren.",
-      "namedDescription": "Ihre Registrierung für {{name}} ist bereits abgeschlossen.",
-      "continue": "Weiter zu Ihrem Konto",
-      "checking": "Ihre Registrierung wird geprüft…"
+      "title": "Deine Registrierung ist bereits abgeschlossen",
+      "description": "Du musst Deine Organisation nicht noch einmal registrieren.",
+      "namedDescription": "Deine Registrierung für {{name}} ist bereits abgeschlossen.",
+      "continue": "Weiter zu Deinem Konto",
+      "checking": "Deine Registrierung wird geprüft…"
     },
     "pending": {
       "title": "Beitrittsanfrage gesendet",
-      "description": "Ein Administrator prüft deine Anfrage, dieser Organisation beizutreten. Nach der Freigabe erhältst du Zugriff."
+      "description": "Ein Administrator prüft Deine Anfrage, dieser Organisation beizutreten. Nach der Freigabe erhältst Du Zugriff."
     }
   },
   "volunteerRegistration": {
@@ -2735,7 +4369,11 @@
     "checkEmail": {
       "title": "Prüfen Sie Ihre E-Mail",
       "description": "Wir haben einen Bestätigungslink an Ihre E-Mail-Adresse gesendet. Klicken Sie darauf, um die Einrichtung Ihres Kontos fortzusetzen."
-    }
+    },
+    "ngoLinkNotice": "Sie registrieren sich über den Link einer NGO: Ihr neues Konto gehört dann zu dieser NGO.",
+    "ngoLinkExpired": "Dieser Registrierungslink ist nicht mehr gültig. Bitte fragen Sie die NGO nach einem neuen Link.",
+    "ngoLinkSignedIn": "Sie sind bereits angemeldet. Registrierungslinks von NGOs gelten nur für neue Konten.",
+    "toDashboard": "Zum Dashboard"
   },
   "formInput": {
     "showPassword": "Passwort anzeigen",
@@ -2803,34 +4441,39 @@
     "header": "Angebote werden aktualisiert...",
     "para": "Wir aktualisieren gerade die Engagementangebote. Dies kann einige Zeit dauern. Wir empfehlen, die Seite später am Tag erneut zu aktualisieren. Wenn Du Fragen hast, wende Dich bitte an volunteer@need4deed.org"
   },
-  "forOrganisationsPage": {
+  "forOrganizationsPage": {
     "heading": "Für Organisationen",
-    "intro": "Für Einrichtungen und Projekte, die Geflüchtete in Berlin unterstützen: So arbeiten wir mit Dir zusammen, von der ersten Anfrage bis zur freiwilligen Person vor Ort.",
-    "stepsHeading": "So vermitteln wir Freiwillige",
+    "intro": "Für Einrichtungen, die Geflüchtete in Berlin unterstützen: Finde Ehrenamtliche für Deine Einrichtung und verwalte Deine eigenen, an einem Ort und kostenlos.",
+    "stepsHeading": "Teil 1: Vermittlung",
+    "stepsIntro": "Finde Ehrenamtliche, selbst oder mit unserer Hilfe.",
     "steps": {
       "request": {
-        "title": "Du sendest eine Anfrage",
-        "body": "Registriere Deine Organisation und erstelle im Dashboard eine Anfrage: regelmäßiges Engagement, eine Begleitung zu einem Termin oder ein Event. Sag uns, was gebraucht wird, wann, wo und in welchen Sprachen. Begleitungen müssen mindestens 7 Werktage vor dem Termin angefragt werden."
+        "title": "Einsatz erstellen",
+        "body": "Registriere Deine Organisation und veröffentliche ein regelmäßiges Engagement, eine Begleitung oder ein Event. Begleitungen fragst Du bitte mindestens 7 Werktage vor dem Termin an."
+      },
+      "search": {
+        "title": "Selbst suchen",
+        "body": "Filtere die Ehrenamtlichen nach Sprache, Bezirk oder Fähigkeiten und klick bei passenden Personen auf „Vorschlag anfragen“."
       },
       "prepare": {
-        "title": "Wir bereiten die Freiwilligen vor",
-        "body": "Mit allen neuen Freiwilligen telefonieren wir nach der Registrierung, um ihre Sprachen, Erfahrungen und Wünsche kennenzulernen. Freiwillige für Begleitungen nehmen zusätzlich an einer Online-Einführung teil. Wir helfen beim Beantragen des erweiterten Führungszeugnisses (EFZ) und prüfen, wo nötig, den Nachweis der Masernimpfung."
+        "title": "Wir bereiten vor",
+        "body": "Wir lernen alle neuen Ehrenamtlichen persönlich kennen und helfen beim erweiterten Führungszeugnis (EFZ)."
       },
       "match": {
         "title": "Wir vermitteln",
-        "body": "Unsere Koordinator*innen suchen die passende Person nach Sprache und Dialekt, Bezirk, Verfügbarkeit und Tätigkeit, aus unserem Pool und aus Deinen eigenen Freiwilligen auf der Plattform."
+        "body": "Wir suchen die passende Person nach Sprache, Bezirk, Verfügbarkeit und Tätigkeit."
       },
       "introduction": {
-        "title": "Du bekommst einen Vorschlag und dann die Vorstellung",
-        "body": "Passt eine freiwillige Person, schicken wir Dir und ihr eine Vorstellungs-E-Mail mit allen Kontaktdaten. Bitte lade die Person innerhalb von 5 bis 7 Werktagen zu einem ersten Treffen ein und setze uns in CC. Passt es nicht, sag uns Bescheid, dann suchen wir weiter."
+        "title": "Ihr lernt Euch kennen",
+        "body": "Wir stellen Euch per E-Mail einander vor. Lade die Person bitte innerhalb von 5 bis 7 Werktagen zu einem ersten Treffen ein."
       },
       "noMatch": {
-        "title": "Wenn wir niemanden finden",
-        "body": "Bei Begleitungen geben wir Dir spätestens 4 Werktage vor dem Termin Bescheid, damit Du planen kannst."
+        "title": "Wenn niemand passt",
+        "body": "Bei Begleitungen sagen wir Dir spätestens 4 Werktage vor dem Termin Bescheid."
       },
       "afterMatch": {
-        "title": "Die freiwillige Person startet, und wir bleiben in Kontakt",
-        "body": "Etwa einmal im Monat fragen wir nach, ob Deine Angebote noch aktuell sind und wie es mit den Freiwilligen läuft. Hört jemand auf, suchen wir eine neue Vermittlung."
+        "title": "Wir bleiben in Kontakt",
+        "body": "Etwa einmal im Monat fragen wir nach, wie es läuft. Hört jemand auf, suchen wir neu."
       }
     },
     "goodToKnow": {
@@ -2843,26 +4486,221 @@
       "contact": "Fragen? Schreib uns an"
     },
     "dashboard": {
-      "heading": "Das Need4Deed-Dashboard",
-      "intro": "Über die Vermittlung hinaus ist das Dashboard ein Werkzeug für den Alltag Deines Teams, auch mit Freiwilligen, die Ihr selbst gefunden habt.",
+      "heading": "Teil 2: Verwaltung",
+      "intro": "Betreue alle Deine Ehrenamtlichen an einem Ort, vermittelte und eigene.",
       "features": {
-        "volunteers": {
-          "title": "Deine Freiwilligen an einem Ort",
-          "body": "Verwalte Deine eigenen Freiwilligen und Anfragen und sieh Freiwillige aus unserem Pool. Wenn Du möchtest, teile Deine Freiwilligen mit anderen Organisationen, Kontakt für Kontakt und nur mit Einverständnis der Freiwilligen."
+        "matched": {
+          "title": "Vermittelte Ehrenamtliche",
+          "body": "Von uns vermittelte Ehrenamtliche siehst Du direkt im Dashboard, mit allen Informationen."
+        },
+        "import": {
+          "title": "Eigene Ehrenamtliche importieren",
+          "body": "Lade Deine Tabelle hoch oder schick sie uns. Die Profile sieht nur Deine Einrichtung. Bitte informiere Deine Ehrenamtlichen vorher."
+        },
+        "link": {
+          "title": "Mit Einsätzen verknüpfen",
+          "body": "Verknüpfe Ehrenamtliche mit Deinen Einsätzen und behalte im Blick, wer wo aktiv ist."
         },
         "hours": {
-          "title": "Stunden und Anerkennung",
-          "body": "Trage für jede Vermittlung die Stunden ein, die eine freiwillige Person geleistet hat, und behalte Anerkennungen wie Zertifikate im Blick."
+          "title": "Einsatzzeiten erfassen",
+          "body": "Trag Datum und Stunden ein, praktisch für Nachweise, Berichte und Förderanträge."
         },
-        "posts": {
-          "title": "Posts und Markierungen",
-          "body": "Stelle allgemeine Fragen oder Gesuche in die Posts, antwortet Euch gegenseitig und markiert Euch. Wer markiert wird, bekommt eine E-Mail."
+        "appreciation": {
+          "title": "Anerkennung nachhalten",
+          "body": "Halte fest, wie Du Deinen Ehrenamtlichen dankst, zum Beispiel mit Zertifikaten."
+        },
+        "feedback": {
+          "title": "Feedback",
+          "body": "Lies, was Ehrenamtliche über Deine Einsätze schreiben."
+        },
+        "export": {
+          "title": "CSV-Export",
+          "body": "Lade Deine Ehrenamtlichen und Einsätze jederzeit als CSV-Datei herunter."
+        },
+        "traeger": {
+          "title": "Für Träger",
+          "body": "Verwalte mehrere Einrichtungen unter einem Konto. Melde Dich bei uns, wir richten es ein."
+        },
+        "efz": {
+          "title": "Erweitertes Führungszeugnis",
+          "body": "Wir unterstützen Dich bei der Anfrage. Melde Dich einfach bei uns."
+        },
+        "discussions": {
+          "title": "Diskussionen und Markierungen",
+          "body": "Stelle allgemeine Fragen oder Gesuche in die Diskussionen, antwortet Euch gegenseitig und markiert Euch. Wer markiert wird, bekommt eine E-Mail."
         },
         "openSource": {
-          "title": "Open Source, gehostet in der Schweiz",
-          "body": "Das Dashboard ist Open Source, läuft zu 100 % in Europa, gehostet in der Schweiz, und ist DSGVO-konform."
+          "title": "Open Source",
+          "body": "Läuft zu 100 % in Europa, gehostet in der Schweiz und DSGVO-konform."
         }
       }
     }
+  },
+  "datePicker": {
+    "openCalendar": "Kalender öffnen",
+    "invalidDate": "Bitte ein gültiges Datum eingeben (TT.MM.JJJJ).",
+    "beforeMinYear": "Daten vor {{year}} werden nicht unterstützt.",
+    "futureDate": "Das Datum darf nicht in der Zukunft liegen."
+  },
+  "eventRegistration": {
+    "thanks": "Danke! Du bist angemeldet, bis bald.",
+    "submit": "Anmelden",
+    "yes": "Ja",
+    "no": "Nein",
+    "fields": {
+      "fullName": "Name",
+      "email": "E-Mail",
+      "numberOfPeople": "Anzahl Personen",
+      "message": "Nachricht",
+      "isVolunteer": "Ich engagiere mich ehrenamtlich mit Geflüchteten",
+      "volunteerTypes": "In welcher Form?"
+    },
+    "volunteerTypes": {
+      "events": "Veranstaltungen",
+      "regular": "Regelmäßig",
+      "accompanying": "Begleitung"
+    },
+    "errors": {
+      "required": "Pflichtfeld",
+      "email": "Bitte eine gültige E-Mail eingeben",
+      "people": "Bitte eine Zahl von 1 bis 1000 eingeben",
+      "message": "Höchstens 500 Zeichen"
+    },
+    "title": "Anmeldung"
+  },
+  "homepage": {
+    "footer": {
+      "about": "ÜBER",
+      "contact": "Kontakt",
+      "faq": "FAQ",
+      "openSource": "OPEN SOURCE",
+      "forOrganisations": "FÜR ORGANISATIONEN",
+      "legalNotice": "Rechtlicher Hinweis",
+      "privacy": "Datenschutz",
+      "vpa": "Ehrenamtliche Vereinbarung",
+      "appreciation": "WERTSCHÄTZUNG",
+      "donate": "SPENDEN"
+    },
+    "heroSection": {
+      "menuItems": {
+        "about": "ÜBER UNS",
+        "events": "VERANSTALTUNGEN",
+        "openMenu": "Menü öffnen",
+        "volunteeringOpportunities": "Ehrenamtsbedarfe"
+      }
+    }
+  },
+  "openSource": {
+    "heading": "Open-Source-Dashboard für die Unterstützung von Geflüchteten",
+    "tagline": "Wir verbinden Freiwillige, NGOs und echte Bedarfe von Geflüchteten durch Open-Source-Zusammenarbeit.",
+    "why": {
+      "title": "Warum?",
+      "body": "Freiwillige mit der Unterstützung von Geflüchteten zu verbinden und ihr Engagement zu organisieren, bringt ganz eigene Herausforderungen und Bedarfe mit sich, für NGOs, die Geflüchtete unterstützen, und für Freiwillige."
+    },
+    "what": {
+      "title": "Was?",
+      "body": "Die Need4Deed-Community entwickelt ein kostenloses Dashboard, das Freiwillige, NGOs und die Bedarfe von Geflüchteten besser zusammenbringt."
+    },
+    "who": {
+      "title": "Wer?",
+      "body": "Wir alle. Das N4D-Team und die Open-Source-Community helfen mit UX- und UI-Design, Frontend- und Backend-Entwicklung! Wir arbeiten von Deutschland, Großbritannien und vielen anderen Teilen der Welt aus.",
+      "contributors": "Danke an alle Freiwilligen, die auf GitHub beigetragen haben:",
+      "roles": {
+        "devLead": "(Dev Lead)",
+        "coordinator": "(Koordination)"
+      }
+    },
+    "how": {
+      "title": "Wie?",
+      "body": "Wir arbeiten mit GitHub-Repositories, tauschen uns regelmäßig auf Slack aus und haben ein wöchentliches Stand-up.",
+      "repos": "Unsere Repositories",
+      "steps": "So kommt eine Änderung rein"
+    },
+    "repos": {
+      "fe": "Die Website und das Dashboard",
+      "be": "Die API und die Datenbank",
+      "sdk": "Der gemeinsame Vertrag zwischen beiden"
+    },
+    "steps": {
+      "issue": {
+        "title": "Jede Änderung beginnt als Issue",
+        "body": "Bugs und Features werden zuerst als GitHub-Issue beschrieben, damit alle sehen, was geplant ist und warum."
+      },
+      "helpOut": {
+        "title": "„Help out“-Issues sind für Dich offen",
+        "body": "Issues mit dem Label Help out sind bereit für Freiwillige. Such Dir eins aus, trag Dich ein und sag Hallo in den Kommentaren."
+      },
+      "contract": {
+        "title": "Vertrag zuerst",
+        "body": "Änderungen an der API werden zuerst im SDK festgelegt und veröffentlicht, dann folgen Backend und Frontend."
+      },
+      "pullRequest": {
+        "title": "Pull Request und Review",
+        "body": "Du erstellst einen Branch von develop und öffnest einen Pull Request. Jemand aus dem Team prüft ihn, und wenn er freigegeben ist, wird er gemergt."
+      },
+      "release": {
+        "title": "Release",
+        "body": "Das Team bringt gemergte Arbeit auf die Live-Plattform."
+      }
+    },
+    "join": "Wenn Du Lust hast, bei dieser großartigen Gruppe mitzumachen, schreib uns an <mail>{{email}}</mail> oder such Dir ein Help-out-Issue auf GitHub aus."
+  },
+  "appreciation": {
+    "heading": "Wertschätzung",
+    "tagline": "Denn jede Minute, die Du schenkst, zählt.",
+    "intro": "Bei Need4Deed steht die Unterstützung von Geflüchteten und Migrant*innen im Mittelpunkt. Gleichzeitig glauben wir als Teil der Ehrenamts-Community, dass Verbindung und Wertschätzung kontinuierlich, sichtbar und bedeutungsvoll sein sollten. So setzen wir das um:",
+    "sectionStart": "Von Anfang an",
+    "sectionLater": "Nach ca. 3 Monaten Engagement oder 3 Begleitungen (1:1)",
+    "laterNote": "Deine Stunden werden in unserem Stunden-Tracker erfasst. Darüber sehen wir, ab wann Du die folgenden Angebote bekommst. Bei Fragen zu Deinen Stunden melde Dich gerne bei uns.",
+    "items": {
+      "start": {
+        "title": "Du beginnst mit dem Ehrenamt",
+        "body": "Ob Du regelmäßig oder bei Begleitungen aktiv bist: schon bald bekommst Du ein kleines Dankeschön als Zeichen unserer Wertschätzung!"
+      },
+      "events": {
+        "title": "Nimm an unseren Veranstaltungen teil",
+        "body": "Fast jeden Monat organisieren wir etwas, entweder ein gemütliches VolunTea oder ein größeres Treffen. Dabei gibt es Getränke, Snacks und die Möglichkeit, Dich mit anderen Ehrenamtlichen und dem Team zu vernetzen."
+      },
+      "workshops": {
+        "title": "Besuche unsere Workshops",
+        "body": "Mehrmals im Jahr, oft zusammen mit den VolunTeas, bieten wir Workshops an. Sie stärken Deine Fähigkeiten, Dein Selbstvertrauen und Deine Werkzeuge, um andere (und Dich selbst) noch besser zu unterstützen."
+      },
+      "certificate": {
+        "title": "Möchtest Du eine Bescheinigung?",
+        "body": "Wenn Du seit ca. 3 Monaten aktiv bist oder 3 Begleitungen (1:1) gemacht hast und eine Ehrenamtsbescheinigung brauchst, schreib uns einfach!"
+      },
+      "fashion": {
+        "title": "Need4Deed-Mode",
+        "body": "Nach ca. 3 Monaten Ehrenamt oder 3 Begleitungen (1:1) kannst Du Dir unser jährlich wechselndes Need4Deed-Design zum Tragen sichern."
+      },
+      "checkIn": {
+        "title": "Check-in",
+        "body": "Wenn wir Dich eine Zeit lang nicht bei unseren Veranstaltungen sehen, rufen wir Dich an und fragen, ob Du Unterstützung brauchst, um weiter aktiv zu bleiben."
+      },
+      "support": {
+        "title": "Unterstützung",
+        "body": "Je nach Projekt und Deinen Bedürfnissen kann das organisatorisch sein (z. B. anderer Ort, andere Aktivität) oder finanziell (z. B. Materialkosten, Fahrtkosten)."
+      },
+      "freiwilligenpass": {
+        "title": "Freiwilligenpass (Berliner Ehrenamtsnachweis)",
+        "body": "Vielleicht hast Du Anspruch auf den offiziellen Berliner Freiwilligenpass. Wir prüfen das mit Dir und übernehmen die Beantragung."
+      },
+      "ehrenamtskarte": {
+        "title": "Ehrenamtskarte (jährliche Vergünstigungskarte)",
+        "body": "Mit dieser Karte bekommst Du Rabatte in vielen Kultur- und Freizeitbereichen. Wir prüfen, ob Du sie bekommen kannst, und beantragen sie für Dich!"
+      }
+    }
+  },
+  "donate": {
+    "heading": "Spenden",
+    "tagline": "Halte need4deed am Laufen.",
+    "intro": "Deine Spende hält need4deed am Laufen. Damit unterstützen wir unsere Freiwilligen mit Merch, Anträgen für Zertifikate und dem ganzen Papierkram, damit sie sich weiter ohne Aufwand engagieren können.",
+    "holder": "Kontoinhaber",
+    "bank": "Bank",
+    "reference": "Verwendungszweck",
+    "referenceNote": "Bitte gib „need4deed“ als Verwendungszweck an, damit Deine Spende bei uns ankommt.",
+    "copyIban": "IBAN kopieren",
+    "copied": "IBAN kopiert",
+    "copyFailed": "IBAN konnte nicht kopiert werden"
   }
 }

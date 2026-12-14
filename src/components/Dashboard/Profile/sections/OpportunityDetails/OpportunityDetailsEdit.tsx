@@ -1,3 +1,4 @@
+import { opportunityFieldStackingThreshold } from "@/config/constants";
 import Button from "@/components/core/button/Button/Button";
 import { ErrorMessage } from "@/components/core/common";
 import { EditableField } from "@/components/EditableField/EditableField";
@@ -8,7 +9,6 @@ import {
   formToApiAvailability,
 } from "@/components/Dashboard/Profile/sections/VolunteerProfile/availabilityUtils";
 import {
-  ApiLanguageOption,
   useApiActivities,
   useApiLanguages,
   useApiSkills,
@@ -16,14 +16,14 @@ import {
 import { createMapping } from "@/components/Dashboard/Profile/sections/VolunteerProfile/mappingUtils";
 import { useUpdateOpportunityDetails } from "@/hooks/useUpdateOpportunityDetails";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { MAX_DESCRIPTION_LENGTH } from "@/config/constants";
+import { useRouteLang } from "@/hooks/use-route-lang";
+import { getOpportunityTextLimits } from "@/utils/opportunity-text-limits";
 import { de, enUS } from "date-fns/locale";
-import { TFunction } from "i18next";
-import { ApiOpportunityGet, Lang, LangPurpose, OptionItem, VolunteerStateTypeType } from "need4deed-sdk";
+import { ApiOpportunityGet, Lang, LangPurpose, VolunteerStateTypeType } from "need4deed-sdk";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormButtonRow, FormDetails } from "../shared/styles";
-import { languagesToFormValues, resolveFormLanguageToOption } from "./formatters";
+import { languagesToFormValues } from "./formatters";
 import {
   createOpportunityDetailsSchema,
   getMainCommunicationLanguageOptions,
@@ -32,32 +32,13 @@ import {
 import { FieldGroup } from "./styles";
 import { OpportunityEventDateTimeEdit } from "./OpportunityEventDateTimeEdit";
 import { OpportunityWithDetails } from "./types";
+import { toLangOptionItems, toOptionItems } from "@/components/Dashboard/NewOpportunity/helper";
 import {
   dateFromDateTimeUTCStrings,
   dateFromLocalDateAndTimeString,
   formatToLocalTime,
   formatToUtcTime,
 } from "@/utils";
-
-function toLangOptionItems(
-  formLangs: { language: string }[],
-  apiLanguages: ApiLanguageOption[],
-  t: TFunction,
-): OptionItem[] {
-  return formLangs.flatMap(({ language }) => {
-    const found = resolveFormLanguageToOption(language, apiLanguages, t);
-    return found ? [{ id: found.id, title: found.title }] : [];
-  });
-}
-
-function toOptionItems(ids: string[], apiItems: ApiLanguageOption[]): OptionItem[] {
-  const map = new Map(apiItems.map((i) => [i.id, i.title]));
-  return ids.flatMap((id) => {
-    const numId = Number(id);
-    const title = map.get(numId);
-    return title ? [{ id: numId, title }] : [];
-  });
-}
 
 type Props = {
   opportunity: ApiOpportunityGet;
@@ -67,6 +48,7 @@ type Props = {
 export function OpportunityDetailsEdit({ opportunity, onCancel }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
+  const routeLang = useRouteLang();
   const locale = lang === "de" ? de : enUS;
   const opp = opportunity as OpportunityWithDetails;
   const prefix = "dashboard.opportunityProfile.opportunityDetails";
@@ -103,7 +85,8 @@ export function OpportunityDetailsEdit({ opportunity, onCancel }: Props) {
     currentEventDateTime = dateFromDateTimeUTCStrings(opp.event.date, opp.event.time);
   }
 
-  const schema = createOpportunityDetailsSchema(t, getMainCommunicationLanguageOptions(apiLanguages));
+  const textLimits = getOpportunityTextLimits(opp, routeLang);
+  const schema = createOpportunityDetailsSchema(t, getMainCommunicationLanguageOptions(apiLanguages), textLimits);
   const methods = useForm<OpportunityDetailsFormData>({
     resolver: zodResolver(schema),
     mode: "onChange",
@@ -141,8 +124,8 @@ export function OpportunityDetailsEdit({ opportunity, onCancel }: Props) {
 
     updateOpportunityDetails(
       {
-        ...(dirtyFields.title ? { title: values.title } : {}),
-        ...(dirtyFields.description ? { description: values.description } : {}),
+        ...(dirtyFields.title ? { title: values.title.trim() } : {}),
+        ...(dirtyFields.description ? { description: values.description.trim() } : {}),
         numberVolunteers: Number(values.numberOfVolunteers),
         languagesMain: toLangOptionItems(values.mainCommunication, apiLanguages, t),
         languagesResidents: toLangOptionItems(values.residentsSpeak, apiLanguages, t),
@@ -170,11 +153,13 @@ export function OpportunityDetailsEdit({ opportunity, onCancel }: Props) {
             control={control}
             render={({ field }) => (
               <EditableField
+                stackAt={opportunityFieldStackingThreshold}
                 mode="edit"
                 type="text"
                 label={t(`${prefix}.opportunityName`)}
                 value={field.value}
                 setValue={field.onChange}
+                hint={t(`${prefix}.maxCharsHint`, { max: textLimits.title.max })}
                 errorMessage={errors.title?.message}
               />
             )}
@@ -185,13 +170,13 @@ export function OpportunityDetailsEdit({ opportunity, onCancel }: Props) {
             control={control}
             render={({ field }) => (
               <EditableField
+                stackAt={opportunityFieldStackingThreshold}
                 mode="edit"
                 type="textarea"
                 label={t(`${prefix}.description`)}
                 value={field.value}
                 setValue={field.onChange}
-                maxLength={MAX_DESCRIPTION_LENGTH}
-                hint={t(`${prefix}.descriptionHint`, { max: MAX_DESCRIPTION_LENGTH })}
+                hint={t(`${prefix}.maxCharsHint`, { max: textLimits.description.max })}
                 errorMessage={errors.description?.message}
               />
             )}
@@ -264,6 +249,7 @@ export function OpportunityDetailsEdit({ opportunity, onCancel }: Props) {
             control={control}
             render={({ field }) => (
               <EditableField
+                stackAt={opportunityFieldStackingThreshold}
                 mode="edit"
                 type="stepper"
                 label={t(`${prefix}.numberOfVolunteers`)}
@@ -279,6 +265,7 @@ export function OpportunityDetailsEdit({ opportunity, onCancel }: Props) {
             control={control}
             render={({ field }) => (
               <EditableField
+                stackAt={opportunityFieldStackingThreshold}
                 mode="edit"
                 type="checkbox-list"
                 label={t(`${prefix}.activities`)}
@@ -298,6 +285,7 @@ export function OpportunityDetailsEdit({ opportunity, onCancel }: Props) {
             control={control}
             render={({ field }) => (
               <EditableField
+                stackAt={opportunityFieldStackingThreshold}
                 mode="edit"
                 type="checkbox-list"
                 label={t(`${prefix}.skills`)}

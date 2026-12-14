@@ -1,23 +1,54 @@
 "use client";
+import { DashboardLayout } from "@/components/Layout";
+import { ROUTES } from "@/constants/routes";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { DashboardLayout } from "@/components/Layout";
-import { apiPathOption, questionMark, ScreenTypes } from "@/config/constants";
-import { useGetVolunteer, useGetQuery } from "@/hooks";
-import { ApiOptionLists, LangProficiency, UserRole } from "need4deed-sdk";
+import {
+  apiPathAgent,
+  apiPathOption,
+  DEFAULT_MAX_COMMUTE_MINUTES,
+  questionMark,
+  ScreenTypes,
+} from "@/config/constants";
+import { PlusIcon } from "@phosphor-icons/react";
+import { getReducedFilter, useGetVolunteer, useGetQuery } from "@/hooks";
+import { useCsvExport } from "@/hooks/useCsvExport";
+import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
+import { exportAgentIds } from "@/utils/agent-options";
+import {
+  ApiAgentOpportunityExportQuery,
+  ApiOpportunityListFilter,
+  ApiOptionLists,
+  Lang,
+  LangProficiency,
+  QueryParamsKeys,
+  UserRole,
+} from "need4deed-sdk";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import Filters from "../common/CardsFilter/Filters";
 import CardsHeader from "../common/CardsHeader/CardsHeader";
-import { getClearFilter, getClearSingleFilter } from "../common/CardsFilter/helpers";
+import {
+  createViewFilterParams,
+  EMPTY_LIST,
+  getClearFilter,
+  getClearSingleFilter,
+} from "../common/CardsFilter/helpers";
 import {
   applyMatchingPrefill,
+  clearCommutePrefill,
   hasFilterParams,
   PREFILLED_PARAM,
   withPrefilledMarker,
 } from "../common/CardsFilter/matchingPrefill";
 import { withOptionFilters } from "../common/CardsFilter/selectionFilters";
 import { opportunityFilterConfigs } from "./Filters/config";
-import { defaultOpportunityCardsFilter, STATUS_PARAM } from "./Filters/constants";
+import {
+  DEFAULT_NGO_OPPORTUNITY_STATUSES,
+  DEFAULT_OPPORTUNITY_STATUSES,
+  DEFAULT_STAFF_OPPORTUNITY_STATUSES,
+  defaultOpportunityCardsFilter,
+  MATCHING_OPPORTUNITY_STATUSES,
+  STATUS_PARAM,
+} from "./Filters/constants";
 import FiltersContent from "./Filters/FiltersContent";
 import { OpportunityCardsFilter } from "./Filters/types";
 import { createSelectedOpportunityFiltersAsFlatArray } from "./Filters/helpers";
@@ -30,24 +61,38 @@ import {
 } from "./helpers";
 import { OpportunityListController } from "./OpportunityListController";
 import { OtherOpportunities } from "./OtherOpportunities";
+import { CircleIconLink } from "@/components/styled/circle-icon-button";
 import { ContentRow, OpportunitiesContainer } from "./styles";
+import { ExportSlot, ToolbarRow } from "../common/styles";
 import { ViewMode } from "../common/types";
+import { useAuth } from "@/hooks/useAuth";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useScreenType } from "@/context/DeviceContext";
+import { usePrefillFilters } from "../common/CardsFilter/usePrefillFilters";
+import { ProjectPicker, useProjectParam } from "../common/ProjectPicker/ProjectPicker";
+import { CsvExportButton } from "../common/CsvExportButton";
+import { buildOpportunityListFilter, opportunityExportSort } from "./buildOpportunityListFilter";
 
 export function Opportunities() {
   const user = useCurrentUser(true);
   const screenType = useScreenType();
-  const { t } = useTranslation();
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const { t, i18n } = useTranslation();
+  const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentOpportunityExportQuery>();
+  const { traegerId } = useGetCurrentAgent();
   const [numOfOpps, setNumOfOpps] = useState(0);
-  const [cardsFilter, setCardsFilter] = useState(defaultOpportunityCardsFilter);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
+  const { isAuthorized: isStaff } = useAuth();
   const sortOrder = parseSortParam(searchParams.get(SORT_PARAM));
+  const volunteerId = searchParams.get("volunteer") ?? undefined;
+  const volunteerFilter = useGetVolunteer(volunteerId);
+  const prefilledForRef = useRef<string | null>(null);
+
+  const OTHER_OPPORTUNITIES_VIEW = "other";
   const isAgent = user?.role === UserRole.AGENT;
+  const isVolunteer = user?.role === UserRole.VOLUNTEER;
   const tabs = !user
     ? []
     : [
@@ -64,10 +109,55 @@ export function Opportunities() {
   const defaultTabIndex = screenType === ScreenTypes.MOBILE ? 1 : 0;
   const selectedTabIndex = isOtherTab ? VIEW_MODE_BY_TAB.length : foundIndex === -1 ? defaultTabIndex : foundIndex;
   const viewMode = VIEW_MODE_BY_TAB[isOtherTab ? defaultTabIndex : selectedTabIndex];
+  const isMapView = viewMode === ViewMode.MAP;
+  const { projectId: pickedProjectId } = useProjectParam();
+  const projectId = isMapView ? undefined : pickedProjectId;
 
-  const volunteerId = searchParams.get("volunteer") ?? undefined;
-  const volunteerFilter = useGetVolunteer(volunteerId);
-  const prefilledForRef = useRef<string | null>(null);
+  const roleDefaultStatuses = isAgent
+    ? DEFAULT_NGO_OPPORTUNITY_STATUSES
+    : isStaff
+      ? DEFAULT_STAFF_OPPORTUNITY_STATUSES
+      : EMPTY_LIST;
+
+  const { cardsFilter, defaultStatuses, defaultAppliedRef, serializeWithDefaultMarker } = usePrefillFilters({
+    searchParams,
+    apiFilterOptions,
+    defaultCardsFilter: defaultOpportunityCardsFilter,
+    filterConfigs: opportunityFilterConfigs,
+    deserializeFilters: deserializeOpportunityFilters,
+    serializeFilters: serializeOpportunityFilters,
+    defaultStatuses: DEFAULT_OPPORTUNITY_STATUSES,
+    roleDefaultStatuses,
+    skipDefaults: Boolean(volunteerId || isOtherTab),
+    isReady: Boolean(user),
+  });
+
+  const exportAgents = exportAgentIds(
+    projectId,
+    (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
+    traegerId,
+  );
+  const handleExport = () => {
+    const listFilter = buildOpportunityListFilter({
+      filter: cardsFilter,
+      apiFilterOptions,
+      volunteerId,
+      agentId: projectId,
+      isVolunteer,
+      defaultStatuses,
+    });
+    exportAgents.forEach((agentId) =>
+      exportCsv({
+        apiPath: `${apiPathAgent}/${agentId}/opportunity/export`,
+        filename: `opportunities-agent-${agentId}.csv`,
+        params: {
+          ...opportunityExportSort(sortOrder),
+          language: i18n.language as Lang,
+          filter: getReducedFilter(listFilter) as ApiOpportunityListFilter,
+        },
+      }),
+    );
+  };
 
   useEffect(() => {
     if (!volunteerId || !volunteerFilter || !apiFilterOptions) return;
@@ -81,11 +171,21 @@ export function Opportunities() {
         districtIds: volunteerFilter.districtIds,
         languages: volunteerFilter.languages.filter(({ proficiency }) => proficiency !== LangProficiency.BEGINNER),
         availability: volunteerFilter.availability,
+        hasCommuteSource: true,
+        maxCommuteMinutes: DEFAULT_MAX_COMMUTE_MINUTES,
       },
       { district: apiFilterOptions.district, language: apiFilterOptions.language },
     );
+    MATCHING_OPPORTUNITY_STATUSES.forEach((status) => {
+      prefilled.status[status] = true;
+    });
     router.replace(pathname + questionMark + withPrefilledMarker(serializeOpportunityFilters(prefilled, searchParams)));
   }, [apiFilterOptions, volunteerFilter, volunteerId, pathname, router, searchParams]);
+
+  const pushFilterUrl = (params: URLSearchParams | string) => {
+    const query = params.toString();
+    router.push(query ? pathname + questionMark + query : pathname, { scroll: false });
+  };
 
   const handleSearchInputChange = (searchInput: string) => {
     handleFilterUpdate((prev) => ({ ...prev, search: searchInput }));
@@ -100,13 +200,11 @@ export function Opportunities() {
     router.push(pathname + questionMark + params.toString());
   };
 
-  const handleTabChange = (index: number) => {
+  const handleTabChange = (index: number, searchInput?: string) => {
     const targetViewMode =
       index === VIEW_MODE_BY_TAB.length ? OTHER_OPPORTUNITIES_VIEW : (VIEW_MODE_BY_TAB[index] ?? ViewMode.LIST);
 
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("page");
-    params.set("view", targetViewMode);
+    const params = createViewFilterParams(searchParams, targetViewMode, searchInput);
 
     router.push(pathname + questionMark + params.toString());
   };
@@ -119,47 +217,45 @@ export function Opportunities() {
   const handleFilterUpdate = (
     newFilter: OpportunityCardsFilter | ((prev: OpportunityCardsFilter) => OpportunityCardsFilter),
   ) => {
+    defaultAppliedRef.current = true;
     const updatedFilter = typeof newFilter === "function" ? newFilter(cardsFilter) : newFilter;
-    setCardsFilter(updatedFilter);
-    router.push(pathname + questionMark + serializeOpportunityFilters(updatedFilter, searchParams));
+    pushFilterUrl(serializeWithDefaultMarker(updatedFilter));
   };
 
   const handleRemoveVolunteerFilter = () => {
     const wasPrefilled = searchParams.has(PREFILLED_PARAM);
-    const cleared = wasPrefilled ? getClearFilter(cardsFilter) : cardsFilter;
-    if (wasPrefilled) setCardsFilter(cleared);
+    const cleared = wasPrefilled ? getClearFilter(cardsFilter) : clearCommutePrefill(cardsFilter);
+    if (wasPrefilled) {
+      roleDefaultStatuses.forEach((status) => {
+        cleared.status[status] = true;
+      });
+    }
     const params = new URLSearchParams(serializeOpportunityFilters(cleared, searchParams));
     params.delete("volunteer");
     params.delete(PREFILLED_PARAM);
-    router.push(pathname + questionMark + params.toString());
+    pushFilterUrl(params);
   };
 
   const handleClearFilter = (filterKey: string, parentKey?: string) => {
-    const cleared = getClearSingleFilter(cardsFilter, filterKey, parentKey);
-    setCardsFilter(cleared);
-    router.push(pathname + questionMark + serializeOpportunityFilters(cleared, searchParams));
+    defaultAppliedRef.current = true;
+    const cleared =
+      filterKey === QueryParamsKeys.COMMUTE_VOLUNTEER_ID
+        ? clearCommutePrefill(cardsFilter)
+        : getClearSingleFilter(cardsFilter, filterKey, parentKey);
+    pushFilterUrl(serializeWithDefaultMarker(cleared));
   };
 
   const handleClearAllFilters = () => {
-    const cleared = getClearFilter(cardsFilter);
-    setCardsFilter(cleared);
-    const params = serializeOpportunityFilters(cleared, searchParams, false);
-    params.delete(SORT_PARAM);
-    router.push(pathname + questionMark + params.toString());
+    defaultAppliedRef.current = true;
+    const cleared = {
+      ...getClearFilter(cardsFilter),
+      search: cardsFilter.search,
+      hasCommuteSource: cardsFilter.hasCommuteSource,
+    };
+    pushFilterUrl(serializeWithDefaultMarker(cleared));
   };
 
-  useEffect(() => {
-    if (!apiFilterOptions) return;
-
-    setCardsFilter((prev) => {
-      const baseFilters = withOptionFilters(opportunityFilterConfigs, prev, apiFilterOptions);
-
-      return deserializeOpportunityFilters(baseFilters, searchParams);
-    });
-  }, [apiFilterOptions, searchParams]);
-
-  const isVolunteer = user?.role === UserRole.VOLUNTEER;
-  const activeFilters = createSelectedOpportunityFiltersAsFlatArray(cardsFilter, setCardsFilter, t).filter(
+  const activeFilters = createSelectedOpportunityFiltersAsFlatArray(cardsFilter, handleFilterUpdate, t).filter(
     ({ parentKey }) => !isVolunteer || parentKey !== STATUS_PARAM,
   );
 
@@ -173,7 +269,15 @@ export function Opportunities() {
           tabs={tabs}
           selectedTabIndex={selectedTabIndex}
           setSelectedTabIndex={handleTabChange}
-          setIsFiltersOpen={setIsFiltersOpen}
+          showSort={viewMode !== ViewMode.MAP}
+          filtersContent={
+            <FiltersContent
+              setFilter={handleFilterUpdate}
+              filter={cardsFilter}
+              viewMode={viewMode}
+              isMatchMode={!!volunteerId}
+            />
+          }
           onSearchInputChange={handleSearchInputChange}
           searchValue={cardsFilter.search}
           searchPlaceholder={t("dashboard.opportunities.card.search")}
@@ -187,8 +291,25 @@ export function Opportunities() {
             volunteerFilter && !isOtherTab ? { ...volunteerFilter, onRemove: handleRemoveVolunteerFilter } : undefined
           }
           showListControls={!isOtherTab}
+          headerAction={
+            isStaff && (
+              <CircleIconLink
+                href={ROUTES.newOpportunity(i18n.language)}
+                aria-label={t("dashboard.home.createOpportunity")}
+              >
+                <PlusIcon size={16} weight="bold" />
+              </CircleIconLink>
+            )
+          }
         />
-
+        {!isOtherTab && isAgent && (
+          <ToolbarRow>
+            {!isMapView && <ProjectPicker />}
+            <ExportSlot>
+              <CsvExportButton onClick={handleExport} disabled={isExporting || exportAgents.length === 0} />
+            </ExportSlot>
+          </ToolbarRow>
+        )}
         {isOtherTab ? (
           <OtherOpportunities search={cardsFilter.search} setCount={setNumOfOpps} />
         ) : (
@@ -202,13 +323,8 @@ export function Opportunities() {
               volunteerId={volunteerId}
               viewMode={viewMode}
               volunteerFilter={volunteerFilter}
-            />
-            <Filters
-              isFiltersOpen={isFiltersOpen}
-              setIsFiltersOpen={setIsFiltersOpen}
-              filtersContent={
-                <FiltersContent setFilter={handleFilterUpdate} filter={cardsFilter} viewMode={viewMode} />
-              }
+              defaultStatuses={defaultStatuses}
+              agentId={projectId}
             />
           </ContentRow>
         )}
@@ -216,5 +332,3 @@ export function Opportunities() {
     </DashboardLayout>
   );
 }
-
-const OTHER_OPPORTUNITIES_VIEW = "other";

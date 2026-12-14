@@ -1,15 +1,16 @@
 "use client";
-import { Button } from "@/components/core/button";
 import { PageLayout } from "@/components/Layout";
-import { apiPathUser, DashboardRoutes } from "@/config/constants";
+import { ROUTES } from "@/constants/routes";
+import { Button } from "@/components/core/button";
+import { apiPathUser } from "@/config/constants";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { useRouteLang } from "@/hooks/use-route-lang";
 import { getLocalizedErrorMessage } from "@/utils/apiErrors";
 import axios from "axios";
 import { UserRole } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { validateRACEmail } from "@/components/forms/validators";
 import { validateStep } from "./helpers";
 import { AccountStep } from "./steps/AccountStep";
 import {
@@ -31,7 +32,8 @@ import Link from "next/link";
 const PENDING_ROLE_COOKIE = "n4d_pending_role=agent; path=/; max-age=86400; SameSite=Lax; Secure";
 
 export function AgentRegistration() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const lang = useRouteLang();
   const router = useRouter();
   const user = useCurrentUser(true);
   const [formData, setFormData] = useState<AgentRegistrationData>(defaultAgentRegistrationData);
@@ -42,8 +44,8 @@ export function AgentRegistration() {
 
   useEffect(() => {
     if (!user) return;
-    router.push(`/${i18n.language}${DashboardRoutes.Home}`);
-  }, [user, i18n.language, router]);
+    router.push(ROUTES.dashboard(lang));
+  }, [user, lang, router]);
 
   const update = (fields: Partial<AgentRegistrationData>) => {
     setFormData((prev) => ({ ...prev, ...fields }));
@@ -68,13 +70,6 @@ export function AgentRegistration() {
     setIsSubmitting(true);
 
     try {
-      const domainError = await validateRACEmail(formData.email, t("agentRegistration.errors.emailDomainNotAllowed"));
-      if (domainError) {
-        setErrors((prev) => ({ ...prev, email: domainError }));
-        setIsSubmitting(false);
-        return;
-      }
-
       await axios.post(apiPathUser, {
         email: formData.email,
         password: formData.password,
@@ -89,6 +84,10 @@ export function AgentRegistration() {
       document.cookie = PENDING_ROLE_COOKIE;
       setIsSuccess(true);
     } catch (err) {
+      if (axios.isAxiosError(err) && err.response?.data?.error === "InvalidOrganizationEmailError") {
+        setErrors((prev) => ({ ...prev, email: t("agentRegistration.errors.emailDomainNotAllowed") }));
+        return;
+      }
       setSubmitError(getLocalizedErrorMessage(err, t));
     } finally {
       setIsSubmitting(false);
@@ -123,7 +122,7 @@ export function AgentRegistration() {
 
           <ExistingUserWrapper>
             <ExistingUserText>{t("agentRegistration.alreadyUser")}</ExistingUserText>
-            <Link href="/login">{t("agentRegistration.loginLink")}</Link>
+            <Link href={ROUTES.login(lang)}>{t("agentRegistration.loginLink")}</Link>
           </ExistingUserWrapper>
 
           {submitError && <ErrorBanner>{submitError}</ErrorBanner>}

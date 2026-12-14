@@ -1,13 +1,21 @@
-import { useForm } from "@tanstack/react-form";
-import { useState } from "react";
+import { ROUTES } from "@/constants/routes";
+import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
+import { useId, useMemo, useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 import { FormInput } from "../../core/common";
 import { Button, Checkbox } from "../../core/button";
 import { useMutationQuery } from "@/hooks";
-import { apiPathLogin } from "@/config/constants";
-import { useRouter } from "next/navigation";
+import { apiPathLogin, LOGIN_ERROR_TOAST_ID } from "@/config/constants";
+import { getLoginErrorKey } from "@/utils/apiErrors";
 import Link from "next/link";
-import { FormActions, LoginButtonDiv, StyledForm } from "../styles";
+import { useParams } from "next/navigation";
+import { FormActions } from "../styles";
+import { FieldGroup, FieldLabel, LoginFormLayout, SubmitRow } from "./login-styles";
+import { createLoginSchema, LoginFormData } from "./loginSchema";
+import { EMAILS } from "@/constants/emails";
 
 interface LoginData {
   email: string;
@@ -20,11 +28,32 @@ interface LoginResponse {
 }
 
 const useLoginMutation = (onLoginSuccess: () => void) => {
+  const { t } = useTranslation();
+  const { lang } = useParams<{ lang: string }>();
   return useMutationQuery<LoginData, LoginResponse>({
     apiPath: apiPathLogin,
     successMessage: "dashboard.login.successMessage",
     onSuccessCallback: async () => {
       onLoginSuccess();
+    },
+    onErrorCallback: (error) => {
+      const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+      const key = getLoginErrorKey(error);
+      if (!key) return false;
+      const message =
+        status === 401 ? (
+          <span>
+            {t(key)} <Link href={ROUTES.forgotPassword(lang)}>{t("dashboard.login.forgotPassword")}?</Link>
+          </span>
+        ) : (
+          t(key, { email: EMAILS.contact })
+        );
+      if (toast.isActive(LOGIN_ERROR_TOAST_ID)) {
+        toast.update(LOGIN_ERROR_TOAST_ID, { render: message, type: "error" });
+      } else {
+        toast.error(message, { toastId: LOGIN_ERROR_TOAST_ID });
+      }
+      return true;
     },
   });
 };
@@ -35,66 +64,71 @@ interface LoginFormProps {
 
 export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
   const { t } = useTranslation();
+  const { lang } = useParams<{ lang: string }>();
   const { mutate: login, isPending } = useLoginMutation(onLoginSuccess);
-  const router = useRouter();
+  const fieldId = useId();
   const [rememberMeChecked, setRememberMeChecked] = useState(false);
 
-  const form = useForm({
-    defaultValues: {
-      email: "",
-      password: "",
-    },
-    onSubmit: async ({ value }) => {
-      login(value);
-    },
+  const schema = useMemo(() => createLoginSchema(t), [t]);
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormData>({
+    resolver: zodResolver(schema),
+    mode: "onTouched",
+    defaultValues: { email: "", password: "" },
   });
+  const canSubmit = Object.keys(errors).length === 0 && !isPending;
 
   return (
-    <StyledForm
+    <LoginFormLayout
       onSubmit={(e) => {
-        e.preventDefault();
         e.stopPropagation();
-        form.handleSubmit();
+        handleSubmit((values) => login(values))(e);
       }}
     >
-      <form.Field
+      <Controller
         name="email"
-        validators={{
-          onChange: ({ value }) => (!value ? t("dashboard.login.emailMissing") : undefined),
-          onChangeAsyncDebounceMs: 500,
-          onChangeAsync: async ({ value }) => {
-            await new Promise((resolve) => setTimeout(resolve, 500));
-            return value.includes("@") ? undefined : t("dashboard.login.emailMissingAtChar");
-          },
-        }}
-      >
-        {(field) => (
-          <FormInput
-            type="email"
-            value={field.state.value}
-            onInputChange={field.handleChange}
-            placeHolder={t("dashboard.login.email")}
-            errors={field.state.meta.errors}
-          />
+        control={control}
+        render={({ field, fieldState }) => (
+          <FieldGroup>
+            <FieldLabel htmlFor={`${fieldId}-email`}>{t("dashboard.login.email")}</FieldLabel>
+            <FormInput
+              id={`${fieldId}-email`}
+              type="email"
+              name="email"
+              autoComplete="username"
+              value={field.value}
+              onInputChange={field.onChange}
+              onBlur={field.onBlur}
+              placeHolder=""
+              errors={fieldState.error?.message ? [fieldState.error.message] : []}
+            />
+          </FieldGroup>
         )}
-      </form.Field>
+      />
 
-      <form.Field
+      <Controller
         name="password"
-        validators={{
-          onChange: ({ value }) => (!value ? t("dashboard.login.passwordMissing") : undefined),
-        }}
-      >
-        {(field) => (
-          <FormInput
-            type="password"
-            value={field.state.value}
-            onInputChange={field.handleChange}
-            placeHolder={t("dashboard.login.password")}
-            errors={field.state.meta.errors}
-          />
+        control={control}
+        render={({ field, fieldState }) => (
+          <FieldGroup>
+            <FieldLabel htmlFor={`${fieldId}-password`}>{t("dashboard.login.password")}</FieldLabel>
+            <FormInput
+              id={`${fieldId}-password`}
+              type="password"
+              name="password"
+              autoComplete="current-password"
+              value={field.value}
+              onInputChange={field.onChange}
+              onBlur={field.onBlur}
+              placeHolder=""
+              errors={fieldState.error?.message ? [fieldState.error.message] : []}
+            />
+          </FieldGroup>
         )}
-      </form.Field>
+      />
 
       <FormActions>
         <Checkbox
@@ -105,49 +139,20 @@ export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
           label={t("dashboard.login.rememberMe")}
           labelFontSize="var(--dashboard-login-checkbox-label-fontSize)"
         />
-        <Link href={"/forgotten-password"} onClick={() => router.push("forgotten-password")}>
-          {t("dashboard.login.forgotPassword")}?
-        </Link>
+        <Link href={ROUTES.forgotPassword(lang)}>{t("dashboard.login.forgotPassword")}?</Link>
       </FormActions>
 
-      <LoginButtonDiv>
-        <form.Subscribe selector={(state) => state}>
-          {() => (
-            <Button
-              type="submit"
-              text={t("dashboard.login.login")}
-              backgroundcolor={form.state.canSubmit && !isPending ? "var(--color-aubergine)" : "var(--color-grey-50)"}
-              textColor={form.state.canSubmit && !isPending ? "var(--color-white)" : "var(--color-grey-400)"}
-              textHoverColor="var(--color-magnolia)"
-              disabled={!form.state.canSubmit || isPending}
-            />
-          )}
-        </form.Subscribe>
-
+      <SubmitRow>
         <Button
-          type="button"
-          onClick={() => router.push("/register/agent")}
-          text={t("dashboard.login.createNgoAccount")}
-          backgroundcolor="transparent"
-          textColor="var(--color-aubergine)"
-          textHoverColor="var(--color-aubergine)"
-          border="1px solid var(--color-aubergine)"
-          height="48px"
-          padding="8px 20px"
+          type="submit"
+          width="100%"
+          text={t("dashboard.login.login")}
+          backgroundcolor={canSubmit ? "var(--color-aubergine)" : "var(--color-grey-50)"}
+          textColor={canSubmit ? "var(--color-white)" : "var(--color-grey-400)"}
+          textHoverColor="var(--color-magnolia)"
+          disabled={!canSubmit}
         />
-
-        <Button
-          type="button"
-          onClick={() => router.push("/register/volunteer")}
-          text={t("dashboard.login.createVolunteerAccount")}
-          backgroundcolor="transparent"
-          textColor="var(--color-aubergine)"
-          textHoverColor="var(--color-aubergine)"
-          border="1px solid var(--color-aubergine)"
-          height="48px"
-          padding="8px 20px"
-        />
-      </LoginButtonDiv>
-    </StyledForm>
+      </SubmitRow>
+    </LoginFormLayout>
   );
 };

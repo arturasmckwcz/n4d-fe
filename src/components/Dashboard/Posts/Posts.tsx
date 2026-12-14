@@ -1,9 +1,7 @@
 "use client";
-
 import { DashboardLayout } from "@/components/Layout";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useCallback, useState } from "react";
-
 import PostFeed from "./PostFeed";
 import PostComposer from "./PostComposer";
 import PeopleWidget from "./PeopleWidget";

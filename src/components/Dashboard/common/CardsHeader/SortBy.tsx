@@ -12,9 +12,14 @@ const SortByContainer = styled.div`
   align-items: center;
   gap: var(--dashboard-cards-header-sortBy-container-gap);
   flex-shrink: 0;
-
   @media (max-width: 767px) {
-    align-self: flex-end;
+    margin-inline-start: auto;
+  }
+`;
+
+const SortLabel = styled(Paragraph)`
+  @media (max-width: 767px) {
+    display: none;
   }
 `;
 
@@ -48,7 +53,7 @@ const OptionsDiv = styled.div`
   border-radius: var(--dashboard-cards-header-sortBy-option-button-border-radius);
   position: absolute;
   top: 100%;
-  left: 0;
+  inset-inline-end: 0;
   z-index: 1;
 `;
 
@@ -89,7 +94,7 @@ export default function SortBy({ onChange, sortOrder, extraOptions }: Props) {
 
   return (
     <SortByContainer>
-      <Paragraph fontWeight={400}>{t("dashboard.sortBy.sortBy")}:</Paragraph>
+      <SortLabel fontWeight={400}>{t("dashboard.sortBy.sortBy")}:</SortLabel>
 
       <SortBySwitcherContainer>
         <Paragraph fontWeight={600}>{sortByOptions.find((o) => o.value === sortOrder)?.label}</Paragraph>

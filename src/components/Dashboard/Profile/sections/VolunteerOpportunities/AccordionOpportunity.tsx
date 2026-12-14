@@ -1,3 +1,4 @@
+import { ROUTES } from "@/constants/routes";
 import { Heading4 } from "@/components/styled/text";
 import { ApiOpportunityVolunteerGet, OpportunityVolunteerStatusType } from "need4deed-sdk";
 import { useRouter } from "next/navigation";
@@ -10,6 +11,7 @@ import OpportunityDetail from "./OpportunityDetail";
 type Props = {
   opportunity: ApiOpportunityVolunteerGet;
   currentStatus: OpportunityVolunteerStatusType;
+  onWithdraw?: () => void;
 } & AccordionActionProps;
 
 export default function AccordionOpportunity({ opportunity, currentStatus, ...actionProps }: Props) {
@@ -17,7 +19,7 @@ export default function AccordionOpportunity({ opportunity, currentStatus, ...ac
   const router = useRouter();
 
   const handleGoToProfile = () => {
-    router.push(`/${i18n.language}/dashboard/opportunities/${opportunity.opportunityId}`);
+    router.push(ROUTES.opportunityDetail(i18n.language, opportunity.opportunityId));
   };
 
   const headerLeft = (
@@ -26,7 +28,7 @@ export default function AccordionOpportunity({ opportunity, currentStatus, ...ac
     </Heading4>
   );
 
-  const hasActions = !!actionProps.onMatch;
+  const hasActions = !!actionProps.onMatch || !!actionProps.onWithdraw;
   const hasActivityLog =
     currentStatus === OpportunityVolunteerStatusType.ACTIVE || currentStatus === OpportunityVolunteerStatusType.PAST;
 

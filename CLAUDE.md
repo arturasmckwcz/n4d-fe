@@ -18,7 +18,7 @@ Need4Deed frontend — a Next.js 15 PWA for a Berlin NGO connecting volunteers w
 
 ## Commands
 
-`package.json`'s `scripts` has the standard ones (dev, build, lint, typecheck, dev:docker). No test framework is configured.
+`package.json`'s `scripts` has the standard ones (dev, build, lint, typecheck, test, dev:docker). No test framework is configured: `yarn test` runs `tests/*.test.mjs` with `node:test`, transpiling the TS modules under test on load with the shared `loadModule` in `tests/helpers/load-module.mjs`.
 
 ## Local setup
 
@@ -33,9 +33,9 @@ To pick up a new SDK release: `yarn upgrade need4deed-sdk --latest` (see API con
 
 ## Architecture
 
-**Stack:** Next.js 15 App Router, React 19, TypeScript strict, Styled Components, TanStack Query v5, React Hook Form + TanStack Form, Zod, Axios, i18next (en/de).
+**Stack:** Next.js 15 App Router, React 19, TypeScript strict, Styled Components, TanStack Query v5, React Hook Form, Zod, Axios, i18next (en/de).
 
-**Routing:** All routes are under `src/app/[lang]/` — the middleware injects the language prefix automatically from the `preferred-lang` cookie. Device type (mobile/tablet/desktop) is also detected in middleware and available via `DeviceContext`.
+**Routing:** All routes are under `src/app/[lang]/` — the middleware injects the language prefix automatically, using the `preferred-lang` cookie, then the browser's `Accept-Language` header, then `en`. A language already in the URL always wins and is saved to the cookie. The middleware forwards the URL language to the root layout in the `x-lang` request header for `<html lang>`. Device type (mobile/tablet/desktop) is read from the user-agent in the root layout and available via `DeviceContext`.
 
 **API layer:**
 
@@ -57,11 +57,11 @@ Both live in `src/hooks/`. Many resource-specific hooks wrap these (e.g. `useGet
 
 **State:** Server state via TanStack Query (5 min `cacheTTL`). Client state via React Context (`DeviceContext`). No global store.
 
-**Forms:** React Hook Form for simple forms; TanStack Form for complex ones. Validate with Zod.
+**Forms:** React Hook Form + Zod (`zodResolver`) for all forms; multi-step forms use `FormProvider` + `trigger(fields)` per step.
 
 **Styling:** Styled Components. Follow Figma designs in each issue before styling. Do not introduce new UI libraries.
 
-**i18n:** Translation files at `public/locales/{en,de}/translations.json`. Language falls back to `de` if not found.
+**i18n:** Translation files at `public/locales/{en,de}/translations.json`. A missing translation key falls back to `de` (i18next `fallbackLng`); the middleware redirects a missing or unsupported route language to the `preferred-lang` cookie language, else `en` (`defaultRouteLang`). Paths the middleware matcher excludes (`/api`, `/health`, `/_next`, `/.well-known`, and static-file extensions such as `.png`, `.json`, `.txt`, `.xml`) never get that redirect; if one reaches `[lang]` (e.g. `/missing.png`), the root layout calls `notFound()`, which gives a plain, unstyled 404 (`[lang]/not-found.tsx` sits below the root layout, so it cannot render). Keep the extension list explicit: email links such as `/verify-email/<JWT>` have dots in the last segment and must still get the language redirect.
 
 ## Key constraints
 
@@ -82,3 +82,7 @@ Commit prefixes: 🎨 style · 🐛 fix · ✨ feature · 📝 docs · ♻️ re
 The runtime contract is at https://app.need4deed.org/swagger/json
 
 The transpile time contract is at SDK (`yarn upgrade need4deed-sdk --latest`)
+
+## Documentation
+
+Read all documentation in the [/docs](./docs/) directory and follow them closely

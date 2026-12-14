@@ -1,7 +1,8 @@
+import { ROUTES } from "@/constants/routes";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import i18next from "i18next";
 import { UserRole } from "need4deed-sdk";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { LoginForm } from "./LoginForm";
@@ -11,7 +12,7 @@ import { ACCOUNT_READY_NOTICE, consumeNotice, setAuthHint } from "@/utils/helper
 export function LoginController() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const router = useRouter();
-  const { language } = i18next;
+  const { lang: language } = useParams<{ lang: string }>();
 
   useEffect(() => {
     if (consumeSessionExpired()) toast.error(i18next.t("message.sessionExpired"), { toastId: "session-expired" });
@@ -22,9 +23,7 @@ export function LoginController() {
   const user = useCurrentUser(isLoggedIn);
   useEffect(() => {
     if (!(user && "role" in user)) return;
-    const path =
-      user.role !== UserRole.USER ? `/${language}/dashboard?role=${user.role}&userId=${user.id}` : `/${language}`;
-    router.push(path);
+    router.push(user.role !== UserRole.USER ? ROUTES.dashboard(language) : ROUTES.home(language));
   }, [user, language, router]);
 
   return (

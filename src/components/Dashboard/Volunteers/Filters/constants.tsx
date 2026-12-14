@@ -16,7 +16,6 @@ export const defaultVolunteerCardsFilter: VolunteerCardsFilter = {
     [VolunteerStateTypeType.ACCOMPANYING]: false,
     [VolunteerStateTypeType.REGULAR]: false,
     [VolunteerStateTypeType.EVENTS]: false,
-    [VolunteerStateTypeType.REGULAR_ACCOMPANYING]: false,
   },
   [QueryParamsKeys.DISTRICT]: {},
   [QueryParamsKeys.LANGUAGE]: {},
@@ -57,7 +56,16 @@ export const defaultVolunteerCardsFilter: VolunteerCardsFilter = {
       [OccasionalType.WEEKENDS]: false,
     },
   },
+  hasCommuteSource: false,
+  maxCommuteMinutes: 0,
 };
+
+export const DEFAULT_NGO_VOLUNTEER_ENGAGEMENTS = [VolunteerStateEngagementType.AVAILABLE];
+
+export const DEFAULT_STAFF_VOLUNTEER_ENGAGEMENTS = [
+  VolunteerStateEngagementType.AVAILABLE,
+  VolunteerStateEngagementType.NEW,
+];
 
 export const DEFAULT_VOLUNTEER_ENGAGEMENTS = Object.values(VolunteerStateEngagementType).filter(
   (engagement) => engagement !== VolunteerStateEngagementType.INACTIVE,

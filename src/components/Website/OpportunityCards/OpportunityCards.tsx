@@ -1,9 +1,9 @@
 "use client";
+import { PageLayout } from "@/components/Layout";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { PageLayout } from "@/components/Layout";
 import { Heading3 } from "@/components/styled/text";
 import { useLegacyOpportunities } from "@/hooks/useLegacyOpportunities";
 import Cards from "./Cards";

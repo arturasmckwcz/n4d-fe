@@ -1,6 +1,6 @@
 "use client";
-import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/Layout";
+import { useTranslation } from "react-i18next";
 import {
   AnswerRow,
   Badge,
@@ -92,7 +92,7 @@ function AboutUs() {
             <NoteText>{t("aboutus.funding.need4deed")}</NoteText>
           </SectionBlock>
 
-          <SubHeading>{t("aboutus.forOrganisations")}</SubHeading>
+          <SubHeading>{t("aboutus.forOrganizations")}</SubHeading>
 
           <SectionBlock>
             <SectionHeader>{t("aboutus.offline.heading")}</SectionHeader>

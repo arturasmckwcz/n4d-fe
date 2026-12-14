@@ -1,134 +1,118 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { userAgent } from "next/server";
-import { supportedLangs } from "./config/constants";
+import { defaultRouteLang, langCookieName, supportedLangs } from "./config/constants";
+import { LANG_HEADER_NAME } from "./constants/headers";
 import { Lang, UserRole } from "need4deed-sdk";
-import { decodeJwtPayload } from "./utils";
+import { decodeJwtPayload, getPathLanguage, getPathLanguagePrefix, localizedPath } from "./utils/helpers";
+import { APP_SECTIONS, ROUTES } from "./constants/routes";
 
-const DEFAULT_LOCALE = Lang.EN;
-const DEFAULT_DEVICE_TYPE = "desktop";
-const DEVICE_HEADER_NAME = "x-device-type";
-const LANG_COOKIE = "preferred-lang";
 const REFRESH = "refresh";
 
-const authorizedRoutes: Record<string, { regex: RegExp; redirect: string }> = {
-  AGENT: { regex: /^(?:\/[a-z]{2})?\/dashboard\/agents\/([0-9]+)$/, redirect: "/dashboard/agents" },
-  NEW_OPPORTUNITIES: { regex: /^(?:\/[a-z]{2})?\/forms\/opportunity(?:\/|$)/, redirect: "/login" },
-  DASHBOARD: { regex: /^(?:\/[a-z]{2})?\/dashboard(?:\/|$)/, redirect: "/login" },
+const appSections = APP_SECTIONS.join("|");
+
+const authorizedRoutes = {
+  AGENT: { regex: /^(?:\/[a-z]{2})?\/organizations\/([0-9]+)$/, redirect: ROUTES.organizations },
+  OPERATOR: { regex: /^(?:\/[a-z]{2})?\/organizations\/operators\/([0-9]+)$/, redirect: ROUTES.dashboard },
+  NEW_OPPORTUNITIES: { regex: /^(?:\/[a-z]{2})?\/forms\/opportunity(?:\/|$)/ },
+  DASHBOARD: { regex: new RegExp(`^(?:/[a-z]{2})?/(?:${appSections})(?:/|$)`) },
 };
+
+function getAcceptLanguageLocale(header: string | null): Lang | null {
+  if (!header) return null;
+
+  const ranked = header
+    .split(",")
+    .map((entry) => {
+      const [tag, ...params] = entry.trim().split(";");
+      const qParam = params.find((param) => param.trim().startsWith("q="));
+      const quality = qParam ? Number(qParam.trim().slice(2)) : 1;
+      return { lang: tag.split("-")[0].toLowerCase(), quality: Number.isNaN(quality) ? 0 : quality };
+    })
+    .filter(({ quality }) => quality > 0)
+    .sort((a, b) => b.quality - a.quality);
+
+  return (ranked.find(({ lang }) => supportedLangs.includes(lang))?.lang as Lang | undefined) ?? null;
+}
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  const currentLocale = getPathLanguage(pathname);
+  const cookieLang = request.cookies.get(langCookieName)?.value;
+  const preferredLocale =
+    (cookieLang && supportedLangs.includes(cookieLang) ? (cookieLang as Lang) : null) ??
+    getAcceptLanguageLocale(request.headers.get("accept-language")) ??
+    defaultRouteLang;
+  const lang = currentLocale ?? preferredLocale;
+
+  const redirectTo = (path: string, { clearSearch = false } = {}) => {
+    const url = request.nextUrl.clone();
+    if (clearSearch) url.search = "";
+    url.pathname = path;
+    return NextResponse.redirect(url);
+  };
+
   const token = request.cookies.get(REFRESH)?.value;
 
   if (!token) {
-    const url = request.nextUrl.clone();
-    const dashboardMatch = pathname.match(authorizedRoutes.DASHBOARD.regex);
-    const newOppMatch = pathname.match(authorizedRoutes.NEW_OPPORTUNITIES.regex);
-    if (dashboardMatch) {
-      url.search = "";
-      url.pathname = authorizedRoutes.DASHBOARD.redirect;
-      return NextResponse.redirect(url);
-    }
-    if (newOppMatch) {
-      url.pathname = authorizedRoutes.DASHBOARD.redirect;
-      return NextResponse.redirect(url);
+    const isAppRoute = authorizedRoutes.DASHBOARD.regex.test(pathname);
+    if (isAppRoute || authorizedRoutes.NEW_OPPORTUNITIES.regex.test(pathname)) {
+      return redirectTo(ROUTES.login(lang), { clearSearch: isAppRoute });
     }
   }
 
   if (token) {
     const userObject = decodeJwtPayload(token);
-    const isAuthorized =
-      (userObject && userObject.role === UserRole.ADMIN) || (userObject && userObject.role === UserRole.COORDINATOR);
+    const isAdmin = userObject?.role === UserRole.ADMIN;
+    const isAuthorized = isAdmin || userObject?.role === UserRole.COORDINATOR;
 
-    // Allowlist: any other role or an undecodable token is sent away.
-    const adminRegex = /^(?:\/[a-z]{2})?\/dashboard\/admin(?:\/|$)/;
-    if (!isAuthorized && adminRegex.test(pathname)) {
-      const url = request.nextUrl.clone();
-      url.pathname = "/dashboard";
-      return NextResponse.redirect(url);
+    const adminOnlyRegex =
+      /^(?:\/[a-z]{2})?\/(?:metrics|accounts|emails|groups|organizations\/(?:domains|volunteers))(?:\/|$)/;
+    if (!isAdmin && adminOnlyRegex.test(pathname)) {
+      return redirectTo(ROUTES.dashboard(lang));
     }
 
-    const volunteerRestrictedRegex = /^(?:\/[a-z]{2})?\/dashboard\/(volunteers|agents|posts|calendar)(?:\/|$)/;
+    const volunteerRestrictedRegex = /^(?:\/[a-z]{2})?\/(volunteers|organizations|discussions|calendar)(?:\/|$)/;
     if (userObject?.role === UserRole.VOLUNTEER && volunteerRestrictedRegex.test(pathname)) {
-      const url = request.nextUrl.clone();
-      url.pathname = "/dashboard";
-      return NextResponse.redirect(url);
+      return redirectTo(ROUTES.dashboard(lang));
     }
 
-    const match = pathname.match(authorizedRoutes.AGENT.regex);
-    if (match) {
-      if (isAuthorized || userObject.role === UserRole.AGENT) {
-        return NextResponse.next();
-      }
-      const url = request.nextUrl.clone();
-      url.pathname = authorizedRoutes.AGENT.redirect;
-      const redirectResponse = NextResponse.redirect(url);
-      return redirectResponse;
+    const isAgentDetail = authorizedRoutes.AGENT.regex.test(pathname);
+    if (isAgentDetail && !isAuthorized && userObject?.role !== UserRole.AGENT) {
+      return redirectTo(authorizedRoutes.AGENT.redirect(lang));
     }
 
-    const agentRestrictedRegex = /^(?:\/[a-z]{2})?\/dashboard\/calendar(?:\/|$)/;
+    const isOperatorDetail = authorizedRoutes.OPERATOR.regex.test(pathname);
+    if (isOperatorDetail && !isAuthorized && userObject?.role !== UserRole.AGENT) {
+      return redirectTo(authorizedRoutes.OPERATOR.redirect(lang));
+    }
+
+    const agentRestrictedRegex = /^(?:\/[a-z]{2})?\/calendar(?:\/|$)/;
     if (userObject?.role === UserRole.AGENT && agentRestrictedRegex.test(pathname)) {
-      const url = request.nextUrl.clone();
-      url.pathname = "/dashboard";
-      return NextResponse.redirect(url);
+      return redirectTo(ROUTES.dashboard(lang));
     }
   }
 
-  const localePrefixRegex = /^\/([a-z]{2})(?:\/|$)/i;
-  const match = pathname.match(localePrefixRegex);
-
-  const currentLocale = match ? match[1] : null;
-
-  const cookieLang = request.cookies.get(LANG_COOKIE)?.value;
-  const preferredLocale = cookieLang && supportedLangs.includes(cookieLang) ? cookieLang : DEFAULT_LOCALE;
-
-  let redirectNeeded = false;
-  let newPathname = pathname;
-
-  if (currentLocale) {
-    const isSupportedLocale = supportedLangs.includes(currentLocale);
-
-    if (!isSupportedLocale) {
-      const pathWithoutLocalePrefix = pathname.substring(currentLocale.length + 1);
-
-      newPathname = `/${preferredLocale}${pathWithoutLocalePrefix}`;
-      redirectNeeded = true;
-    }
-  } else {
-    newPathname = `/${preferredLocale}${pathname}`;
-    redirectNeeded = true;
+  if (!currentLocale) {
+    const unsupportedPrefix = getPathLanguagePrefix(pathname);
+    const unprefixedPath = unsupportedPrefix ? pathname.slice(unsupportedPrefix.length + 1) : pathname;
+    return redirectTo(localizedPath(preferredLocale, unprefixedPath));
   }
 
-  if (redirectNeeded) {
-    const url = request.nextUrl.clone();
-    url.pathname = newPathname;
-    const redirectResponse = NextResponse.redirect(url);
-    return redirectResponse;
-  }
-
-  const response = NextResponse.next();
-
-  if (currentLocale && supportedLangs.includes(currentLocale)) {
-    response.cookies.set(LANG_COOKIE, currentLocale, {
-      path: "/",
-      maxAge: 60 * 60 * 24 * 365,
-      sameSite: "lax",
-    });
-  }
-
-  const { device } = userAgent({ headers: request.headers });
-
-  const deviceType = device.type || DEFAULT_DEVICE_TYPE;
-
-  response.headers.set(DEVICE_HEADER_NAME, deviceType);
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set(LANG_HEADER_NAME, currentLocale);
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  response.cookies.set(langCookieName, currentLocale, {
+    path: "/",
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: "lax",
+  });
 
   return response;
 }
 
 export const config = {
   matcher: [
-    "/((?!_next|static|favicon.ico|api|health|.well-known|robots\\.txt|sitemap\\.xml|.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.svg|.*\\.webp|.*\\.ico).*)",
+    "/((?!_next(?:/|$)|api(?:/|$)|health(?:/|$)|\\.well-known(?:/|$)|.*\\.(?:png|jpe?g|gif|svg|webp|avif|ico|json|webmanifest|txt|xml|woff2?|pdf)$).*)",
   ],
 };

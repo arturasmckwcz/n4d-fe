@@ -1,8 +1,9 @@
 import { ErrorMessage } from "@/components/core/common";
-import { EMPTY_PLACEHOLDER_VALUE } from "@/config/constants";
+import { EMPTY_PLACEHOLDER_VALUE, screenSizeThresholds } from "@/config/constants";
+import { fieldSupportingTextStyles, stackedFieldStyles } from "@/components/styled/mixins";
 import { HasError, HasHint } from "@/types";
 import { MinusIcon, PlusIcon, XCircleIcon } from "@phosphor-icons/react";
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, ReactNode, useEffect, useImperativeHandle, useRef, useState, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { IoIosArrowDown } from "react-icons/io";
 import styled from "styled-components";
@@ -11,7 +12,7 @@ const EditModeWrapper = styled.div`
   width: 100%;
 `;
 
-const FieldWrapper = styled.div<HasError & HasHint & { $stacked?: boolean }>`
+const FieldWrapper = styled.div<HasError & HasHint & { $stacked?: boolean; $stackAt: number }>`
   display: var(--editableField-fieldWrapper-display);
   border-bottom: var(--editableField-fieldWrapper-borderBottom);
   padding: ${(props) =>
@@ -45,18 +46,8 @@ const FieldWrapper = styled.div<HasError & HasHint & { $stacked?: boolean }>`
     min-width: 0;
   }
 
-  @media ${({ $stacked }) => ($stacked ? "all" : "(max-width: 767px)")} {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: var(--spacing-8);
-
-    label {
-      width: 100%;
-    }
-
-    > span {
-      width: 100%;
-    }
+  @media ${({ $stacked, $stackAt }) => ($stacked ? "all" : `(max-width: ${$stackAt - 1}px)`)} {
+    ${stackedFieldStyles}
   }
 `;
 
@@ -222,17 +213,12 @@ const OptionRow = styled.div<{ $isSelected?: boolean }>`
   }
 `;
 
-const HintWrapper = styled.div<{ $stacked?: boolean }>`
+const HintWrapper = styled.div<{ $stacked?: boolean; $stackAt: number }>`
   display: flex;
   align-items: center;
   padding: var(--spacing-8) var(--spacing-16) var(--spacing-8) 0;
   gap: var(--spacing-8);
-  padding-left: ${({ $stacked }) =>
-    $stacked ? "0" : "calc(var(--editableField-fieldWrapper-label-width) + var(--editableField-fieldWrapper-gap))"};
-
-  @media (max-width: 767px) {
-    padding-left: 0;
-  }
+  ${fieldSupportingTextStyles}
 `;
 
 const HintText = styled.span`
@@ -241,6 +227,17 @@ const HintText = styled.span`
   letter-spacing: var(--letter-spacing-tight);
   color: var(--color-grey-500);
   flex: 1;
+`;
+
+const FieldSupport = styled.div<{ $stacked?: boolean; $stackAt: number }>`
+  ${fieldSupportingTextStyles}
+`;
+
+const NoOptions = styled.p`
+  margin: 0;
+  padding: var(--spacing-12) var(--spacing-16);
+  color: var(--color-grey-500);
+  cursor: default;
 `;
 
 const Text = styled.span`
@@ -254,6 +251,9 @@ const Text = styled.span`
 `;
 
 const StepperContainer = styled.div`
+  width: fit-content;
+  max-width: 100%;
+
   display: flex;
   align-items: center;
   border-radius: var(--editableField-fieldWrapper-input-borderRadius);
@@ -309,8 +309,11 @@ interface EditableFieldProps<T = string | number | string[]> {
   labels?: string[];
   displayValue?: string;
   isAutocomplete?: boolean;
+  noOptionsText?: string;
   dropdownDirection?: "up" | "down";
   stacked?: boolean;
+  stackAt?: number;
+  supportingContent?: ReactNode;
 }
 
 export const EditableField = forwardRef(function EditableField<T extends string | number | string[]>(
@@ -330,8 +333,11 @@ export const EditableField = forwardRef(function EditableField<T extends string 
     labels,
     displayValue,
     isAutocomplete = false,
+    noOptionsText,
     dropdownDirection = "down",
     stacked = false,
+    stackAt = screenSizeThresholds.tablet,
+    supportingContent,
   }: EditableFieldProps<T>,
   ref: React.Ref<EditableFieldRef<T>>,
 ) {
@@ -379,6 +385,8 @@ export const EditableField = forwardRef(function EditableField<T extends string 
   };
 
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const fieldId = useId();
+  const errorId = `${fieldId}-error`;
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -394,7 +402,7 @@ export const EditableField = forwardRef(function EditableField<T extends string 
     if (type === "checkbox-list" && Array.isArray(value)) {
       const displayValue = value.length > 0 ? value.join(", ") : EMPTY_PLACEHOLDER_VALUE;
       return (
-        <FieldWrapper>
+        <FieldWrapper $stackAt={stackAt} $stacked={stacked}>
           {label && <label>{label}</label>}
           <span>{displayValue}</span>
         </FieldWrapper>
@@ -402,7 +410,7 @@ export const EditableField = forwardRef(function EditableField<T extends string 
     }
     const displayValue = value && String(value).trim().length > 0 ? value : EMPTY_PLACEHOLDER_VALUE;
     return (
-      <FieldWrapper>
+      <FieldWrapper $stackAt={stackAt} $stacked={stacked}>
         {label && <label>{label}</label>}
         <span>{displayValue}</span>
       </FieldWrapper>
@@ -411,13 +419,16 @@ export const EditableField = forwardRef(function EditableField<T extends string 
 
   return (
     <EditModeWrapper>
-      <FieldWrapper $hasError={!!errorMessage} $hasHint={!!hint} $stacked={stacked}>
-        {label && <label>{label}</label>}
+      <FieldWrapper $hasError={!!errorMessage} $hasHint={!!hint} $stacked={stacked} $stackAt={stackAt}>
+        {label && <label htmlFor={type === "text" ? fieldId : undefined}>{label}</label>}
 
         {type === "text" && (
           <InputWrapper $hasError={!!errorMessage}>
             <input
+              id={fieldId}
               type="text"
+              aria-invalid={!!errorMessage}
+              aria-describedby={errorMessage ? errorId : undefined}
               value={localValue}
               placeholder={placeholder}
               onChange={(e) => {
@@ -534,7 +545,7 @@ export const EditableField = forwardRef(function EditableField<T extends string 
             <DropdownButton
               $hasError={!!errorMessage}
               onClick={() => {
-                if (isAutocomplete && localValue) setOpen((o) => !o);
+                if (isAutocomplete && localValue) setOpen(true);
                 else if (!isAutocomplete) setOpen((o) => !o);
               }}
             >
@@ -585,7 +596,18 @@ export const EditableField = forwardRef(function EditableField<T extends string 
               )}
             </DropdownButton>
 
-            {open && (
+            {isAutocomplete && (
+              <span role="status" className="visually-hidden">
+                {open && options.length === 0 ? (noOptionsText ?? "") : ""}
+              </span>
+            )}
+            {open && isAutocomplete && options.length === 0 && noOptionsText && (
+              <DropdownList $direction={dropdownDirection} aria-hidden="true">
+                <NoOptions>{noOptionsText}</NoOptions>
+              </DropdownList>
+            )}
+
+            {open && (!isAutocomplete || options.length > 0) && (
               <DropdownList $direction={dropdownDirection}>
                 {options.map((option, idx) => {
                   const isSelected =
@@ -622,27 +644,22 @@ export const EditableField = forwardRef(function EditableField<T extends string 
         )}
       </FieldWrapper>
       {error && (
-        <p
-          style={{
-            color: "var(--editableField-error-color)",
-            paddingLeft: stacked ? "0" : "var(--editableField-error-paddingLeft)",
-          }}
-        >
-          {error}
-        </p>
+        <FieldSupport $stacked={stacked} $stackAt={stackAt}>
+          <ErrorMessage message={error} />
+        </FieldSupport>
       )}
       {errorMessage && (
-        <ErrorMessage
-          message={errorMessage}
-          paddingLeft={
-            stacked
-              ? "0"
-              : "calc(var(--editableField-fieldWrapper-label-width) + var(--editableField-fieldWrapper-gap))"
-          }
-        />
+        <FieldSupport id={errorId} $stacked={stacked} $stackAt={stackAt}>
+          <ErrorMessage message={errorMessage} />
+        </FieldSupport>
+      )}
+      {supportingContent && (
+        <FieldSupport $stacked={stacked} $stackAt={stackAt}>
+          {supportingContent}
+        </FieldSupport>
       )}
       {hint && (
-        <HintWrapper $stacked={stacked} data-testid="editable-field-hint">
+        <HintWrapper $stacked={stacked} $stackAt={stackAt} data-testid="editable-field-hint">
           <HintText>{hint}</HintText>
         </HintWrapper>
       )}

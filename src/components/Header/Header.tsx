@@ -3,16 +3,16 @@ import { ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
-import { eventsPublicLandingUrl } from "@/config/constants";
+import { ROUTES } from "@/constants/routes";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { MenuItemType, Subpage } from "@/types";
-import BurgerMenuItems from "./BurgerMenuItems";
+import { MenuItemType } from "@/types/MenuItem";
+import { BurgerMenuItems } from "./BurgerMenuItems";
 import LoginRegister from "./LoginRegister";
-import MenuItems from "./MenuItems";
+import { MenuItems } from "./MenuItems";
 import UserProfile from "./UserProfile";
-import MenuItem from "./MenuItem";
+import { MenuItem } from "./MenuItem";
 import Link from "next/link";
-import LanguageSwitcher from "./LanguageSwitcher";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 interface HeaderContainerProps {
   height?: string;
@@ -95,9 +95,9 @@ export function Header({
   const user = useCurrentUser();
 
   const menuItems: MenuItemType[] = [
-    [t("homepage.heroSection.menuItems.about"), `/${Subpage.ABOUT}`],
-    [t("homepage.heroSection.menuItems.volunteeringOpportunities"), `/${Subpage.OPPORTUNITY_CARDS}`],
-    [t("homepage.heroSection.menuItems.events"), `/${i18n.language}${eventsPublicLandingUrl}`],
+    [t("homepage.heroSection.menuItems.about"), ROUTES.about(i18n.language)],
+    [t("homepage.heroSection.menuItems.volunteeringOpportunities"), ROUTES.volunteer(i18n.language)],
+    [t("homepage.heroSection.menuItems.events"), ROUTES.events(i18n.language)],
   ];
 
   return (
@@ -109,7 +109,7 @@ export function Header({
       <HeaderActions>
         <LanguageSwitcher textColor={menuItemColor} />
         {user && (
-          <DashboardLink href={`/${i18n.language}/dashboard`}>
+          <DashboardLink href={ROUTES.dashboard(i18n.language)}>
             <MenuItem text={t("dashboard.header.button.dashboard")} color={menuItemColor} />
           </DashboardLink>
         )}

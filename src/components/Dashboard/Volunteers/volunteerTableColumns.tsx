@@ -4,11 +4,12 @@ import { COLUMN_WIDTH } from "../common/EntityTableList/columnWidths";
 import { ReactNode } from "react";
 import DropdownAccordionFilter from "../common/DropDownFilter/DropdownAccordionFilter";
 import { FilterItem } from "../common/CardsFilter/types";
+import { VolunteerLanguageMatch } from "./Filters/volunteer-language-match";
 
 const FULL_WIDTHS = {
   name: COLUMN_WIDTH.SM,
   type: COLUMN_WIDTH.LG,
-  engagement: COLUMN_WIDTH.LG,
+  engagement: COLUMN_WIDTH.XXXL,
   matching: COLUMN_WIDTH.SM,
   language: COLUMN_WIDTH.MD,
   district: COLUMN_WIDTH.SM,
@@ -18,7 +19,6 @@ const RESTRICTED_WIDTHS = {
   ...FULL_WIDTHS,
   name: COLUMN_WIDTH.LG,
   type: COLUMN_WIDTH.XXXL,
-  engagement: COLUMN_WIDTH.XXXL,
   matching: COLUMN_WIDTH.XXL,
   language: COLUMN_WIDTH.LG,
 };
@@ -34,6 +34,8 @@ export const createVolunteerTableColumns = (
     districtFilters: FilterItem[];
     engagementFilters: FilterItem[];
     languageFilters: FilterItem[];
+    matchAllLanguages: boolean;
+    setMatchAllLanguages: (value: boolean) => void;
     typeFilters: FilterItem[];
   },
 ): Column[] => {
@@ -58,7 +60,20 @@ export const createVolunteerTableColumns = (
       key: "language",
       label: t("dashboard.volunteers.table.language"),
       width: VOLUNTEER_COL_WIDTHS.language,
-      headerAction: <DropdownAccordionFilter items={dropdownFilters.languageFilters} />,
+      headerAction: (
+        <DropdownAccordionFilter
+          items={dropdownFilters.languageFilters}
+          triggerLabel={t("dashboard.volunteers.table.language")}
+          beforeItems={
+            <VolunteerLanguageMatch
+              disabled={!dropdownFilters.languageFilters.some(({ checked }) => checked)}
+              matchAllLanguages={dropdownFilters.matchAllLanguages}
+              setMatchAllLanguages={dropdownFilters.setMatchAllLanguages}
+              t={t}
+            />
+          }
+        />
+      ),
     },
     {
       key: "district",

@@ -1,7 +1,6 @@
 "use client";
-
-import { Button } from "@/components/core/button";
 import { PageLayout } from "@/components/Layout";
+import { Button } from "@/components/core/button";
 import { Body, Description, Detail, Details, EventCard, Hero, PageContent } from "@/components/styled/eventPageLayout";
 import { Heading1, Heading2 } from "@/components/styled/text";
 import { CalendarBlankIcon, MapPinIcon, TicketIcon } from "@phosphor-icons/react";

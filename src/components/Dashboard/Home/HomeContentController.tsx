@@ -1,5 +1,4 @@
 "use client";
-
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { UserRole } from "need4deed-sdk";
@@ -25,7 +24,6 @@ const DASHBOARD_CONTROLLER_MAP: Partial<Record<UserRole, React.ComponentType<Das
 export default function HomeContentController() {
   const { t } = useTranslation();
   const user = useCurrentUser(true);
-
   const DashboardContentController = (user?.role && DASHBOARD_CONTROLLER_MAP[user.role]) || HomeSkeleton;
 
   return (

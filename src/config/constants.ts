@@ -1,6 +1,9 @@
-import { Lang } from "need4deed-sdk";
+import { EntityType } from "@/components/Dashboard/Profile/types";
+import { Endpoint, EntityTableName, Lang } from "need4deed-sdk";
 export { AgentRoleType as AgentRoles } from "need4deed-sdk";
 export const tokenKey = "token";
+
+type DistrictMapEntity = EntityTableName.AGENT | EntityTableName.OPPORTUNITY | EntityTableName.VOLUNTEER;
 
 export const apiPrefix = "api";
 export const apiPathVolunteer = `/${apiPrefix}/volunteer`;
@@ -8,13 +11,16 @@ export const apiPathComment = `/${apiPrefix}/comment`;
 export const apiPathCommunication = `/${apiPrefix}/communication`;
 export const apiPathAppreciation = `/${apiPrefix}/appreciation`;
 export const apiPathActivityLog = `/${apiPrefix}/activity-log`;
+export const apiPathPostcodeCheck = `/${apiPrefix}/postcode/check`;
 export const apiPathEvent = `/${apiPrefix}/event`;
+export const apiPathEventRegistration = `/${apiPrefix}/event-registration`;
+export const eventRegisterAnchor = "register";
 export const apiPathPost = `/${apiPrefix}/post`;
 export const apiPathLogin = `/${apiPrefix}/auth/login`;
 export const apiPathAuthRefresh = `/${apiPrefix}/auth/refresh`;
 export const apiPathAuthLogout = `/${apiPrefix}/auth/logout`;
-export const apiPathAuthEmailDomain = `/${apiPrefix}/auth-email-domain/`;
 export const apiPathOpportunity = `/${apiPrefix}/opportunity`;
+export const apiPathTranslation = `/${apiPrefix}/translation`;
 export const apiPathAgent = `/${apiPrefix}/agent`;
 export const apiPathAgentMe = `/${apiPrefix}/agent/me`;
 export const apiPathAgentRegister = `/${apiPrefix}/agent/register`;
@@ -23,12 +29,20 @@ export const apiPathAgentMembership = `/${apiPrefix}/agent/membership`;
 export const apiPathOption = `/${apiPrefix}/option`;
 export const apiPathOpportunityVolunteer = `/${apiPrefix}/opportunity-volunteer`;
 export const apiPathUser = `/${apiPrefix}/user`;
+export const apiPathUserContact = `${apiPathUser}/contact`;
 export const apiPathMe = `/${apiPrefix}/user/me`;
 export const apiPathPerson = `/${apiPrefix}/person/`;
 export const apiPathOrganization = `/${apiPrefix}/organization/`;
 export const apiPathRequestPasswordReset = `/${apiPrefix}/auth/request-reset`;
 export const apiPathPasswordReset = `/${apiPrefix}/auth/password-reset`;
 export const apiPathTrustedDomain = `/${apiPrefix}/trusted-domain`;
+export const apiPathStatistics = `/${apiPrefix}${Endpoint.STATISTICS}`;
+export const apiPathEmailTemplates = `/${apiPrefix}${Endpoint.ADMIN_EMAIL_TEMPLATE}`;
+export const apiPathGroup = `/${apiPrefix}${Endpoint.GROUP}`;
+export const apiPathDistrictGeometry = `/${apiPrefix}/district-geometry`;
+export const apiPathCommute = (entityId: number, entity: EntityType) => `/${apiPrefix}/${entity}/${entityId}/commute`;
+export const apiPathAggregateDistrict = (entity: DistrictMapEntity) => `/${apiPrefix}/${entity}/districts`;
+export const apiPathDistrictMarker = (entity: DistrictMapEntity) => `/${apiPrefix}/${entity}/map`;
 export const cloudfrontDataURL = process.env.NEXT_PUBLIC_CLOUDFRONT_DATA_URL ?? "https://cdn.need4deed.org/data";
 export const cacheTTL = 1000 * 60 * 5;
 
@@ -46,6 +60,9 @@ export const screenSizeThresholds = {
   desktop: 1440,
 };
 
+export const opportunityFieldStackingThreshold = 1024;
+export const loginLayoutStackingThreshold = 1024;
+
 export const videoGuideURL = "https://www.youtube.com/embed/tk5akHPd9oo?si=k01Klx7SxIWwKHO_&rel=0&autoplay=0";
 
 export const eightDays = 1000 * 60 * 60 * 24 * 8;
@@ -56,7 +73,6 @@ export const phoneRegEx = /^([+]?[\s0-9]+)?(\d{3}|[(]?[0-9]+[)])?([-]?[\s]?[0-9]
 export const n4dLanguageLocalStorageKey = "n4d-language";
 
 export const eventsSectionContainerId = "events-section-container";
-export const eventsPublicLandingUrl = "/event-page";
 
 export const cloudfrontURL = process.env.NEXT_PUBLIC_CLOUDFRONT_URL ?? "https://cdn.need4deed.org/images";
 export const siteURL = "https://www.need4deed.org";
@@ -67,32 +83,22 @@ export const maxPLZGermany = 99998;
 export const minPLZBerlin = 10115;
 export const maxPLZBerlin = 14199;
 
+export const COMMUTE_BATCH_SIZE = 20;
+
 export const defaultAvatarURL = "head-silhouette.webp";
 export const defaultAvatarVolunteerProfile = "all_genders_avatar.png";
 
 export const DEFAULT_LEAFLET_ICON_URL = "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png";
 
-export enum DashboardRoutes {
-  Home = "/dashboard",
-  Volunteers = "/dashboard/volunteers",
-  Opportunities = "/dashboard/opportunities",
-  Agents = "/dashboard/agents",
-  Racs = "/dashboard/racs",
-  Posts = "/dashboard/posts",
-  Calendar = "/dashboard/calendar",
-  Profile = "/dashboard/profile",
-  Admin = "/dashboard/admin",
-  AdminDomains = "/dashboard/admin/domains",
-  AdminStatistics = "/dashboard/admin/statistics",
-}
-
 export const questionMark = "?";
 
 export const supportedLangs = Object.values(Lang) as string[];
 
-export const EMPTY_PLACEHOLDER_VALUE = "–";
+export const defaultRouteLang = Lang.EN;
 
-export const MAX_DESCRIPTION_LENGTH = 500;
+export const langCookieName = "preferred-lang";
+
+export const EMPTY_PLACEHOLDER_VALUE = "–";
 
 export const PHONE_NUMBER_REGEX = /^[+\d\s\-()/]+$/;
 
@@ -109,6 +115,15 @@ export const MAP_LIMIT = 50;
 
 export const MAX_PAGE_LIMIT = 120;
 
-export const CONTACT_EMAIL = "info@need4deed.org";
-export const REQUEST_SUGGEST_CONTACT_EMAIL = "contact@need4deed.org";
 export const REQUEST_SUGGEST_COMMENT_MARKER = "📩";
+
+export const DEFAULT_MAX_COMMUTE_MINUTES = 30;
+
+export const LOGIN_ERROR_KEYS: Record<number, string> = {
+  400: "dashboard.login.errors.missingFields",
+  401: "dashboard.login.errors.wrongCredentials",
+  403: "dashboard.login.errors.inactive",
+  404: "dashboard.login.errors.unknownEmail",
+};
+
+export const LOGIN_ERROR_TOAST_ID = "login-error";

@@ -1,12 +1,11 @@
 import { TFunction } from "i18next";
 import { Availability, VolunteerCardsFilter } from "./types";
-import {
-  createSelectionFilterSections,
-  getSelectedSelectionFilterItems,
-} from "../../common/CardsFilter/selectionFilters";
+import { createSelectionFilterSections } from "../../common/CardsFilter/selectionFilters";
 import { SelectionMap, SetFilter } from "../../common/CardsFilter/types";
 import { QueryParamsKeys } from "need4deed-sdk";
 import { volunteerFilterConfigs } from "./config";
+import { createCommutePrefillItem } from "../../common/CardsFilter/matchingPrefill";
+import { getClearFilter } from "../../common/CardsFilter/helpers";
 
 export const createVolunteerFilterSections = (
   filter: VolunteerCardsFilter,
@@ -52,7 +51,23 @@ export const createSelectedFilterItemsAsFlatArray = (
 ) => {
   const sections = createVolunteerFilterSections(filter, setFilter, t);
   const availabilityItems = createAvailabilityFilterItems(filter[QueryParamsKeys.AVAILABILITY], setFilter, t)
-    .flatMap(({ items }) => items)
+    .flatMap(({ label: group, items }) => items.map((item) => ({ ...item, group })))
     .filter((item) => item.checked);
-  return [...getSelectedSelectionFilterItems(sections), ...availabilityItems];
+  const commuteItem = createCommutePrefillItem(filter, setFilter, t, QueryParamsKeys.COMMUTE_OPPORTUNITY_ID);
+  const selectedItems = sections.flatMap(({ config, items }) =>
+    items.filter((item) => item.checked).map((item) => ({ ...item, group: t(config.header) })),
+  );
+  const languages = selectedItems.filter((item) => item.parentKey === QueryParamsKeys.LANGUAGE);
+  if (languages.length > 1) {
+    const conjunction = t(`dashboard.volunteers.languageMatch.${filter.matchAllLanguages ? "and" : "or"}`);
+    const names = languages.map((item) => item.label).join(` ${conjunction} `);
+    selectedItems.splice(selectedItems.indexOf(languages[0]), languages.length, {
+      keyValue: QueryParamsKeys.LANGUAGE,
+      label: names,
+      group: languages[0].group,
+      checked: true,
+      onChange: () => setFilter((previous) => ({ ...previous, language: getClearFilter(previous.language) })),
+    });
+  }
+  return [...selectedItems, ...availabilityItems, ...(commuteItem ? [commuteItem] : [])];
 };

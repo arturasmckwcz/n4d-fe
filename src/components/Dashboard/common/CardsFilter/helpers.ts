@@ -1,12 +1,13 @@
-import { ApiOptionLists } from "need4deed-sdk";
-import { SelectionMap, SetFilter } from "./types";
+import { ApiOptionLists, QueryParamsKeys } from "need4deed-sdk";
+import { SelectionMap, SetFilter, SupportedCardsFilter } from "./types";
 
 export const getClearFilter = <T extends object>(filter: T): T => {
-  const newFilter: Record<string, string | boolean | object> = {};
+  const newFilter: Record<string, string | boolean | number | object> = {};
 
   for (const [key, val] of Object.entries(filter)) {
     if (typeof val === "boolean") newFilter[key] = false;
     else if (typeof val === "string") newFilter[key] = "";
+    else if (typeof val === "number") newFilter[key] = 0;
     else if (typeof val === "object") newFilter[key] = getClearFilter(val);
     else throw new Error("Unsupported type to clear the filter");
   }
@@ -15,7 +16,7 @@ export const getClearFilter = <T extends object>(filter: T): T => {
 };
 
 export const getClearSingleFilter = <T extends object>(filter: T, targetKey: string, parentKey?: string): T => {
-  const newFilter: Record<string, string | boolean | object> = {};
+  const newFilter: Record<string, string | boolean | number | object> = {};
   const normalizedTarget = targetKey.toLowerCase().trim();
   const normalizedParent = parentKey?.toLowerCase().trim();
 
@@ -30,6 +31,7 @@ export const getClearSingleFilter = <T extends object>(filter: T, targetKey: str
     if (isKeyMatch && isParentMatch) {
       if (typeof val === "boolean") newFilter[key] = false;
       else if (typeof val === "string") newFilter[key] = "";
+      else if (typeof val === "number") newFilter[key] = 0;
       else if (typeof val === "object" && val !== null) newFilter[key] = getClearFilter(val);
       else newFilter[key] = val;
     } else if (typeof val === "object" && val !== null) {
@@ -80,3 +82,21 @@ export const generateFilterControlItem = <TFilter>(
     },
   };
 };
+
+export const EMPTY_LIST: never[] = [];
+export const STATUS_PARAM = "status";
+
+export const getStatusOrEngagementMap = (filter: SupportedCardsFilter): Record<string, boolean> => {
+  return QueryParamsKeys.ENGAGEMENT in filter ? filter[QueryParamsKeys.ENGAGEMENT] : filter.status;
+};
+
+export function createViewFilterParams(searchParams: URLSearchParams, view: string, searchInput?: string) {
+  const params = new URLSearchParams(searchParams);
+  params.delete("page");
+  params.set("view", view);
+  if (searchInput !== undefined) {
+    if (searchInput) params.set(QueryParamsKeys.SEARCH, searchInput);
+    else params.delete(QueryParamsKeys.SEARCH);
+  }
+  return params;
+}

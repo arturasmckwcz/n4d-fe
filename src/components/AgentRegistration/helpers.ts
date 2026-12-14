@@ -1,4 +1,7 @@
+import { TypePLZ } from "@/components/forms/types";
+import { isValidPLZ } from "@/components/forms/utils";
 import { AgentRegistrationData, ProfileCompletionData } from "./types";
+import { canonicalOperator } from "@/utils/match-operators";
 
 export function validateStep(
   step: number,
@@ -39,6 +42,8 @@ export function validateCompletionStep(
   if (step === 1) {
     if (!data.addressStreet.trim()) errors.addressStreet = required;
     if (!data.addressPostcode.trim()) errors.addressPostcode = required;
+    else if (!isValidPLZ(data.addressPostcode, TypePLZ.GERMANY))
+      errors.addressPostcode = t("form.error.postcodeGermany");
   }
 
   if (step === 2) {
@@ -49,7 +54,7 @@ export function validateCompletionStep(
         errors.operator = t("agentRegistration.errors.operatorListLoading");
       } else if (operatorListState === "error") {
         errors.operator = t("agentRegistration.errors.operatorListUnavailable");
-      } else if (!operatorTitles.includes(data.operator.trim())) {
+      } else if (!canonicalOperator(operatorTitles, data.operator)) {
         errors.operator = t("dashboard.agentProfile.organisationDetails.validation.operatorInvalid");
       }
     }
@@ -57,3 +62,8 @@ export function validateCompletionStep(
 
   return errors;
 }
+
+export const registerPath = (path: string, token: string | null, extra = "") => {
+  const params = [token ? `token=${encodeURIComponent(token)}` : "", extra].filter(Boolean).join("&");
+  return params ? `${path}?${params}` : path;
+};

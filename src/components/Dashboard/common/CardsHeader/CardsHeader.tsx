@@ -1,9 +1,11 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Paragraph } from "../../../styled/text";
+import type { SearchHandle } from "../../../core/common/Search";
 import { Search } from "../../../core/common";
 import FiltersButton from "./FiltersButton";
+import Filters from "../CardsFilter/Filters";
 import Results from "./Results";
 import SortBy, { OnChangeSortOrder, SortOption } from "./SortBy";
 import { XIcon } from "@phosphor-icons/react";
@@ -11,18 +13,24 @@ import { FilterItem } from "../CardsFilter/types";
 import { EntityFilterChip } from "./EntityFilterChip";
 import {
   ClearAllButton,
+  FilterControls,
   HeaderContainer,
   HeaderFilterItem,
   HeaderFilterItemContainer,
   HeaderTitleRow,
   HyphenatedHeading2,
   SearchBarSectionContainer,
+  SearchField,
   TabHeading,
   Tabs,
-  TabsSectionContainer,
   TabsSearchBarContainer,
-  XIconDiv,
+  RemoveFilterButton,
 } from "./styles";
+
+export type HeadlineOption = {
+  key: string;
+  label: string;
+};
 
 export type EntityFilter = {
   name: string;
@@ -39,8 +47,9 @@ type Props = {
   searchPlaceholder?: string;
   tabs: string[];
   selectedTabIndex: number;
-  setSelectedTabIndex: (index: number) => void;
-  setIsFiltersOpen: (isOpen: boolean) => void;
+  setSelectedTabIndex: (index: number, searchInput?: string) => void;
+  filtersContent: ReactNode;
+  showSort: boolean;
   sortOrder: string;
   onSortOrderChange?: OnChangeSortOrder;
   extraSortOptions?: SortOption[];
@@ -51,6 +60,10 @@ type Props = {
   showSearch?: boolean;
   showListControls?: boolean;
   headerAction?: ReactNode;
+  headlineOptions?: HeadlineOption[];
+  selectedHeadline?: string;
+  onHeadlineChange?: (key: string) => void;
+  subheader?: string;
 };
 
 export default function CardsHeader({
@@ -63,7 +76,8 @@ export default function CardsHeader({
   selectedTabIndex,
   setSelectedTabIndex,
   tabs,
-  setIsFiltersOpen,
+  filtersContent,
+  showSort,
   sortOrder,
   onSortOrderChange,
   extraSortOptions,
@@ -74,49 +88,104 @@ export default function CardsHeader({
   showSearch = true,
   showListControls = true,
   headerAction,
+  headlineOptions,
+  selectedHeadline,
+  onHeadlineChange,
+  subheader,
 }: Props) {
   const { t } = useTranslation();
+  const filtersId = useId();
+  const search = useRef<SearchHandle>(null);
+  const filtersButton = useRef<HTMLButtonElement>(null);
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+
+  useEffect(() => {
+    if (!showListControls) setIsFiltersOpen(false);
+  }, [showListControls]);
 
   return (
     <HeaderContainer>
       <HeaderTitleRow>
-        <HyphenatedHeading2>{header}</HyphenatedHeading2>
-        {headerAction}
-      </HeaderTitleRow>
-
-      <TabsSearchBarContainer>
-        <TabsSectionContainer>
+        {headlineOptions?.length ? (
           <Tabs role="tablist">
-            {tabs.map((tab, index) => (
+            {headlineOptions.map((option) => (
               <TabHeading
                 type="button"
                 role="tab"
-                aria-selected={selectedTabIndex === index}
-                key={tab}
-                onClick={() => setSelectedTabIndex(index)}
-                $isSelected={selectedTabIndex === index}
+                key={option.key}
+                aria-selected={selectedHeadline === option.key}
+                $isSelected={selectedHeadline === option.key}
+                onClick={() => onHeadlineChange?.(option.key)}
               >
-                {tab}
+                <HyphenatedHeading2 as="span">{option.label}</HyphenatedHeading2>
               </TabHeading>
             ))}
           </Tabs>
-          {showListControls && (
-            <SortBy sortOrder={sortOrder} onChange={onSortOrderChange} extraOptions={extraSortOptions} />
-          )}
-        </TabsSectionContainer>
+        ) : (
+          <HyphenatedHeading2>{header}</HyphenatedHeading2>
+        )}
+        {headerAction}
+      </HeaderTitleRow>
+      {subheader && <Paragraph>{subheader}</Paragraph>}
 
-        <SearchBarSectionContainer>
-          {showSearch && (
-            <Search
-              placeHolder={searchPlaceholder ?? `${t("dashboard.searchPlaceHolder")}...`}
-              onInputChange={onSearchInputChange}
-              width="var(--filters-search-bar-width)"
-              backgroundColor="var(--color-magnolia-light)"
-              value={searchValue}
-            />
+      <TabsSearchBarContainer>
+        <Tabs role="tablist">
+          {tabs.map((tab, index) => (
+            <TabHeading
+              type="button"
+              role="tab"
+              aria-selected={selectedTabIndex === index}
+              key={tab}
+              onClick={() => setSelectedTabIndex(index, search.current?.takeInputValue())}
+              $isSelected={selectedTabIndex === index}
+            >
+              {tab}
+            </TabHeading>
+          ))}
+        </Tabs>
+
+        <FilterControls>
+          <SearchBarSectionContainer>
+            {showSearch && (
+              <SearchField>
+                <Search
+                  ref={search}
+                  placeHolder={searchPlaceholder ?? `${t("dashboard.searchPlaceHolder")}...`}
+                  onInputChange={onSearchInputChange}
+                  width="100%"
+                  backgroundColor="var(--color-magnolia-light)"
+                  value={searchValue}
+                />
+              </SearchField>
+            )}
+            {showListControls && (
+              <FiltersButton
+                panelId={filtersId}
+                isFiltersOpen={isFiltersOpen}
+                onToggle={(event) => {
+                  filtersButton.current = event.currentTarget;
+                  setIsFiltersOpen((open) => !open);
+                }}
+              />
+            )}
+            {showListControls && showSort && (
+              <SortBy sortOrder={sortOrder} onChange={onSortOrderChange} extraOptions={extraSortOptions} />
+            )}
+          </SearchBarSectionContainer>
+
+          {showListControls && (
+            <Filters
+              id={filtersId}
+              isOpen={isFiltersOpen}
+              onClose={() => {
+                setIsFiltersOpen(false);
+                filtersButton.current?.focus();
+              }}
+            >
+              {filtersContent}
+            </Filters>
           )}
-          {showListControls && <FiltersButton setIsFiltersOpen={setIsFiltersOpen} />}
-        </SearchBarSectionContainer>
+        </FilterControls>
 
         <Results counter={resultCounter} text={resultText} />
 
@@ -129,7 +198,7 @@ export default function CardsHeader({
             />
           )}
           {activeFilters.map((f) => (
-            <HeaderFilterItem key={f.label}>
+            <HeaderFilterItem key={JSON.stringify([f.parentKey, f.keyValue])}>
               <Paragraph
                 color="var(--color-midnight)"
                 fontSize="var(--cards-header-filter-item-font-size)"
@@ -137,18 +206,17 @@ export default function CardsHeader({
               >
                 {f.label}
               </Paragraph>
-              <XIconDiv>
-                <XIcon
-                  size={20}
-                  onClick={() => {
-                    onClearFilter(f?.keyValue || f.label, f.parentKey);
-                  }}
-                />
-              </XIconDiv>
+              <RemoveFilterButton
+                type="button"
+                aria-label={t("dashboard.filters.remove", { label: f.label })}
+                onClick={() => onClearFilter(f.keyValue, f.parentKey)}
+              >
+                <XIcon size={20} aria-hidden />
+              </RemoveFilterButton>
             </HeaderFilterItem>
           ))}
-          {activeFilters.length > 1 && onClearAllFilters && (
-            <ClearAllButton onClick={onClearAllFilters}>
+          {activeFilters.length > 0 && onClearAllFilters && (
+            <ClearAllButton type="button" onClick={onClearAllFilters}>
               <Paragraph
                 color="var(--color-midnight)"
                 fontSize="var(--filters-clear-all-button-text-font-size)"

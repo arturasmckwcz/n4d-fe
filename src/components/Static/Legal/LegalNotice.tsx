@@ -1,11 +1,12 @@
 "use client";
-import { useTranslation } from "react-i18next";
 import { PageLayout } from "@/components/Layout";
+import { ROUTES } from "@/constants/routes";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import Link from "next/link";
 
 function LegalNotice() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const LegalContainer = styled.div.attrs({ className: "n4d-container" })`
     font-size: var(--font-size-xs);
@@ -80,7 +81,7 @@ function LegalNotice() {
           <li>Adobe Stock</li>
         </ul>
         <p>{t("legal.notice.photoCredit.clubDialog")}</p>
-        <StyledLink href="/data-protection">{t("legal.notice.dataProtectionLink")}</StyledLink>
+        <StyledLink href={ROUTES.privacy(i18n.language)}>{t("legal.notice.dataProtectionLink")}</StyledLink>
         <h6>{t("legal.notice.dataProtectionOfficer")}</h6>
         <LegalSection>
           <p>WS Datenschutz GmbH</p>
